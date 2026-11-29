@@ -1,16 +1,3 @@
-import unicodedata
-
-def is_english_text(text):
-    if not text:
-        return False
-    foreign_chars = 0
-    for char in str(text):
-        cp = ord(char)
-        if cp > 0x024F:
-            if unicodedata.category(char).startswith(('L', 'N', 'M', 'S')):
-                foreign_chars += 1
-    return foreign_chars <= 1
-
 # ==============================================================================
 # ANIMATED PRESENTER PIPELINE: 16:9 VIRTUAL STUDIO AI SHOW (EVERY 12 HOURS)
 # ==============================================================================
@@ -158,8 +145,6 @@ def fetch_presenter_ai_trends():
     if client_id and client_secret and refresh_token and build:
         try:
             yt_request = youtube.search().list(
-                relevanceLanguage="en",
-                regionCode="US",
                 q="AI breakthrough OR OpenAI GPT-5 OR Gemini 2.5 OR Claude 3.5 OR AI Agent",
                 part="snippet", type="video", order="viewCount", publishedAfter=time_48h_ago, maxResults=10
             )
@@ -168,7 +153,7 @@ def fetch_presenter_ai_trends():
                 snippet = item.get("snippet", {})
                 vid_id = item.get("id", {}).get("videoId")
                 title = snippet.get("title", "")
-                if vid_id and is_english_text(title) and not is_duplicate_topic(title, uploaded_titles, local_history):
+                if vid_id and not is_duplicate_topic(title, uploaded_titles, local_history):
                     news_items.append({
                         "title": title,
                         "channel": snippet.get("channelTitle", "AI Tech Wire"),
@@ -191,7 +176,7 @@ def fetch_presenter_ai_trends():
                 feed = feedparser.parse(feed_url)
                 for entry in feed.entries[:4]:
                     f_title = sanitize_text(entry.title)
-                    if is_english_text(f_title) and not is_duplicate_topic(f_title, uploaded_titles, local_history):
+                    if not is_duplicate_topic(f_title, uploaded_titles, local_history):
                         news_items.append({
                             "title": f_title,
                             "channel": entry.get("author", "Tech Press Digest"),
@@ -235,8 +220,6 @@ def generate_presenter_script(news_bundle):
     print("📝 Step 2: Generating 14-slide Virtual Studio broadcast script (~5-6 minutes runtime)...")
     main_target = news_bundle[0]
     clean_title = sanitize_text(main_target["title"])
-    if not is_english_text(clean_title):
-        clean_title = "Virtual Studio AI Agent Breakthrough"
     source_channel = main_target["channel"]
 
     topics_summary = "\n".join([
@@ -249,7 +232,6 @@ def generate_presenter_script(news_bundle):
         "TOPICS TO COVER:",
         topics_summary,
         "RULES:",
-        "0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign words or non-English characters into clear English.",
         "1. Produce an exciting 14-slide broadcast script.",
         "2. Each slide must contain 60 to 75 words of spoken commentary (~24 seconds per slide = 5.5 minutes total).",
         "3. Provide high-SEO Title, Description with timestamps, 15 Tags, and Badge labels.",
@@ -315,18 +297,58 @@ def generate_presenter_script(news_bundle):
 # ==============================================================================
 # STEP 3: Multi-Voice Audio Synthesis
 # ==============================================================================
-async def synthesize_slide_audio(text, output_file):
-    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural"]
+def prepare_speech_text(text):
+    if not text:
+        return ""
+    clean = str(text)
+    replacements = {
+        r'AI': 'A.I.',
+        r'OpenAI': 'Open A.I.',
+        r'API': 'A.P.I.',
+        r'APIs': 'A.P.I.s',
+        r'GPU': 'G.P.U.',
+        r'GPUs': 'G.P.U.s',
+        r'LLM': 'L.L.M.',
+        r'LLMs': 'L.L.M.s',
+        r'GPT': 'G.P.T.',
+        r'TTS': 'T.T.S.',
+        r'UI': 'U.I.',
+        r'HUD': 'H.U.D.'
+    }
+    for pattern, repl in replacements.items():
+        clean = re.sub(pattern, repl, clean)
+    return clean
+
+async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
+    """
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
+    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
+    """
+    speech_text = prepare_speech_text(text)
+    
+    neural_voices = [
+        voice,
+        "en-US-AndrewMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-BrianNeural",
+        "en-US-EmmaNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural"
+    ]
+    seen = set()
+    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
+
     if edge_tts:
-        for attempt in range(4):
-            voice = voices[attempt % len(voices)]
-            try:
-                communicate = edge_tts.Communicate(text, voice)
-                await communicate.save(output_file)
-                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                    return output_file
-            except Exception:
-                await asyncio.sleep(1.0)
+        for candidate_voice in voice_candidates:
+            for attempt in range(2):
+                try:
+                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
+                    await communicate.save(output_file)
+                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                        return output_file
+                except Exception:
+                    await asyncio.sleep(0.8)
+
     try:
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
@@ -334,11 +356,12 @@ async def synthesize_slide_audio(text, output_file):
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ Audio TTS note: {e}")
+        print(f"   ⚠️ Audio synthesis fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError("Audio synthesis failed.")
+    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
+
 
 def get_background_music(output_file="bg_presenter_music.mp3"):
     if os.path.exists(output_file):
@@ -438,7 +461,7 @@ def render_presenter_video(script_data, news_bundle, output_file="presenter_ai_v
         audio_file = f"presenter_audio_{idx}.mp3"
         temp_files.append(audio_file)
         slide_text = slide.get("text", "")
-        asyncio.run(synthesize_slide_audio(slide_text, audio_file))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_file, voice="en-US-GuyNeural"))
 
         audio_clip = AudioFileClip(audio_file)
         slide_duration = max(audio_clip.duration + 1.5, 22.0)

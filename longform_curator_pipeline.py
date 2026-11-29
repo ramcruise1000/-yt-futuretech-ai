@@ -1,16 +1,3 @@
-import unicodedata
-
-def is_english_text(text):
-    if not text:
-        return False
-    foreign_chars = 0
-    for char in str(text):
-        cp = ord(char)
-        if cp > 0x024F:
-            if unicodedata.category(char).startswith(('L', 'N', 'M', 'S')):
-                foreign_chars += 1
-    return foreign_chars <= 1
-
 # ==============================================================================
 # LONG-FORM VIRAL AI CURATOR PIPELINE (3-7 MINUTES, 16:9 WIDESCREEN)
 # ==============================================================================
@@ -138,8 +125,6 @@ def fetch_longform_ai_trends():
             
             print("   💡 Searching YouTube API for trending AI breakthroughs...")
             yt_request = youtube.search().list(
-                relevanceLanguage="en",
-                regionCode="US",
                 q="AI breakthrough OR OpenAI GPT-5 OR Gemini 2.0 OR Claude 3.5 OR AI Robotics",
                 part="snippet",
                 type="video",
@@ -151,7 +136,7 @@ def fetch_longform_ai_trends():
             for item in yt_response.get("items", []):
                 snippet = item.get("snippet", {})
                 vid_id = item.get("id", {}).get("videoId")
-                if vid_id and is_english_text(snippet.get("title", "")):
+                if vid_id:
                     news_items.append({
                         "title": snippet.get("title", "AI Breakthrough Update"),
                         "channel": snippet.get("channelTitle", "Tech News"),
@@ -231,7 +216,6 @@ def generate_longform_script(news_bundle):
         topics_summary,
         "",
         "INSTRUCTIONS:",
-        "0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign terms or non-English characters into clear English.",
         "1. Produce an original, highly structured 12-slide script.",
         "2. Each slide must contain 35 to 50 words of exciting, clear, educational spoken commentary (~20 seconds per slide = ~4 minutes total).",
         "3. Provide an engaging YouTube Title, full 1000+ character SEO Description with timestamps, 15 SEO tags, and visual badge labels.",
@@ -296,8 +280,6 @@ def generate_longform_script(news_bundle):
     print("   💡 Using local procedural long-form script generator (12 slides)...")
     main_target = news_bundle[0]
     clean_title = sanitize_text(main_target["title"])
-    if not is_english_text(clean_title):
-        clean_title = "Next-Gen Autonomous AI Agent Breakthrough"
     source_channel = main_target["channel"]
     
     slides = [
@@ -374,37 +356,71 @@ def generate_longform_script(news_bundle):
 # ==============================================================================
 # STEP 3: Multi-Voice Audio Synthesis Engine
 # ==============================================================================
-async def synthesize_slide_audio(text, output_file):
+def prepare_speech_text(text):
+    if not text:
+        return ""
+    clean = str(text)
+    replacements = {
+        r'AI': 'A.I.',
+        r'OpenAI': 'Open A.I.',
+        r'API': 'A.P.I.',
+        r'APIs': 'A.P.I.s',
+        r'GPU': 'G.P.U.',
+        r'GPUs': 'G.P.U.s',
+        r'LLM': 'L.L.M.',
+        r'LLMs': 'L.L.M.s',
+        r'GPT': 'G.P.T.',
+        r'TTS': 'T.T.S.',
+        r'UI': 'U.I.',
+        r'HUD': 'H.U.D.'
+    }
+    for pattern, repl in replacements.items():
+        clean = re.sub(pattern, repl, clean)
+    return clean
+
+async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
     """
-    Synthesizes voiceover audio using edge-tts with 5-attempt voice rotation
-    and an automatic gTTS fallback for 100% execution reliability.
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
+    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
     """
-    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural", "en-US-JennyNeural"]
-    for attempt in range(5):
-        voice = voices[attempt % len(voices)]
-        try:
-            if edge_tts:
-                communicate = edge_tts.Communicate(text, voice)
-                await communicate.save(output_file)
-                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                    return output_file
-        except Exception as e:
-            print(f"   ⚠️ edge-tts attempt {attempt+1}/5 note ({e}). Retrying...")
-            await asyncio.sleep(1.5 * (attempt + 1))
-            
+    speech_text = prepare_speech_text(text)
+    
+    neural_voices = [
+        voice,
+        "en-US-AndrewMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-BrianNeural",
+        "en-US-EmmaNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural"
+    ]
+    seen = set()
+    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
+
+    if edge_tts:
+        for candidate_voice in voice_candidates:
+            for attempt in range(2):
+                try:
+                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
+                    await communicate.save(output_file)
+                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                        return output_file
+                except Exception:
+                    await asyncio.sleep(0.8)
+
     try:
-        print("   ⚠️ edge-tts endpoints busy. Switching to gTTS fallback engine...")
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
         tts.save(output_file)
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ gTTS fallback note: {e}")
+        print(f"   ⚠️ Audio synthesis fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError(f"Failed to synthesize voiceover audio for text: '{text[:30]}...'")
+    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
+
 
 def get_background_music(output_file="bg_longform_music.mp3"):
     if os.path.exists(output_file):
@@ -515,7 +531,7 @@ def render_longform_video(script_data, news_bundle, output_file="longform_ai_vid
         temp_files.append(audio_file)
         
         slide_text = slide.get("text", "")
-        asyncio.run(synthesize_slide_audio(slide_text, audio_file))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_file, voice="en-US-AndrewMultilingualNeural"))
         
         audio_clip = AudioFileClip(audio_file)
         slide_duration = max(audio_clip.duration + 0.5, 4.0)

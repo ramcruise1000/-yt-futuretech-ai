@@ -338,18 +338,58 @@ def generate_gaming_script(bundle):
 # ==============================================================================
 # STEP 3: Multi-Voice Audio Synthesis
 # ==============================================================================
-async def synthesize_slide_audio(text, output_file):
-    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural"]
+def prepare_speech_text(text):
+    if not text:
+        return ""
+    clean = str(text)
+    replacements = {
+        r'AI': 'A.I.',
+        r'OpenAI': 'Open A.I.',
+        r'API': 'A.P.I.',
+        r'APIs': 'A.P.I.s',
+        r'GPU': 'G.P.U.',
+        r'GPUs': 'G.P.U.s',
+        r'LLM': 'L.L.M.',
+        r'LLMs': 'L.L.M.s',
+        r'GPT': 'G.P.T.',
+        r'TTS': 'T.T.S.',
+        r'UI': 'U.I.',
+        r'HUD': 'H.U.D.'
+    }
+    for pattern, repl in replacements.items():
+        clean = re.sub(pattern, repl, clean)
+    return clean
+
+async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
+    """
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
+    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
+    """
+    speech_text = prepare_speech_text(text)
+    
+    neural_voices = [
+        voice,
+        "en-US-AndrewMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-BrianNeural",
+        "en-US-EmmaNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural"
+    ]
+    seen = set()
+    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
+
     if edge_tts:
-        for attempt in range(4):
-            voice = voices[attempt % len(voices)]
-            try:
-                communicate = edge_tts.Communicate(text, voice)
-                await communicate.save(output_file)
-                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                    return output_file
-            except Exception:
-                await asyncio.sleep(1.0)
+        for candidate_voice in voice_candidates:
+            for attempt in range(2):
+                try:
+                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
+                    await communicate.save(output_file)
+                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                        return output_file
+                except Exception:
+                    await asyncio.sleep(0.8)
+
     try:
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
@@ -357,11 +397,12 @@ async def synthesize_slide_audio(text, output_file):
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ Audio TTS note: {e}")
+        print(f"   ⚠️ Audio synthesis fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError("Audio synthesis failed.")
+    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
+
 
 def get_background_music(output_file="bg_gaming_music.mp3"):
     if os.path.exists(output_file):
@@ -476,7 +517,14 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
         audio_file = f"gaming_audio_{idx}.mp3"
         temp_files.append(audio_file)
         slide_text = slide.get("text", "")
-        asyncio.run(synthesize_slide_audio(slide_text, audio_file))
+        voice_map = {
+            "PIXEL PLUMBER AI TUTOR": "en-US-BrianNeural",
+            "BLOCK CRAFTER AI ARCHITECT": "en-US-GuyNeural",
+            "MONSTER PROFESSOR AI TRAINER": "en-US-ChristopherNeural",
+            "CYBER KNIGHT AI OPERATIVE": "en-US-AndrewMultilingualNeural"
+        }
+        persona_voice = voice_map.get(persona["name"].upper(), "en-US-AndrewMultilingualNeural")
+        asyncio.run(synthesize_slide_audio(slide_text, audio_file, voice=persona_voice))
 
         audio_clip = AudioFileClip(audio_file)
         slide_duration = max(audio_clip.duration + 2.0, 28.0)
@@ -697,19 +745,11 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
     media = MediaFileUpload(video_file, chunksize=-1, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-    try:
-        response = None
-        while response is None:
-            status, response = request.next_chunk()
-            if status:
-                print(f"   Upload Progress: {int(status.progress() * 100)}%")
-    except Exception as e:
-        err_str = str(e)
-        if "Quota exceeded" in err_str or "429" in err_str or "uploadLimitExceeded" in err_str or "rateLimitExceeded" in err_str:
-            print(f"   ⚠️ YOUTUBE DAILY UPLOAD QUOTA REACHED!\n   Details: {err_str}\n   💡 Note: Video rendered successfully to disk. Uploads will automatically resume when YouTube API quota resets at Midnight PST.")
-        else:
-            print(f"   ⚠️ YouTube Upload Error: {e}")
-        return None
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"   Upload Progress: {int(status.progress() * 100)}%")
 
     video_id = response.get("id")
     pub_link = "https://" + "youtu.be/" + str(video_id)

@@ -1,16 +1,3 @@
-import unicodedata
-
-def is_english_text(text):
-    if not text:
-        return False
-    foreign_chars = 0
-    for char in str(text):
-        cp = ord(char)
-        if cp > 0x024F:
-            if unicodedata.category(char).startswith(("L", "N", "M", "S")):
-                foreign_chars += 1
-    return foreign_chars <= 1
-
 import os
 import re
 import json
@@ -119,7 +106,6 @@ def get_trending_news_and_learning_topic():
                     
                     if any(kw in full_text for kw in ai_keywords):
                         clean_title = sanitize_text(title.replace('"', "'").replace("\n", " "))
-                        if not is_english_text(clean_title): continue
                         clean_summary = sanitize_text(summary.replace('"', "'").replace("\n", " "))
                         news_items.append({"title": clean_title, "summary": clean_summary})
         except Exception as e:
@@ -352,11 +338,71 @@ Return ONLY a valid JSON object with this exact structure:
 # ==========================================
 # STEP 2: Voiceover Audio Generator
 # ==========================================
-async def synthesize_slide_audio(text, output_file):
-    voice = "en-US-ChristopherNeural"
-    communicate = edge_tts.Communicate(text, voice)
-    await communicate.save(output_file)
-    return output_file
+def prepare_speech_text(text):
+    if not text:
+        return ""
+    clean = str(text)
+    replacements = {
+        r'AI': 'A.I.',
+        r'OpenAI': 'Open A.I.',
+        r'API': 'A.P.I.',
+        r'APIs': 'A.P.I.s',
+        r'GPU': 'G.P.U.',
+        r'GPUs': 'G.P.U.s',
+        r'LLM': 'L.L.M.',
+        r'LLMs': 'L.L.M.s',
+        r'GPT': 'G.P.T.',
+        r'TTS': 'T.T.S.',
+        r'UI': 'U.I.',
+        r'HUD': 'H.U.D.'
+    }
+    for pattern, repl in replacements.items():
+        clean = re.sub(pattern, repl, clean)
+    return clean
+
+async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
+    """
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
+    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
+    """
+    speech_text = prepare_speech_text(text)
+    
+    neural_voices = [
+        voice,
+        "en-US-AndrewMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-BrianNeural",
+        "en-US-EmmaNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural"
+    ]
+    seen = set()
+    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
+
+    if edge_tts:
+        for candidate_voice in voice_candidates:
+            for attempt in range(2):
+                try:
+                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
+                    await communicate.save(output_file)
+                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                        return output_file
+                except Exception:
+                    await asyncio.sleep(0.8)
+
+    try:
+        from gtts import gTTS
+        tts = gTTS(text=text, lang='en')
+        tts.save(output_file)
+        if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+            return output_file
+    except Exception as e:
+        print(f"   ⚠️ Audio synthesis fallback note: {e}")
+
+    if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
+        return output_file
+    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
+
 
 def get_background_music(output_file="bg_music.mp3"):
     if os.path.exists(output_file):
@@ -542,7 +588,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         # 1. Synthesize voiceover audio for this slide
         audio_path = f"voice_{prefix}_slide_{idx}.mp3"
-        asyncio.run(synthesize_slide_audio(slide_text, audio_path))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_path, voice="en-US-AndrewMultilingualNeural"))
         
         slide_audio = AudioFileClip(audio_path)
         slide_dur = max(slide_audio.duration, 2.2)
