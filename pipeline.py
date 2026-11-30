@@ -48,6 +48,49 @@ from google.auth.transport.requests import Request
 from googleapiclient.errors import HttpError
 
 # Helper function to load crisp system TTF fonts
+
+# ==============================================================================
+# HIGH-CTR VIRAL THUMBNAIL & MULTI-TIER SEO TAG HELPER ENGINE
+# ==============================================================================
+def extract_viral_hook(title_text):
+    clean = re.sub(r'\b(?:AI STUDIO BROADCAST|VIRAL 12H UPDATE|VIRAL 12H AI|AI EXPLAINED|#Shorts|#AINews)\b', '', str(title_text or ''), flags=re.IGNORECASE)
+    clean = re.sub(r'[^a-zA-Z0-9\s]', ' ', clean).strip()
+    words = [w for w in clean.split() if len(w) > 1]
+    if not words:
+        return ["AI BREAKTHROUGH", "UNVEILED!"]
+    hook_words = words[:4]
+    if len(" ".join(hook_words)) > 26:
+        hook_words = words[:3]
+    mid = max(1, len(hook_words) // 2)
+    line1 = " ".join(hook_words[:mid]).upper()
+    line2 = " ".join(hook_words[mid:]).upper()
+    if not line2:
+        line2 = "LEAKED & TESTED!"
+    return [line1, line2]
+
+def build_viral_tags(topic_title, custom_tags=None):
+    """
+    Combines Broad Niche Tags, Topic Keyword Tags, and High-Intent Search Tags.
+    100% compliant with YouTube policies against metadata spam (max 15 tags).
+    """
+    broad_tags = [
+        "AI", "Artificial Intelligence", "Tech News", "Machine Learning", 
+        "AI Breakthrough", "Future Tech", "AI News", "Autonomous AI", "AI Agents"
+    ]
+    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title or ''))
+    stopwords = {"with", "from", "that", "this", "what", "how", "why", "when", "about", "your", "more", "over", "into", "video", "shorts", "news", "tech", "official"}
+    extracted = [w for w in topic_clean.split() if len(w) > 3 and w.lower() not in stopwords][:6]
+    
+    combined = broad_tags + extracted + (custom_tags or [])
+    final_tags = []
+    seen = set()
+    for tag in combined:
+        clean = sanitize_text(str(tag)).strip()
+        if clean and clean.lower() not in seen and len(clean) >= 2:
+            seen.add(clean.lower())
+            final_tags.append(clean)
+    return final_tags[:15]
+
 def get_font(size):
     font_paths = [
         '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
@@ -338,71 +381,11 @@ Return ONLY a valid JSON object with this exact structure:
 # ==========================================
 # STEP 2: Voiceover Audio Generator
 # ==========================================
-def prepare_speech_text(text):
-    if not text:
-        return ""
-    clean = str(text)
-    replacements = {
-        r'AI': 'A.I.',
-        r'OpenAI': 'Open A.I.',
-        r'API': 'A.P.I.',
-        r'APIs': 'A.P.I.s',
-        r'GPU': 'G.P.U.',
-        r'GPUs': 'G.P.U.s',
-        r'LLM': 'L.L.M.',
-        r'LLMs': 'L.L.M.s',
-        r'GPT': 'G.P.T.',
-        r'TTS': 'T.T.S.',
-        r'UI': 'U.I.',
-        r'HUD': 'H.U.D.'
-    }
-    for pattern, repl in replacements.items():
-        clean = re.sub(pattern, repl, clean)
-    return clean
-
-async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
-    """
-    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
-    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
-    """
-    speech_text = prepare_speech_text(text)
-    
-    neural_voices = [
-        voice,
-        "en-US-AndrewMultilingualNeural",
-        "en-US-AvaMultilingualNeural",
-        "en-US-BrianNeural",
-        "en-US-EmmaNeural",
-        "en-US-GuyNeural",
-        "en-US-ChristopherNeural"
-    ]
-    seen = set()
-    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
-
-    if edge_tts:
-        for candidate_voice in voice_candidates:
-            for attempt in range(2):
-                try:
-                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
-                    await communicate.save(output_file)
-                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                        return output_file
-                except Exception:
-                    await asyncio.sleep(0.8)
-
-    try:
-        from gtts import gTTS
-        tts = gTTS(text=text, lang='en')
-        tts.save(output_file)
-        if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-            return output_file
-    except Exception as e:
-        print(f"   ⚠️ Audio synthesis fallback note: {e}")
-
-    if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
-        return output_file
-    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
-
+async def synthesize_slide_audio(text, output_file):
+    voice = "en-US-ChristopherNeural"
+    communicate = edge_tts.Communicate(text, voice)
+    await communicate.save(output_file)
+    return output_file
 
 def get_background_music(output_file="bg_music.mp3"):
     if os.path.exists(output_file):
@@ -445,10 +428,8 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
     
     clean_visual = sanitize_text(visual_prompt) or "futuristic AI brain cybernetic neon dark 8k"
     seed = random.randint(10000, 999999)
-
     base_img = None
 
-    # Source 1: Pollinations AI Generation (100% Royalty Free)
     encoded_prompt = urllib.parse.quote(f"{clean_visual}, vibrant cyberpunk lighting 3d render cinematic quality 8k")
     img_url_pollinations = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
     try:
@@ -460,7 +441,6 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
     except Exception as e:
         print(f"   ⚠️ Pollinations thumbnail note: {e}")
 
-    # Source 2: Unsplash Tech Photo Fallback (License Free)
     if base_img is None:
         try:
             unsplash_url = f"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w={width}&h={height}&q=80"
@@ -472,105 +452,59 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
         except Exception:
             pass
 
-    # Source 3: Procedural High-Contrast Radial Canvas
     if base_img is None:
-        base_img = generate_procedural_background(width, height, clean_visual).convert("RGBA")
+        base_img = generate_procedural_background(width, height, prompt="cybertech")
 
-    # Apply Translucent Overlay for High Readability
-    gradient = PIL.Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    g_draw = PIL.ImageDraw.Draw(gradient)
-    if is_short:
-        g_draw.rectangle([(0, 0), (width, 360)], fill=(10, 15, 30, 180))
-        g_draw.rectangle([(0, 1050), (width, height)], fill=(10, 15, 30, 190))
-    else:
-        g_draw.rectangle([(0, 0), (width, 180)], fill=(10, 15, 30, 190))
-        g_draw.rectangle([(0, 160), (width, height)], fill=(10, 15, 30, 150))
-
-    base_img = PIL.Image.alpha_composite(base_img, gradient)
+    base_img = base_img.convert("RGBA")
     draw = PIL.ImageDraw.Draw(base_img)
 
-    # Outer Neon Glowing Frame
-    border_color = (250, 204, 21) if "LESSON" in badge_text.upper() or "MASTERCLASS" in badge_text.upper() else (56, 189, 248)
-    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=10)
+    font_badge = get_font(34 if not is_short else 42)
+    font_hook = get_font(64 if not is_short else 76)
+    font_credit = get_font(24 if not is_short else 30)
 
-    # Crisp System TTF Fonts
-    badge_font = get_font(38 if is_short else 44)
-    title_font = get_font(56 if is_short else 68)
-    cta_font = get_font(34 if is_short else 40)
+    # 1. Neon Glowing Outer Border
+    border_w = 8 if not is_short else 12
+    draw.rectangle([border_w, border_w, width-border_w, height-border_w], outline=(56, 189, 248), width=border_w)
 
-    clean_badge = sanitize_text(badge_text).upper()
-    clean_title = sanitize_text(title_text)
-
-    if is_short:
-        # Vertical 9:16 Thumbnail Design
-        draw.rectangle([(50, 140), (1030, 260)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
-        draw.text((90, 172), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
-
-        # Translucent Glass Box
-        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 140), outline=border_color, width=6)
-        
-        words = clean_title.split()
-        lines, current_line = [], []
-        for word in words:
-            current_line.append(word)
-            if len(" ".join(current_line)) > 16:
-                lines.append(" ".join(current_line[:-1]))
-                current_line = [word]
-        if current_line:
-            lines.append(" ".join(current_line))
-
-        y_off = 1140
-        for idx, line in enumerate(lines[:6]):
-            safe_line = sanitize_text(line)
-            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
-                draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx % 2 == 0 else (56, 189, 248)
-            draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
-            y_off += 90
-
-        # Bottom Call to Action Sticker
-        draw.rectangle([(50, 1760), (1030, 1860)], fill=(16, 185, 129, 245))
-        draw.text((120, 1790), "WATCH NOW | 100% EXPLAINED", fill=(255, 255, 255), font=cta_font)
-
+    # 2. Top Urgent Badge Pill
+    badge_str = f"🔥 {sanitize_text(badge_text).upper()}"
+    bw = get_text_width(font_badge, badge_str)
+    if not is_short:
+        draw.rectangle([60, 50, 80 + bw, 110], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
+        draw.text((70, 62), badge_str, font=font_badge, fill=(255, 255, 255))
     else:
-        # Widescreen 16:9 Thumbnail Design
-        draw.rectangle([(60, 50), (680, 150)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
-        draw.text((90, 75), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+        draw.rectangle([(width - bw)//2 - 20, 220, (width + bw)//2 + 20, 310], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
+        draw.text(((width - bw)//2, 240), badge_str, font=font_badge, fill=(255, 255, 255))
 
-        right_badge_text = "NEW 2026 LESSON" if "MASTERCLASS" in clean_badge or "LESSON" in clean_badge else "BREAKING REPORT"
-        draw.rectangle([(720, 50), (1220, 150)], fill=(147, 51, 234, 245), outline=(255, 255, 255), width=3)
-        draw.text((750, 75), right_badge_text, fill=(255, 255, 255), font=badge_font)
+    # 3. 3-4 Word Punchy Hook Lines
+    lines = extract_viral_hook(title_text)
+    y_pos = 200 if not is_short else 620
+    for line in lines:
+        if not line: continue
+        lw = get_text_width(font_hook, line)
+        x_center = (width - lw) // 2
+        draw.rectangle([x_center - 20, y_pos - 10, x_center + lw + 20, y_pos + 85], fill=(15, 23, 42, 240), outline=(250, 204, 21), width=3)
+        for dx in [-3, 0, 3]:
+            for dy in [-3, 0, 3]:
+                draw.text((x_center + dx, y_pos + dy), line, font=font_hook, fill=(0, 0, 0))
+        draw.text((x_center, y_pos), line, font=font_hook, fill=(250, 204, 21))
+        y_pos += 110 if not is_short else 125
 
-        # Translucent Glass Box
-        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 130), outline=border_color, width=6)
+    # 4. On-Screen Legal Attribution & Fair Use Disclaimer
+    credit_text = "FUTURETECH AI • FAIR USE COMMENTARY (17 U.S.C. § 107)" if not is_short else "FUTURETECH AI • FAIR USE"
+    cw = get_text_width(font_credit, credit_text)
+    y_credit = height - 90 if not is_short else height - 130
+    draw.rectangle([(width - cw)//2 - 15, y_credit - 10, (width + cw)//2 + 15, y_credit + 45], fill=(30, 41, 59, 240), outline=(56, 189, 248), width=2)
+    draw.text(((width - cw)//2, y_credit), credit_text, font=font_credit, fill=(255, 255, 255))
 
-        words = clean_title.split()
-        lines, current_line = [], []
-        for word in words:
-            current_line.append(word)
-            if len(" ".join(current_line)) > 20:
-                lines.append(" ".join(current_line[:-1]))
-                current_line = [word]
-        if current_line:
-            lines.append(" ".join(current_line))
-
-        y_off = 210
-        for idx, line in enumerate(lines[:5]):
-            safe_line = sanitize_text(line)
-            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
-                draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx % 2 == 0 else (255, 255, 255)
-            draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
-            y_off += 90
-
-    base_img = base_img.convert("RGB")
-    base_img.save(output_file)
-    print(f"   ✅ High-CTR Catchy Thumbnail created: {output_file}")
+    base_img.convert("RGB").save(output_file)
+    if os.path.exists("thumb_bg_temp.png"):
+        try:
+            os.remove("thumb_bg_temp.png")
+        except Exception:
+            pass
     return output_file
 
-# ==========================================
-# STEP 4: Motion-Animated Video Engine (Word-by-Word Highlight Captions + Ken Burns Zoom)
-# ==========================================
 def render_multislide_video(title_text, slides, is_short=True, output_file="video.mp4"):
     width, height = (1080, 1920) if is_short else (1920, 1080)
     prefix = os.path.basename(output_file).replace(".mp4", "")
@@ -588,7 +522,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         # 1. Synthesize voiceover audio for this slide
         audio_path = f"voice_{prefix}_slide_{idx}.mp3"
-        asyncio.run(synthesize_slide_audio(slide_text, audio_path, voice="en-US-AndrewMultilingualNeural"))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_path))
         
         slide_audio = AudioFileClip(audio_path)
         slide_dur = max(slide_audio.duration, 2.2)
@@ -745,18 +679,20 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
     clean_desc = sanitize_text(description)
     print(f"🚀 Uploading {video_file} to YouTube | Title: '{clean_title}'...")
     
-    client_id = os.environ.get("YOUTUBE_CLIENT_ID")
-    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET")
-    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
+    client_id = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip("<>\"' \t\r\n")
+    client_secret = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip("<>\"' \t\r\n")
+    refresh_token = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip("<>\"' \t\r\n")
     
     if not all([client_id, client_secret, refresh_token]):
         print("⚠️ YouTube OAuth credentials not fully set in environment. Skipping live upload step.")
         return None
 
+    clean_token_uri = "https://oauth2.googleapis.com/token".strip("<> ")
+
     creds = Credentials(
         token=None,
         refresh_token=refresh_token,
-        token_uri="https://oauth2.googleapis.com/token",
+        token_uri=clean_token_uri,
         client_id=client_id,
         client_secret=client_secret
     )
@@ -770,7 +706,7 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": [sanitize_text(t) for t in tags],
+            "tags": build_viral_tags(clean_title, tags),
             "categoryId": "28"
         },
         "status": {

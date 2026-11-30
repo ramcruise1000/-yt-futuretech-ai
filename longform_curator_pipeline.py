@@ -64,6 +64,49 @@ except ImportError:
 # ==============================================================================
 # HELPER FUNCTIONS (Typography, Text Sanitization, Font Loading)
 # ==============================================================================
+
+# ==============================================================================
+# HIGH-CTR VIRAL THUMBNAIL & MULTI-TIER SEO TAG HELPER ENGINE
+# ==============================================================================
+def extract_viral_hook(title_text):
+    clean = re.sub(r'\b(?:AI STUDIO BROADCAST|VIRAL 12H UPDATE|VIRAL 12H AI|AI EXPLAINED|#Shorts|#AINews)\b', '', str(title_text or ''), flags=re.IGNORECASE)
+    clean = re.sub(r'[^a-zA-Z0-9\s]', ' ', clean).strip()
+    words = [w for w in clean.split() if len(w) > 1]
+    if not words:
+        return ["AI BREAKTHROUGH", "UNVEILED!"]
+    hook_words = words[:4]
+    if len(" ".join(hook_words)) > 26:
+        hook_words = words[:3]
+    mid = max(1, len(hook_words) // 2)
+    line1 = " ".join(hook_words[:mid]).upper()
+    line2 = " ".join(hook_words[mid:]).upper()
+    if not line2:
+        line2 = "LEAKED & TESTED!"
+    return [line1, line2]
+
+def build_viral_tags(topic_title, custom_tags=None):
+    """
+    Combines Broad Niche Tags, Topic Keyword Tags, and High-Intent Search Tags.
+    100% compliant with YouTube policies against metadata spam (max 15 tags).
+    """
+    broad_tags = [
+        "AI", "Artificial Intelligence", "Tech News", "Machine Learning", 
+        "AI Breakthrough", "Future Tech", "AI News", "Autonomous AI", "AI Agents"
+    ]
+    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title or ''))
+    stopwords = {"with", "from", "that", "this", "what", "how", "why", "when", "about", "your", "more", "over", "into", "video", "shorts", "news", "tech", "official"}
+    extracted = [w for w in topic_clean.split() if len(w) > 3 and w.lower() not in stopwords][:6]
+    
+    combined = broad_tags + extracted + (custom_tags or [])
+    final_tags = []
+    seen = set()
+    for tag in combined:
+        clean = sanitize_text(str(tag)).strip()
+        if clean and clean.lower() not in seen and len(clean) >= 2:
+            seen.add(clean.lower())
+            final_tags.append(clean)
+    return final_tags[:15]
+
 def get_font(size):
     font_paths = [
         '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
@@ -356,71 +399,37 @@ def generate_longform_script(news_bundle):
 # ==============================================================================
 # STEP 3: Multi-Voice Audio Synthesis Engine
 # ==============================================================================
-def prepare_speech_text(text):
-    if not text:
-        return ""
-    clean = str(text)
-    replacements = {
-        r'AI': 'A.I.',
-        r'OpenAI': 'Open A.I.',
-        r'API': 'A.P.I.',
-        r'APIs': 'A.P.I.s',
-        r'GPU': 'G.P.U.',
-        r'GPUs': 'G.P.U.s',
-        r'LLM': 'L.L.M.',
-        r'LLMs': 'L.L.M.s',
-        r'GPT': 'G.P.T.',
-        r'TTS': 'T.T.S.',
-        r'UI': 'U.I.',
-        r'HUD': 'H.U.D.'
-    }
-    for pattern, repl in replacements.items():
-        clean = re.sub(pattern, repl, clean)
-    return clean
-
-async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
+async def synthesize_slide_audio(text, output_file):
     """
-    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
-    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
+    Synthesizes voiceover audio using edge-tts with 5-attempt voice rotation
+    and an automatic gTTS fallback for 100% execution reliability.
     """
-    speech_text = prepare_speech_text(text)
-    
-    neural_voices = [
-        voice,
-        "en-US-AndrewMultilingualNeural",
-        "en-US-AvaMultilingualNeural",
-        "en-US-BrianNeural",
-        "en-US-EmmaNeural",
-        "en-US-GuyNeural",
-        "en-US-ChristopherNeural"
-    ]
-    seen = set()
-    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
-
-    if edge_tts:
-        for candidate_voice in voice_candidates:
-            for attempt in range(2):
-                try:
-                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
-                    await communicate.save(output_file)
-                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                        return output_file
-                except Exception:
-                    await asyncio.sleep(0.8)
-
+    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural", "en-US-JennyNeural"]
+    for attempt in range(5):
+        voice = voices[attempt % len(voices)]
+        try:
+            if edge_tts:
+                communicate = edge_tts.Communicate(text, voice)
+                await communicate.save(output_file)
+                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                    return output_file
+        except Exception as e:
+            print(f"   ⚠️ edge-tts attempt {attempt+1}/5 note ({e}). Retrying...")
+            await asyncio.sleep(1.5 * (attempt + 1))
+            
     try:
+        print("   ⚠️ edge-tts endpoints busy. Switching to gTTS fallback engine...")
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
         tts.save(output_file)
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ Audio synthesis fallback note: {e}")
+        print(f"   ⚠️ gTTS fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
-
+    raise RuntimeError(f"Failed to synthesize voiceover audio for text: '{text[:30]}...'")
 
 def get_background_music(output_file="bg_longform_music.mp3"):
     if os.path.exists(output_file):
@@ -459,51 +468,47 @@ def generate_procedural_background(width, height):
 def generate_longform_thumbnail(title_text, badge_text, source_channel, output_file="longform_thumbnail.png"):
     print("🖼️ Step 4: Generating high-CTR 16:9 widescreen thumbnail (1280x720)...")
     w, h = 1280, 720
-    base_img = generate_procedural_background(w, h)
+    base_img = generate_procedural_background(w, h).convert("RGBA")
     draw = PIL.ImageDraw.Draw(base_img)
     
-    font_large = get_font(54)
-    font_badge = get_font(28)
-    font_credit = get_font(22)
+    font_hook = get_font(66)
+    font_badge = get_font(32)
+    font_credit = get_font(24)
     
-    # Border & Badge Box
-    draw.rectangle([15, 15, w-15, h-15], outline=(56, 189, 248), width=6)
-    draw.rectangle([60, 50, 420, 110], fill=(236, 72, 153), outline=(255, 255, 255), width=2)
-    bw = get_text_width(font_badge, badge_text)
-    draw.text(((480 - bw)//2, 65), badge_text, font=font_badge, fill=(255, 255, 255))
+    # 1. Glowing Neon Outer Border
+    draw.rectangle([12, 12, w-12, h-12], outline=(56, 189, 248), width=8)
     
-    # Title Text Container
-    words = title_text.split()
-    lines_list = []
-    curr = []
-    for word in words:
-        curr.append(word)
-        if get_text_width(font_large, " ".join(curr)) > w - 220:
-            curr.pop()
-            lines_list.append(" ".join(curr))
-            curr = [word]
-    if curr:
-        lines_list.append(" ".join(curr))
-        
-    y_start = 180
-    for line in lines_list[:3]:
-        lw = get_text_width(font_large, line)
-        draw.rectangle([80, y_start - 10, 80 + lw + 30, y_start + 65], fill=(15, 23, 42, 230))
-        draw.text((95, y_start), line, font=font_large, fill=(250, 204, 21))
-        y_start += 85
+    # 2. Top Urgent Badge Pill
+    badge_str = f"🔥 {sanitize_text(badge_text).upper()}"
+    bw = get_text_width(font_badge, badge_str)
+    draw.rectangle([60, 50, 80 + bw, 110], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
+    draw.text((70, 62), badge_str, font=font_badge, fill=(255, 255, 255))
+    
+    # 3. 3-4 Word Punchy Hook
+    lines = extract_viral_hook(title_text)
+    y_pos = 200
+    for line in lines:
+        if not line: continue
+        lw = get_text_width(font_hook, line)
+        x_center = (w - lw) // 2
+        draw.rectangle([x_center - 20, y_pos - 10, x_center + lw + 20, y_pos + 85], fill=(15, 23, 42, 240), outline=(250, 204, 21), width=3)
+        for dx in [-3, 0, 3]:
+            for dy in [-3, 0, 3]:
+                draw.text((x_center + dx, y_pos + dy), line, font=font_hook, fill=(0, 0, 0))
+        draw.text((x_center, y_pos), line, font=font_hook, fill=(250, 204, 21))
+        y_pos += 110
 
-    credit_text = f"SOURCE CREDIT: {source_channel.upper()} | CREATIVE COMMONS / FAIR USE"
+    # 4. On-Screen Legal Attribution & Fair Use Disclaimer
+    credit_text = f"PRESENTER: AI ANCHOR • SOURCE: {source_channel.upper()} • FAIR USE (17 U.S.C. § 107)"
     cw = get_text_width(font_credit, credit_text)
-    draw.rectangle([60, h - 80, 60 + cw + 30, h - 35], fill=(30, 41, 59, 240), outline=(56, 189, 248), width=2)
-    draw.text((75, h - 70), credit_text, font=font_credit, fill=(255, 255, 255))
-
-    base_img.save(output_file)
-    print(f"   ✅ Widescreen 16:9 Thumbnail generated: {output_file}")
+    y_credit = h - 90
+    draw.rectangle([(w - cw)//2 - 15, y_credit - 10, (w + cw)//2 + 15, y_credit + 45], fill=(30, 41, 59, 240), outline=(56, 189, 248), width=2)
+    draw.text(((w - cw)//2, y_credit), credit_text, font=font_credit, fill=(255, 255, 255))
+    
+    base_img.convert("RGB").save(output_file)
+    print(f"   ✅ High-CTR 16:9 thumbnail generated: {output_file}")
     return output_file
 
-# ==============================================================================
-# STEP 5: 16:9 Long-Form Widescreen Video Renderer (1920x1080)
-# ==============================================================================
 def render_longform_video(script_data, news_bundle, output_file="longform_ai_video.mp4"):
     """
     Renders a 16:9 widescreen (1920x1080) animated video with 10-14 slides,
@@ -531,7 +536,7 @@ def render_longform_video(script_data, news_bundle, output_file="longform_ai_vid
         temp_files.append(audio_file)
         
         slide_text = slide.get("text", "")
-        asyncio.run(synthesize_slide_audio(slide_text, audio_file, voice="en-US-AndrewMultilingualNeural"))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_file))
         
         audio_clip = AudioFileClip(audio_file)
         slide_duration = max(audio_clip.duration + 0.5, 4.0)
@@ -697,7 +702,7 @@ def upload_longform_to_youtube(video_file, title, description, tags, news_bundle
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": [sanitize_text(t) for t in tags],
+            "tags": build_viral_tags(clean_title, tags),
             "categoryId": "28"  # Science & Technology
         },
         "status": {

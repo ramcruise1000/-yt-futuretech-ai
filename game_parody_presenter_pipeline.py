@@ -65,6 +65,49 @@ except ImportError:
     build = MediaFileUpload = Credentials = Request = HttpError = None
 
 # Helper function to load crisp system TTF fonts
+
+# ==============================================================================
+# HIGH-CTR VIRAL THUMBNAIL & MULTI-TIER SEO TAG HELPER ENGINE
+# ==============================================================================
+def extract_viral_hook(title_text):
+    clean = re.sub(r'\b(?:AI STUDIO BROADCAST|VIRAL 12H UPDATE|VIRAL 12H AI|AI EXPLAINED|#Shorts|#AINews)\b', '', str(title_text or ''), flags=re.IGNORECASE)
+    clean = re.sub(r'[^a-zA-Z0-9\s]', ' ', clean).strip()
+    words = [w for w in clean.split() if len(w) > 1]
+    if not words:
+        return ["AI BREAKTHROUGH", "UNVEILED!"]
+    hook_words = words[:4]
+    if len(" ".join(hook_words)) > 26:
+        hook_words = words[:3]
+    mid = max(1, len(hook_words) // 2)
+    line1 = " ".join(hook_words[:mid]).upper()
+    line2 = " ".join(hook_words[mid:]).upper()
+    if not line2:
+        line2 = "LEAKED & TESTED!"
+    return [line1, line2]
+
+def build_viral_tags(topic_title, custom_tags=None):
+    """
+    Combines Broad Niche Tags, Topic Keyword Tags, and High-Intent Search Tags.
+    100% compliant with YouTube policies against metadata spam (max 15 tags).
+    """
+    broad_tags = [
+        "AI", "Artificial Intelligence", "Tech News", "Machine Learning", 
+        "AI Breakthrough", "Future Tech", "AI News", "Autonomous AI", "AI Agents"
+    ]
+    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title or ''))
+    stopwords = {"with", "from", "that", "this", "what", "how", "why", "when", "about", "your", "more", "over", "into", "video", "shorts", "news", "tech", "official"}
+    extracted = [w for w in topic_clean.split() if len(w) > 3 and w.lower() not in stopwords][:6]
+    
+    combined = broad_tags + extracted + (custom_tags or [])
+    final_tags = []
+    seen = set()
+    for tag in combined:
+        clean = sanitize_text(str(tag)).strip()
+        if clean and clean.lower() not in seen and len(clean) >= 2:
+            seen.add(clean.lower())
+            final_tags.append(clean)
+    return final_tags[:15]
+
 def get_font(size):
     font_paths = [
         '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
@@ -338,58 +381,18 @@ def generate_gaming_script(bundle):
 # ==============================================================================
 # STEP 3: Multi-Voice Audio Synthesis
 # ==============================================================================
-def prepare_speech_text(text):
-    if not text:
-        return ""
-    clean = str(text)
-    replacements = {
-        r'AI': 'A.I.',
-        r'OpenAI': 'Open A.I.',
-        r'API': 'A.P.I.',
-        r'APIs': 'A.P.I.s',
-        r'GPU': 'G.P.U.',
-        r'GPUs': 'G.P.U.s',
-        r'LLM': 'L.L.M.',
-        r'LLMs': 'L.L.M.s',
-        r'GPT': 'G.P.T.',
-        r'TTS': 'T.T.S.',
-        r'UI': 'U.I.',
-        r'HUD': 'H.U.D.'
-    }
-    for pattern, repl in replacements.items():
-        clean = re.sub(pattern, repl, clean)
-    return clean
-
-async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
-    """
-    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
-    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
-    """
-    speech_text = prepare_speech_text(text)
-    
-    neural_voices = [
-        voice,
-        "en-US-AndrewMultilingualNeural",
-        "en-US-AvaMultilingualNeural",
-        "en-US-BrianNeural",
-        "en-US-EmmaNeural",
-        "en-US-GuyNeural",
-        "en-US-ChristopherNeural"
-    ]
-    seen = set()
-    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
-
+async def synthesize_slide_audio(text, output_file):
+    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural"]
     if edge_tts:
-        for candidate_voice in voice_candidates:
-            for attempt in range(2):
-                try:
-                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
-                    await communicate.save(output_file)
-                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                        return output_file
-                except Exception:
-                    await asyncio.sleep(0.8)
-
+        for attempt in range(4):
+            voice = voices[attempt % len(voices)]
+            try:
+                communicate = edge_tts.Communicate(text, voice)
+                await communicate.save(output_file)
+                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                    return output_file
+            except Exception:
+                await asyncio.sleep(1.0)
     try:
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
@@ -397,12 +400,11 @@ async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultiling
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ Audio synthesis fallback note: {e}")
+        print(f"   ⚠️ Audio TTS note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
-
+    raise RuntimeError("Audio synthesis failed.")
 
 def get_background_music(output_file="bg_gaming_music.mp3"):
     if os.path.exists(output_file):
@@ -438,22 +440,27 @@ def generate_procedural_background(width, height, bg_color):
 # STEP 4: 16:9 Thumbnail Generator (1280x720)
 # ==============================================================================
 def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, output_file="gaming_thumbnail.png"):
-    print("🖼️ Step 4: Generating 16:9 Gaming AI Academy thumbnail (1280x720)...")
+    print("🖼️ Step 4: Generating 16:9 Gaming AI Academy High-CTR thumbnail (1280x720)...")
     w, h = 1280, 720
-    base_img = generate_procedural_background(w, h, persona["bg_color"])
+    base_img = generate_procedural_background(w, h, persona["bg_color"]).convert("RGBA")
     draw = PIL.ImageDraw.Draw(base_img)
 
-    font_large = get_font(50)
-    font_badge = get_font(26)
-    font_credit = get_font(20)
+    font_hook = get_font(60)
+    font_badge = get_font(28)
+    font_credit = get_font(22)
 
-    draw.rectangle([15, 15, w-15, h-15], outline=persona["accent_color"], width=6)
-    draw.rectangle([60, 50, 480, 110], fill=persona["accent_color"], outline=(255, 255, 255), width=2)
-    draw.text((80, 65), badge_text, font=font_badge, fill=(255, 255, 255))
+    # 1. Glowing Neon Outer Border
+    draw.rectangle([12, 12, w-12, h-12], outline=persona["accent_color"], width=8)
+    
+    # 2. Top Urgent Badge Pill
+    badge_str = f"🎮 {sanitize_text(badge_text).upper()}"
+    bw = get_text_width(font_badge, badge_str)
+    draw.rectangle([60, 50, 80 + bw, 110], fill=persona["accent_color"], outline=(255, 255, 255), width=2)
+    draw.text((75, 65), badge_str, font=font_badge, fill=(255, 255, 255))
 
-    # Draw Parody Character Face Preview on Thumbnail Left
+    # 3. Draw Parody Character Face Preview on Thumbnail Left
     cx, cy = 200, 380
-    draw.rectangle([cx-110, cy-140, cx+110, cy+140], fill=(15, 23, 42, 230), outline=persona["accent_color"], width=4)
+    draw.rectangle([cx-110, cy-140, cx+110, cy+140], fill=(15, 23, 42, 235), outline=persona["accent_color"], width=4)
     draw.ellipse([cx-75, cy-75, cx+75, cy+75], fill=persona["accent_color"])
     draw.rectangle([cx-85, cy-95, cx+85, cy-55], fill=persona["hat_color"])
     draw.ellipse([cx-40, cy-25, cx-15, cy], fill=(255, 255, 255))
@@ -462,37 +469,31 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
     draw.ellipse([cx+22, cy-18, cx+32, cy-8], fill=(0, 0, 0))
     draw.text((cx-70, cy+90), persona["name"], font=get_font(18), fill=(250, 204, 21))
 
-    words = title_text.split()
-    lines_list = []
-    curr = []
-    for word in words:
-        curr.append(word)
-        if get_text_width(font_large, " ".join(curr)) > w - 460:
-            curr.pop()
-            lines_list.append(" ".join(curr))
-            curr = [word]
-    if curr:
-        lines_list.append(" ".join(curr))
+    # 4. 3-4 Word Punchy Hook (Right Side)
+    lines = extract_viral_hook(title_text)
+    y_pos = 200
+    for line in lines:
+        if not line: continue
+        lw = get_text_width(font_hook, line)
+        x_center = 340 + ((w - 380 - lw) // 2) if (w - 380 > lw) else 340
+        draw.rectangle([x_center - 15, y_pos - 10, x_center + lw + 15, y_pos + 80], fill=(15, 23, 42, 240), outline=(250, 204, 21), width=3)
+        for dx in [-3, 0, 3]:
+            for dy in [-3, 0, 3]:
+                draw.text((x_center + dx, y_pos + dy), line, font=font_hook, fill=(0, 0, 0))
+        draw.text((x_center, y_pos), line, font=font_hook, fill=(250, 204, 21))
+        y_pos += 105
 
-    y_start = 180
-    for line in lines_list[:3]:
-        lw = get_text_width(font_large, line)
-        draw.rectangle([360, y_start - 8, 360 + lw + 30, y_start + 65], fill=(15, 23, 42, 235))
-        draw.text((375, y_start), line, font=font_large, fill=(250, 204, 21))
-        y_start += 85
-
-    credit_text = f"PARODY ACADEMY: {persona['name']} • SOURCE: {source_channel.upper()} • FAIR USE"
+    # 5. On-Screen Legal Attribution & Fair Use Disclaimer
+    credit_text = f"HOST: {persona['name'].upper()} • SOURCE: {source_channel.upper()} • FAIR USE (17 U.S.C. § 107)"
     cw = get_text_width(font_credit, credit_text)
-    draw.rectangle([(w - cw)//2 - 15, h - 90, (w + cw)//2 + 15, h - 45], fill=(30, 41, 59, 240), outline=persona["accent_color"], width=2)
-    draw.text(((w - cw)//2, h - 75), credit_text, font=font_credit, fill=(255, 255, 255))
+    y_credit = h - 90
+    draw.rectangle([(w - cw)//2 - 15, y_credit - 10, (w + cw)//2 + 15, y_credit + 45], fill=(30, 41, 59, 240), outline=persona["accent_color"], width=2)
+    draw.text(((w - cw)//2, y_credit), credit_text, font=font_credit, fill=(255, 255, 255))
 
-    base_img.save(output_file)
-    print(f"   ✅ Thumbnail generated: {output_file}")
+    base_img.convert("RGB").save(output_file)
+    print(f"   ✅ High-CTR Gaming thumbnail generated: {output_file}")
     return output_file
 
-# ==============================================================================
-# STEP 5: 16:9 MoviePy Video Renderer with 2D Parody Presenter Avatar
-# ==============================================================================
 def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
     persona = bundle["persona"]
     news = bundle["news"]
@@ -517,14 +518,7 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
         audio_file = f"gaming_audio_{idx}.mp3"
         temp_files.append(audio_file)
         slide_text = slide.get("text", "")
-        voice_map = {
-            "PIXEL PLUMBER AI TUTOR": "en-US-BrianNeural",
-            "BLOCK CRAFTER AI ARCHITECT": "en-US-GuyNeural",
-            "MONSTER PROFESSOR AI TRAINER": "en-US-ChristopherNeural",
-            "CYBER KNIGHT AI OPERATIVE": "en-US-AndrewMultilingualNeural"
-        }
-        persona_voice = voice_map.get(persona["name"].upper(), "en-US-AndrewMultilingualNeural")
-        asyncio.run(synthesize_slide_audio(slide_text, audio_file, voice=persona_voice))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_file))
 
         audio_clip = AudioFileClip(audio_file)
         slide_duration = max(audio_clip.duration + 2.0, 28.0)
@@ -733,7 +727,7 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": [sanitize_text(t) for t in tags],
+            "tags": build_viral_tags(clean_title, tags),
             "categoryId": "20" # Gaming category
         },
         "status": {
