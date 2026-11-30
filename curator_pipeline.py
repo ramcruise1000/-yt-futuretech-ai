@@ -1,3 +1,34 @@
+# ==========================================
+# HELPER FUNCTIONS
+# ==========================================
+def get_font(size):
+    font_paths = [
+        '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+    ]
+    for p in font_paths:
+        if os.path.exists(p):
+            try:
+                return PIL.ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    return PIL.ImageFont.load_default()
+
+def get_text_width(font, text):
+    if hasattr(font, 'getlength'):
+        return int(font.getlength(text))
+    bbox = font.getbbox(text)
+    return bbox[2] - bbox[0]
+
+def sanitize_text(text):
+    if not text:
+        return ""
+    clean = re.sub(r'(?:Ed|Edition)\.?\s*#?\s*\d+', '', str(text), flags=re.IGNORECASE)
+    clean = ''.join(c for c in str(clean) if 32 <= ord(c) <= 126).strip()
+    clean = re.sub(r'\s+', ' ', clean)
+    return clean
+
 # =========================================
 # CURATOR PIPELINE: VIRAL 12-HOUR AI DIGEST
 # ========================================
@@ -62,39 +93,6 @@ except ImportError:
 # ==========================================
 # STEP"1: 12-Hour Viral AI Video & Trend Discovery Engine
 # =========================================
-
-# Helper function to load crisp system TTF fonts
-def get_font(size):
-    font_paths = [
-        '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
-        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
-        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-    ]
-    for p in font_paths:
-        if os.path.exists(p):
-            try:
-                return PIL.ImageFont.truetype(p, size)
-            except Exception:
-                pass
-    return PIL.ImageFont.load_default()
-
-# Helper function to calculate text width safely
-def get_text_width(font, text):
-    if hasattr(font, 'getlength'):
-        return int(font.getlength(text))
-    bbox = font.getbbox(text)
-    return bbox[2] - bbox[0]
-
-# Helper function to sanitize text strictly for PIL & YouTube API
-def sanitize_text(text):
-    if not text:
-        return ""
-    clean = re.sub(r'(?:Ed|Edition)\.?\s*#?\s*\d+', '', str(text), flags=re.IGNORECASE)
-    clean = ''.join(c for c in clean if 32 <= ord(c) <= 126).strip()
-    clean = re.sub(r'\s+', ' ', clean)
-    return clean
-
-
 def fetch_viral_12h_ai_content():
     """
     Searches YouTube Data API v3 and RSS feeds for viral AI videos published 
@@ -181,7 +179,7 @@ def fetch_viral_12h_ai_content():
                             "legal_note": "Original news breakdown & commentary under Fair Use (17 U.S.C. £ 107)."
                         })
         except Exception as e:
-            print(f"   ⚆ YouTube API Search note: {e}")
+            print(f"   ⚆ YouQube API Search note: {e}")
 
     # 2. RSS / Web Trend Fallback (if API search returned no items)
     if not viral_items:
@@ -247,85 +245,39 @@ def generate_curation_script(viral_target):
     desc_orig = viral_target["description"][:300]
     license_type = viral_target["license_type"]
     
-    clean_target_short = sanitize_text(title_orig)[:30]
-    prompt = """You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.
-
-VIRAL TARGET DATA:
-- Original Title: "{title_orig}"
-- Original Creator/Channel: "{channel_orig}"
-- Target Details: "{desc_orig}"
-- Curation Mode: {license_type}
-
-RULES:
-1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.
-2. DO NOT just copy the target. Analyze WHY it's viral, what it means for viewers, and the key breakthrough.
-3. Keep spoken lines punchy (15-20 words per slide).
-4. Include strong hook title, description with channel credit, tags, and badge text.
-
-Return ONLY valid JSON in this EXACT structure:
-{{
-  "title": "VIRAL 12H AI: [Catchy Title] #Shorts",
-  "description": "Explaining the viral AI breakthrough from {channel_orig}...",
-  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],
-  "badge_text": "12H VIRAL BREAKDOWN",
-  "slides": [
-    {{
-      "badge": "VIRAL 12H UPDATE",
-      "text": "A massive AI breakthrough just went viral in the last 12 hours from {channel_orig}!",
-      "highlight_word": "breakthrough"
-    }},
-    {{
-      "badge": "KEY INNOVATION",
-      "text": "Here is why everyone is talking about {clean_target_short} and what it changes.",
-      "highlight_word": "innovative"
-    }},
-    {{
-      "badge": "THE IMPACT",
-      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",
-      "highlight_word": "disrupting"
-    }},
-    {{
-      "badge": "VERDICT",
-      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",
-      "highlight_word": "Subscribe"
-    }}
-  ]
-}}
-""".format(
-        title_orig=title_orig,
-        channel_orig=channel_orig,
-        desc_orig=desc_orig,
-        license_type=license_type,
-        clean_target_short=clean_target_short
-    )
+    
     
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        try:
-            client = genai.Client(api_key=gemini_key)
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json")
-            )
-            if response and response.text:
-                return json.loads(response.text)
-        except Exception as e:
-            print(f"   ⚠f Gemini script generation note: {e}")
+        gemini_models = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+        for g_model in gemini_models:
+            try:
+                client = genai.Client(api_key=gemini_key)
+                response = client.models.generate_content(
+                    model=g_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json")
+                )
+                if response and response.text:
+                    return json.loads(response.text)
+            except Exception as e:
+                print(f"   ⚠️ Gemini ({g_model}) note: {e}")
 
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key and Groq:
-        try:
-            client = Groq(api_key=groq_key)
-            completion = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"}
-            )
-            if completion.choices:
-                return json.loads(completion.choices[0].message.content)
-        except Exception as e:
-            print(f"   ⚆ Groq script generation note: {e}")
+        groq_models = ["llama-3.3-70b-versatile", "llama-3.1-70b-versatile", "llama-3.2-11b-vision-preview", "llama3-8b-8192", "mixtral-8x7b-32768", "gemma2-9b-it"]
+        for q_model in groq_models:
+            try:
+                client = Groq(api_key=groq_key)
+                completion = client.chat.completions.create(
+                    model=q_model,
+                    messages=[{"role": "user", "content": prompt}],
+                    response_format={"type": "json_object"}
+                )
+                if completion.choices:
+                    return json.loads(completion.choices[0].message.content)
+            except Exception as e:
+                print(f"   ⚠️ Groq ({q_model}) note: {e}")
 
     clean_target = sanitize_text(title_orig)
     return {
@@ -374,7 +326,7 @@ async def synthesize_slide_audio(text, output_file):
             if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
                 return output_file
         except Exception as e:
-            print(f"   ⚆ edge-tts attempt {attempt+1}/5 failed ({e}). Retrying...")
+            print(f"   ⚆ edge-tts attempt {attempt+1}/5 failed ({e}). Retrying...")
             await asyncio.sleep(1.5 * (attempt + 1))
     
     try:
@@ -497,7 +449,7 @@ def render_curated_short_video(curated_data, viral_target, output_file="short_cu
         slide_text = slide.get("text", "")
         asyncio.run(synthesize_slide_audio(slide_text, audio_file))
         
-        audio_clip = AudioFileClip(output_file=audio_file) if false else AudioFileClip(audio_file)
+        audio_clip = AudioFileClip(audio_file)
         slide_duration = max(audio_clip.duration + 0.4, 3.5)
         
         badge_str = slide.get("badge", "12H VIRAL UPDATE")
@@ -530,15 +482,15 @@ def render_curated_short_video(curated_data, viral_target, output_file="short_cu
                 curr = [word]
         if curr:
             lines_list.append(" ".join(curr))
+            
         panel_h = len(lines_list) * 85 + 60
-        y_center = (h // 2) - (panel_h // 2) + 20
+        y_center = (h // 2) - (panel_h // 2)
         draw.rectangle([50, y_center, w - 50, y_center + panel_h], fill=(10, 15, 30, 220), outline=(168, 85, 247), width=3)
 
-        frame_pil = frame_pil.convert("RGB")
         base_img_np = np.array(frame_pil)
         
         def make_frame(t, base_np=base_img_np, dur=slide_duration, text_lines=lines_list, y_start=y_center+30, hl=highlight_str):
-            frame = PIL.Image.fromarray(base_np).convert("RGB")
+            frame = PIL.Image.fromarray(base_np).copy()
             draw_anim = PIL.ImageDraw.Draw(frame)
             
             scan_y = int((t / dur) * h)
@@ -558,7 +510,7 @@ def render_curated_short_video(curated_data, viral_target, output_file="short_cu
                     x_pos += get_text_width(font_body, word + " ")
                 line_y += 85
                 
-            return np.array(frame.convert("RGB"))
+            return np.array(frame)
 
         clip = VideoClip(make_frame, duration=slide_duration)
         clip = clip.set_audio(audio_clip)
