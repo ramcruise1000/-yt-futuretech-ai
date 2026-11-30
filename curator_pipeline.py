@@ -7,6 +7,9 @@ import json
 import time
 import random
 import asyncio
+
+def prepare_speech_text(text):
+    return text.replace("AI", "A.I.").replace("OpenAI", "Open A.I.").replace("GPU", "G.P.U.").replace("LLM", "L.L.M.").replace("GPT", "G.P.T.").replace("API", "A.P.I.")
 import warnings
 import requests
 import urllib.parse
@@ -201,101 +204,96 @@ def generate_curation_script(viral_target):
     Generates a 100% original, transformative commentary & breakdown script 
     based on the 12-hour viral video item. Uses Gemini / Groq / OpenRouter / Procedural fallback.
     """
-    print("🎬 Step 2: Generating transformative commentary & viral Shorts script...")
+    print("𝞥 Step 2: Generating transformative commentary & viral Shorts script...")
     
     title_orig = viral_target["title"]
     channel_orig = viral_target["channel"]
     desc_orig = viral_target["description"][:300]
     license_type = viral_target["license_type"]
     
-    prompt_lines = [
-        "You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.",
-        "",
-        "VIRAL TARGET DATA:",
-        f"- Original Title: \"{title_orig}\"",
-        f"- Original Creator/Channel: \"{channel_orig}\"",
-        f"- Target Details: \"{desc_orig}\"",
-        f"- Curation Mode: {license_type}",
-        "",
-        "RULES:",
-        "1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.",
-        "2. DO NOT just copy the target. Analyze WHY it is viral, what it means for viewers, and the key breakthrough.",
-        "3. Keep spoken lines punchy (15-20 words per slide).",
-        "4. Include strong hook title, description with channel credit, tags, and badge text.",
-        "5. CRITICAL LANGUAGE RULE: Must be strictly 100% in ENGLISH.",
-        "",
-        "Return ONLY valid JSON in this EXACT structure:",
-        "{",
-        '  "title": "VIRAL 12H AI: [Catchy Title] #Shorts",',
-        f'  "description": "Explaining the viral AI breakthrough from {channel_orig}...",',
-        '  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],',
-        '  "badge_text": "12H VIRAL BREAKDOWN",',
-        '  "slides": [',
-        '    {',
-        '      "badge": "VIRAL 12H UPDATE",',
-        f'      "text": "A massive AI breakthrough just went viral in the last 12 hours from {channel_orig}!",',
-        '      "highlight_word": "breakthrough"',
-        '    },',
-        '    {',
-        '      "badge": "KEY INNOVATION",',
-        f'      "text": "Here is why everyone is talking about {title_orig[:30]} and what it changes.",',
-        '      "highlight_word": "innovative"',
-        '    },',
-        '    {',
-        '      "badge": "THE IMPACT",',
-        '      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",',
-        '      "highlight_word": "disrupting"',
-        '    },',
-        '    {',
-        '      "badge": "VERDICT",',
-        '      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",',
-        '      "highlight_word": "Subscribe"',
-        '    }',
-        '  ]',
-        "}"
-    ]
-    prompt = "\n".join(prompt_lines)
+    prompt = f"""You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.
+
+VIRAL TARGET DATA:
+- Original Title: "{title_orig}"
+- Original Creator/Channel: "{channel_orig}"
+- Target Details: "{desc_orig}"
+- Curation Mode: {license_type}
+
+RULES:
+1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.
+2. DO NOT just copy the target. Analyze WHY it's viral, what it means for viewers, and the key breakthrough.
+3. Keep spoken lines punchy (15-20 words per slide).
+4. Include strong hook title, description with channel credit, tags, and badge text.
+
+Return ONLY valid JSON in this EXACT structure:
+{
+  "title": "VIRAL 12H AI: [Catchy Title] #Shorts",
+  "description": "Explaining the viral AI breakthrough from {channel_orig}...",
+  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],
+  "badge_text": "12H VIRAL BREAKDOWN",
+  "slides": [
+    {
+      "badge": "VIRAL 12H UPDATE",
+      "text": "A massive AI breakthrough just went viral in the last 12 hours from {channel_orig}!",
+      "highlight_word": "breakthrough"
+    },
+    {
+      "badge": "KEY INNOVATION",
+      "text": "Here is why everyone is talking about {title_orig[:30]} and what it changes.",
+      "highlight_word": "innovative"
+    },
+    {
+      "badge": "THE IMPACT",
+      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",
+      "highlight_word": "disrupting"
+    },
+    {
+      "badge": "VERDICT",
+      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",
+      "highlight_word": "Subscribe"
+    }
+  ]
+}
+"""
     
-    gemini_key = os.environ.get("GEMINI_API_KEY")
+    gemiji_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
-            try:
-                client = genai.Client(api_key=gemini_key)
-                response = client.models.generate_content(
-                    model=g_model,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(response_mime_type="application/json")
-                )
-                if response and response.text:
-                    return json.loads(response.text)
-            except Exception as e:
-                print(f"   ⚠️ Gemini script generation note ({g_model}): {e}")
+        try:
+            client = genai.Client(api_key=gemini_key)
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json")
+            )
+            if response and response.text:
+                return json.loads(response.text)
+        except Exception as e:
+            print(f"   ⚠f Gemini script generation note: {e}")
 
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key and Groq:
-        for q_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "llama3-70b-8192"]:
-            try:
-                client = Groq(api_key=groq_key)
-                completion = client.chat.completions.create(
-                    model=q_model,
-                    messages=[{"role": "user", "content": prompt}],
-                    response_format={"type": "json_object"}
-                )
-                if completion.choices:
-                    return json.loads(completion.choices[0].message.content)
-            except Exception as e:
-                print(f"   ⚠️ Groq script generation note ({q_model}): {e}")
+        try:
+            client = Groq(api_key=groq_key)
+            completion = client.chat.completions.create(
+                model="llama-3.3-70b-versatile",
+                messages=[{"role": "user", "content": prompt}],
+                response_format={"type": "json_object"}
+            )
+            if completion.choices:
+                return json.loads(completion.choices[0].message.content)
+        except Exception as e:
+            print(f"   ⚆ Groq script generation note: {eu}")
 
     clean_target = sanitize_text(title_orig)
     return {
-        "title": f"VIRAL 12H UPDATE: {clean_target[:50]} #Shorts",
+        "title": f"VIRAL 12H UPDATE: {clean_target[:00]} #Shorts",
         "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({viral_target['url']}).",
-        "tags": build_viral_tags(clean_target, ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"]),
+        "tags": ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"],
         "badge_text": "12H VIRAL BREAKDOWN",
         "slides": [
             {
                 "badge": "VIRAL 12H UPDATE",
-                "text": f"A major AI video just went viral in the last 12 hours created by {channel_orig}.",
+                "text": f"A major AI videor just went viral in the last 12 hours created by {channel_orig}.",
                 "highlight_word": "viral"
             },
             {
@@ -316,36 +314,37 @@ def generate_curation_script(viral_target):
         ]
     }
 
-def synthesize_slide_audio(text, output_file):
+# ========================================
+# STEP"3: Multi-Voice Audio Synthesis Engine
+# ========================================
+async def synthesize_slide_audio(text, output_file, voice="en-US-BrianNeural"):
     """
-    Synthesizes voiceover audio using edge-tts with 5-attempt voice rotation
+    Synthesizes natural human-like voiceover audio using edge-tts with voice modulation
     and an automatic gTTS fallback for 100% execution reliability.
     """
-    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural"]
-    for attempt in range(5):
-        voice = voices[attempt % len(voices)]
-        try:
-            communicate = edge_tts.Communicate(text, voice)
-            await communicate.save(output_file)
-            if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                return output_file
-        except Exception as e:
-            print(f"   ⚆ edge-tts attempt {attempt+1}/5 failed ({e}). Retrying...")
-            await asyncio.sleep(1.5 * (attempt + 1))
-    
+    spoken_text = prepare_speech_text(text)
+    if edge_tts:
+        for attempt in range(4):
+            try:
+                communicate = edge_tts.Communicate(spoken_text, voice=voice, rate="+3%", pitch="-1Hz")
+                await communicate.save(output_file)
+                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                    return output_file
+            except Exception as e:
+                print(f"   ⚠️ edge-tts attempt {attempt+1}/4 note ({e}). Retrying...")
+                await asyncio.sleep(1.0 * (attempt + 1))
     try:
-        print("   ⚠f edge-tts endpoints busy. Switching to gTTS fallback engine...")
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
         tts.save(output_file)
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠f gTTS fallback note: {e}")
+        print(f"   ⚠️ gTTS fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError(f"Failed to synthesize voiceover audio for slide text: '{text[:30]}...'")
+
 
 def get_background_music(output_file="bg_curator_music.mp3"):
     if os.path.exists(output_file):
