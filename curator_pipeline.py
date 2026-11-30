@@ -201,96 +201,101 @@ def generate_curation_script(viral_target):
     Generates a 100% original, transformative commentary & breakdown script 
     based on the 12-hour viral video item. Uses Gemini / Groq / OpenRouter / Procedural fallback.
     """
-    print("𝞥 Step 2: Generating transformative commentary & viral Shorts script...")
+    print("🎬 Step 2: Generating transformative commentary & viral Shorts script...")
     
     title_orig = viral_target["title"]
     channel_orig = viral_target["channel"]
     desc_orig = viral_target["description"][:300]
     license_type = viral_target["license_type"]
     
-    prompt = f"""You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.
-
-VIRAL TARGET DATA:
-- Original Title: "{title_orig}"
-- Original Creator/Channel: "{channel_orig}"
-- Target Details: "{desc_orig}"
-- Curation Mode: {license_type}
-
-RULES:
-1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.
-2. DO NOT just copy the target. Analyze WHY it's viral, what it means for viewers, and the key breakthrough.
-3. Keep spoken lines punchy (15-20 words per slide).
-4. Include strong hook title, description with channel credit, tags, and badge text.
-
-Return ONLY valid JSON in this EXACT structure:
-{
-  "title": "VIRAL 12H AI: [Catchy Title] #Shorts",
-  "description": "Explaining the viral AI breakthrough from {channel_orig}...",
-  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],
-  "badge_text": "12H VIRAL BREAKDOWN",
-  "slides": [
-    {
-      "badge": "VIRAL 12H UPDATE",
-      "text": "A massive AI breakthrough just went viral in the last 12 hours from {channel_orig}!",
-      "highlight_word": "breakthrough"
-    },
-    {
-      "badge": "KEY INNOVATION",
-      "text": "Here is why everyone is talking about {title_orig[:30]} and what it changes.",
-      "highlight_word": "innovative"
-    },
-    {
-      "badge": "THE IMPACT",
-      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",
-      "highlight_word": "disrupting"
-    },
-    {
-      "badge": "VERDICT",
-      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",
-      "highlight_word": "Subscribe"
-    }
-  ]
-}
-"""
+    prompt_lines = [
+        "You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.",
+        "",
+        "VIRAL TARGET DATA:",
+        f"- Original Title: \"{title_orig}\"",
+        f"- Original Creator/Channel: \"{channel_orig}\"",
+        f"- Target Details: \"{desc_orig}\"",
+        f"- Curation Mode: {license_type}",
+        "",
+        "RULES:",
+        "1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.",
+        "2. DO NOT just copy the target. Analyze WHY it is viral, what it means for viewers, and the key breakthrough.",
+        "3. Keep spoken lines punchy (15-20 words per slide).",
+        "4. Include strong hook title, description with channel credit, tags, and badge text.",
+        "5. CRITICAL LANGUAGE RULE: Must be strictly 100% in ENGLISH.",
+        "",
+        "Return ONLY valid JSON in this EXACT structure:",
+        "{",
+        '  "title": "VIRAL 12H AI: [Catchy Title] #Shorts",',
+        f'  "description": "Explaining the viral AI breakthrough from {channel_orig}...",',
+        '  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],',
+        '  "badge_text": "12H VIRAL BREAKDOWN",',
+        '  "slides": [',
+        '    {',
+        '      "badge": "VIRAL 12H UPDATE",',
+        f'      "text": "A massive AI breakthrough just went viral in the last 12 hours from {channel_orig}!",',
+        '      "highlight_word": "breakthrough"',
+        '    },',
+        '    {',
+        '      "badge": "KEY INNOVATION",',
+        f'      "text": "Here is why everyone is talking about {title_orig[:30]} and what it changes.",',
+        '      "highlight_word": "innovative"',
+        '    },',
+        '    {',
+        '      "badge": "THE IMPACT",',
+        '      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",',
+        '      "highlight_word": "disrupting"',
+        '    },',
+        '    {',
+        '      "badge": "VERDICT",',
+        '      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",',
+        '      "highlight_word": "Subscribe"',
+        '    }',
+        '  ]',
+        "}"
+    ]
+    prompt = "\n".join(prompt_lines)
     
-    gemiji_key = os.environ.get("GEMINI_API_KEY")
+    gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        try:
-            client = genai.Client(api_key=gemini_key)
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json")
-            )
-            if response and response.text:
-                return json.loads(response.text)
-        except Exception as e:
-            print(f"   ⚠f Gemini script generation note: {e}")
+        for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
+            try:
+                client = genai.Client(api_key=gemini_key)
+                response = client.models.generate_content(
+                    model=g_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json")
+                )
+                if response and response.text:
+                    return json.loads(response.text)
+            except Exception as e:
+                print(f"   ⚠️ Gemini script generation note ({g_model}): {e}")
 
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key and Groq:
-        try:
-            client = Groq(api_key=groq_key)
-            completion = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"}
-            )
-            if completion.choices:
-                return json.loads(completion.choices[0].message.content)
-        except Exception as e:
-            print(f"   ⚆ Groq script generation note: {eu}")
+        for q_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "llama3-70b-8192"]:
+            try:
+                client = Groq(api_key=groq_key)
+                completion = client.chat.completions.create(
+                    model=q_model,
+                    messages=[{"role": "user", "content": prompt}],
+                    response_format={"type": "json_object"}
+                )
+                if completion.choices:
+                    return json.loads(completion.choices[0].message.content)
+            except Exception as e:
+                print(f"   ⚠️ Groq script generation note ({q_model}): {e}")
 
     clean_target = sanitize_text(title_orig)
     return {
-        "title": f"VIRAL 12H UPDATE: {clean_target[:00]} #Shorts",
+        "title": f"VIRAL 12H UPDATE: {clean_target[:50]} #Shorts",
         "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({viral_target['url']}).",
-        "tags": ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"],
+        "tags": build_viral_tags(clean_target, ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"]),
         "badge_text": "12H VIRAL BREAKDOWN",
         "slides": [
             {
                 "badge": "VIRAL 12H UPDATE",
-                "text": f"A major AI videor just went viral in the last 12 hours created by {channel_orig}.",
+                "text": f"A major AI video just went viral in the last 12 hours created by {channel_orig}.",
                 "highlight_word": "viral"
             },
             {
@@ -311,10 +316,7 @@ Return ONLY valid JSON in this EXACT structure:
         ]
     }
 
-# ========================================
-# STEP"3: Multi-Voice Audio Synthesis Engine
-# ========================================
-async def synthesize_slide_audio(text, output_file):
+def synthesize_slide_audio(text, output_file):
     """
     Synthesizes voiceover audio using edge-tts with 5-attempt voice rotation
     and an automatic gTTS fallback for 100% execution reliability.
@@ -380,49 +382,52 @@ def generate_procedural_background(width, height):
 # STEP 4: High-CTR Viral Thumbnail Generator
 # =========================================
 def generate_curated_thumbnail(title_text, badge_text, source_channel, output_file="curated_thumbnail.png"):
-    print("🖼️ Step 4: Generating high-CTR viral Short thumbnail (1080x1920)...")
+    print("🖼️ Step 4: Generating high-CTR viral Short thumbnail...")
     w, h = 1080, 1920
-    base_img = generate_procedural_background(w, h).convert("RGBA")
+    base_img = generate_procedural_background(w, h)
     draw = PIL.ImageDraw.Draw(base_img)
     
-    font_hook = get_font(76)
-    font_badge = get_font(42)
-    font_credit = get_font(30)
+    font_large = get_font(72)
+    font_badge = get_font(38)
+    font_credit = get_font(32)
     
-    # 1. Glowing Neon Outer Border
-    draw.rectangle([18, 18, w-18, h-18], outline=(56, 189, 248), width=10)
+    draw.rectangle([20, 20, w-20, h-20], outline=(56, 189, 248), width=8)
+    draw.rectangle([80, 250, w-80, 340], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
+    bw = get_text_width(font_badge, badge_text)
+    draw.text(((w - bw)//2, 270), badge_text, font=font_badge, fill=(255, 255, 255))
     
-    # 2. Top Urgent Badge Pill
-    badge_str = f"🔥 {sanitize_text(badge_text).upper()}"
-    bw = get_text_width(font_badge, badge_str)
-    draw.rectangle([(w - bw)//2 - 20, 220, (w + bw)//2 + 20, 310], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
-    draw.text(((w - bw)//2, 240), badge_str, font=font_badge, fill=(255, 255, 255))
-    
-    # 3. 3-4 Word Punchy Hook
-    lines = extract_viral_hook(title_text)
-    y_pos = 620
-    for line in lines:
-        if not line: continue
-        lw = get_text_width(font_hook, line)
-        x_center = (w - lw) // 2
-        draw.rectangle([x_center - 20, y_pos - 10, x_center + lw + 20, y_pos + 95], fill=(15, 23, 42, 240), outline=(250, 204, 21), width=3)
-        for dx in [-3, 0, 3]:
-            for dy in [-3, 0, 3]:
-                draw.text((x_center + dx, y_pos + dy), line, font=font_hook, fill=(0, 0, 0))
-        draw.text((x_center, y_pos), line, font=font_hook, fill=(250, 204, 21))
-        y_pos += 125
+    words = title_text.split()
+    lines_list = []
+    curr = []
+    for word in words:
+        curr.append(word)
+        if get_text_width(font_large, " ".join(curr)) > w - 160:
+            curr.pop()
+            lines_list.append(" ".join(curr))
+            curr = [word]
+    if curr:
+        lines_list.append(" ".join(curr))
+        
+    y_start = 600
+    for line in lines_list[:4]:
+        lw = get_text_width(font_large, line)
+        draw.rectangle([(w - lw)//2 - 15, y_start - 10, (w + lw)//2 + 15, y_start + 85], fill=(15, 23, 42, 220))
+        draw.text(((w - lw)//2, y_start), line, font=font_large, fill=(250, 204, 21))
+        y_start += 110
 
-    # 4. On-Screen Legal Attribution & Fair Use Disclaimer
-    credit_text = f"SOURCE: {source_channel.upper()} • FAIR USE (17 U.S.C. § 107)"
+    credit_text = f"SOURCE: {source_channel.upper()} | CC-BY / FAIR USE"
     cw = get_text_width(font_credit, credit_text)
-    y_credit = h - 130
-    draw.rectangle([(w - cw)//2 - 15, y_credit - 10, (w + cw)//2 + 15, y_credit + 45], fill=(30, 41, 59, 240), outline=(56, 189, 248), width=2)
-    draw.text(((w - cw)//2, y_credit), credit_text, font=font_credit, fill=(255, 255, 255))
-    
-    base_img.convert("RGB").save(output_file)
-    print(f"   ✅ High-CTR Short thumbnail generated: {output_file}")
+    draw.rectangle([(w - cw)//2 - 20, h - 300, (w + cw)//2 + 20, h - 230], fill=(30, 41, 59, 230), outline=(56, 189, 248), width=2)
+    draw.text(((w - cw)//2, h - 280), credit_text, font=font_credit, fill=(255, 255, 255))
+
+    base_img.save(output_file)
+    print(f"   ✅ Thumbnail generated: {output_file}")
     return output_file
 
+
+# ==========================================
+# STEP"5: Transformative Visual & MoviePy Video Renderer
+# ========================================
 def render_curated_short_video(curated_data, viral_target, output_file="short_curated_video.mp4"):
     print("🎬 Step 5: Rendering transformational animated 9:16 Shorts video...")
     
@@ -549,7 +554,8 @@ def render_curated_short_video(curated_data, viral_target, output_file="short_cu
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": build_viral_tags(clean_title, tags),
+            "tags": [sanitize_text(t)
+                    for t in tags],
             "categoryId": "28"
         },
         "status": {
@@ -669,7 +675,8 @@ Narrated using AI synthesis and produced with automated technical curation tools
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": build_viral_tags(clean_title, tags),
+            "tags": [sanitize_text(t)
+                    for t in tags],
             "categoryId": "28"
         },
         "status": {
