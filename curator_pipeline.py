@@ -57,15 +57,27 @@ try:
     import edge_tts
 except ImportError:
     edge_tts = None
-from moviepy.editor import (
-    VideoClip, ImageClip, AudioFileClip, CompositeVideoClip, 
-    CompositeAudioClip, concatenate_videoclips
-)
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
-from google.oauth2.credentials import Credentials
-from google.auth.transport.requests import Request
-from googleapiclient.errors import HttpError
+try:
+    from moviepy.editor import (
+        VideoClip, ImageClip, AudioFileClip, CompositeVideoClip, 
+        CompositeAudioClip, concatenate_videoclips
+    )
+except ImportError:
+    try:
+        from moviepy.video.VideoClip import VideoClip, ImageClip
+        from moviepy.audio.AudioClip import AudioFileClip, CompositeAudioClip
+        from moviepy.video.compositing.CompositeVideoClip import CompositeVideoClip
+        from moviepy.video.compositing.concatenate import concatenate_videoclips
+    except ImportError:
+        VideoClip = ImageClip = AudioFileClip = CompositeVideoClip = CompositeAudioClip = concatenate_videoclips = None
+try:
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.errors import HttpError
+except ImportError:
+    build = MediaFileUpload = Credentials = Request = HttpError = None
 
 # ==========================================
 # STEP"1: 12-Hour Viral AI Video & Trend Discovery Engine
@@ -210,9 +222,11 @@ def fetch_viral_12h_ai_content():
         })
 
     selected_item = random.choice(viral_items[:3])
-    print(f"   𝔤 Selected 12H Viral Target: '{selected_item['title']}' from [{selected_item['channel']}]")
-    lic_type = selected_item["license_type"]
-    print(f"   𝝒40Compliance Status: {lic_type}")
+    s_title = selected_item.get("title", "")
+    s_chan = selected_item.get("channel", "")
+    s_lic = selected_item.get("license_type", "")
+    print(f"   𝔤 Selected 12H Viral Target: '{s_title}' from [{s_chan}]")
+    print(f"   𝝒40Compliance Status: {s_lic}")
     return selected_item
 
 # ==========================================
@@ -230,53 +244,57 @@ def generate_curation_script(viral_target):
     desc_orig = viral_target["description"][:300]
     license_type = viral_target["license_type"]
     
-    prompt = f"""You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.
-
-VIRAL TARGET DATA:
-- Original Title: "{title_orig}"
-- Original Creator/Channel: "{channel_orig}"
-- Target Details: "{desc_orig}"
-- Curation Mode: {license_type}
-
-RULES:
-0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign words or non-English characters into clear English.
-1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.
-2. DO NOT just copy the target. Analyze WHY it's viral, what it means for viewers, and the key breakthrough.
-3. Keep spoken lines punchy (15-20 words per slide).
-4. Include strong hook title, description with channel credit, tags, and badge text.
-
-Return ONLY valid JSON in this EXACT structure:
-{
-  "title": "VIRAL 12H AI: [Catchy Title] #Shorts",
-  "description": "Explaining the viral AI breakthrough from {channel_orig}...",
-  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],
-  "badge_text": "12H VIRAL BREAKDOWN",
-  "slides": [
-    {
-      "badge": "VIRAL 12H UPDATE",
-      "text": "A massive AI breakthrough just went viral in the last 12 hours from {channel_orig}!",
-      "highlight_word": "breakthrough"
-    },
-    {
-      "badge": "KEY INNOVATION",
-      "text": "Here is why everyone is talking about {title_orig[:30]} and what it changes.",
-      "highlight_word": "innovative"
-    },
-    {
-      "badge": "THE IMPACT",
-      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",
-      "highlight_word": "disrupting"
-    },
-    {
-      "badge": "VERDICT",
-      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",
-      "highlight_word": "Subscribe"
-    }
-  ]
-}
-"""
+    t_short = title_orig[:30].replace('"', "'")
+    clean_c = channel_orig.replace('"', "'")
+    prompt_lines = [
+        "You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.",
+        "",
+        "VIRAL TARGET DATA:",
+        f"- Original Title: \"{title_orig}\"",
+        f"- Original Creator/Channel: \"{channel_orig}\"",
+        f"- Target Details: \"{desc_orig}\"",
+        f"- Curation Mode: {license_type}",
+        "",
+        "RULES:",
+        "0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign words or non-English characters into clear English.",
+        "1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.",
+        "2. DO NOT just copy the target. Analyze WHY it's viral, what it means for viewers, and the key breakthrough.",
+        "3. Keep spoken lines punchy (15-20 words per slide).",
+        "4. Include strong hook title, description with channel credit, tags, and badge text.",
+        "",
+        "Return ONLY valid JSON in this EXACT structure:",
+        "{",
+        '  "title": "VIRAL 12H AI: Next-Gen Autonomous Model Breakdown #Shorts",',
+        '  "description": "Explaining the viral AI breakthrough from ' + clean_c + ' in the last 12 hours.",',
+        '  "tags": ["AI", "ArtificialIntelligence", "Shorts", "TechNews", "ViralAI"],',
+        '  "badge_text": "12H VIRAL BREAKDOWN",',
+        '  "slides": [',
+        '    {',
+        '      "badge": "VIRAL 12H UPDATE",',
+        '      "text": "A massive AI breakthrough just went viral in the last 12 hours from ' + clean_c + '!",',
+        '      "highlight_word": "breakthrough"',
+        '    },',
+        '    {',
+        '      "badge": "KEY INNOVATION",',
+        '      "text": "Here is why everyone is talking about ' + t_short + ' and what it changes.",',
+        '      "highlight_word": "innovative"',
+        '    },',
+        '    {',
+        '      "badge": "THE IMPACT",',
+        '      "text": "This technology automates complex workflows in seconds, disrupting traditional tools.",',
+        '      "highlight_word": "disrupting"',
+        '    },',
+        '    {',
+        '      "badge": "VERDICT",',
+        '      "text": "Subscribe to FutureTech AI for daily 12-hour viral breakdowns as they happen!",',
+        '      "highlight_word": "Subscribe"',
+        '    }',
+        '  ]',
+        "}"
+    ]
+    prompt = "\n".join(prompt_lines)
     
-    gemiji_key = os.environ.get("GEMINI_API_KEY")
+    gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
         try:
             client = genai.Client(api_key=gemini_key)
@@ -309,7 +327,7 @@ Return ONLY valid JSON in this EXACT structure:
         clean_target = "Latest Autonomous AI Agent Breakthrough"
     return {
         "title": f"VIRAL 12H UPDATE: {clean_target[:00]} #Shorts",
-        "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({target_url}).",
+        "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({viral_target['url']}).",
         "tags": ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"],
         "badge_text": "12H VIRAL BREAKDOWN",
         "slides": [
@@ -679,19 +697,25 @@ def upload_curated_to_youtube(video_file, title, description, tags, source_targe
     source_url = source_target.get("url", "https://" + "youtube.com")
     license_type = source_target.get("license_type", "Licensed Commentary")
     
-    legal_attribution = f"""
-📌 SOURCE CREDIT & ATTRIBUTION:
-Original Video: {source_title}
-Original Creator: {source_channel}
-Original Link: {source_url}
-License: {license_type}
-
-⚖️ LEGAL STATEMENT & COPYRIGHT COMPLIANCE:
-This video presents an original, transformative news synthesis, commentary, and educational breakdown of recent AI developments. Content re-use adheres to Creative Commons Attribution (CC-BY) guidelines and Fair Use principles under 17 U.S.C. Section 107.
-
-🤖 AI PRODUCTION DISCLAIMER:
-Narrated using AI synthesis and produced with automated technical curation tools for education and research.
-"""
+    s_title = source_target.get("title", "Viral Target") if isinstance(source_target, dict) else "Viral Target"
+    s_chan = source_target.get("channel", "Original Creator") if isinstance(source_target, dict) else "Original Creator"
+    s_url = source_target.get("url", "https://youtube.com") if isinstance(source_target, dict) else "https://youtube.com"
+    s_lic = source_target.get("license_type", "Transformative Fair Use") if isinstance(source_target, dict) else "Transformative Fair Use"
+    
+    attr_lines = [
+        "📌 SOURCE CREDIT & ATTRIBUTION:",
+        f"Original Video: {s_title}",
+        f"Original Creator: {s_chan}",
+        f"Original Link: {s_url}",
+        f"License: {s_lic}",
+        "",
+        "⚖️ LEGAL STATEMENT & COPYRIGHT COMPLIANCE:",
+        "This video presents an original, transformative news synthesis, commentary, and educational breakdown of recent AI developments. Content re-use adheres to Creative Commons Attribution (CC-BY) guidelines and Fair Use principles under 17 U.S.C. Section 107.",
+        "",
+        "🤖 AI PRODUCTION DISCLAIMER:",
+        "This video features AI-synthesized narration, script commentary, and automated visual graphics generated for news reporting and educational purposes."
+    ]
+    legal_attribution = "\n".join(attr_lines)
 
     full_description = f"{clean_desc[:3500]}\n\n{legal_attribution}"
     body = {

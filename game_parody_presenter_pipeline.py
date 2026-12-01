@@ -250,7 +250,9 @@ def fetch_gaming_ai_trends():
     selected_item = news_items[0]
     persona = random.choice(PARODY_PERSONAS)
     
-    print(f"   ✅ Selected Persona: '{p_name}' presenting '{selected_item['title']}'")
+    p_name = persona.get('name', 'Pixel Agent')
+    sel_title = selected_item.get('title', 'AI Breakthrough')
+    print(f"   ✅ Selected Persona: '{p_name}' presenting '{sel_title}'")
     return {"news": selected_item, "persona": persona}
 
 # ==============================================================================
@@ -259,13 +261,16 @@ def fetch_gaming_ai_trends():
 def generate_gaming_script(bundle):
     news = bundle["news"]
     persona = bundle["persona"]
+    p_name = persona.get('name', 'Pixel Agent')
+    p_prefix = persona.get('title_prefix', 'PROFESSOR')
+    p_badge = persona.get('theme_badge', 'GAMING AI ACADEMY')
     print(f"📝 Step 2: Generating 14-slide Educational Parody Script for {p_name} (~5-6 minutes runtime)...")
     
     clean_title = sanitize_text(news["title"])
     source_channel = news["channel"]
 
     prompt_lines = [
-        f"You are the host of a fun, highly educational 16:9 YouTube show called '{p_badge}'.",
+        f"You are the host of a fun, highly educational 16:9 YouTube show called '{persona['theme_badge']}'.",
         f"CHARACTER PERSONA: {p_name} ({p_prefix}).",
         f"TOPIC TO EXPLAIN: '{clean_title}'.",
         "",
@@ -327,11 +332,12 @@ def generate_gaming_script(bundle):
         {"badge": "SUBSCRIBE & LEVEL UP", "text": "Subscribe to FutureTech AI for weekly Gaming AI Academy lessons, algorithm breakdowns, and cutting-edge artificial intelligence deep dives!", "highlight_word": "Subscribe", "sticker": "⭐ SUBSCRIBE!"}
     ]
     
+    n_url = news.get('url', 'https://youtube.com')
     return {
         "title": f"{p_prefix} {clean_title[:50]}: How AI Works! #AINews",
         "description": f"Gaming AI Academy broadcast hosted by {p_name} analyzing '{clean_title}'.\n\nTimestamps:\n0:00 - Academy Intro\n0:45 - Core AI Mechanic\n1:45 - Pathfinding & WorldGen\n3:00 - Neural GPU Hardware\n4:30 - Final Verdict\n\nFeatured Source: {source_channel} ({n_url})",
         "tags": ["AI", "GameAI", "ArtificialIntelligence", "SuperMario", "Minecraft", "AIAgents", "TechNews", "FutureTech"],
-        "badge_text": persona["theme_badge"],
+        "badge_text": p_badge,
         "slides": slides
     }
 
@@ -440,6 +446,7 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
         draw.text((375, y_start), line, font=font_large, fill=(250, 204, 21))
         y_start += 85
 
+    p_name = persona.get('name', 'Pixel Agent')
     credit_text = f"PARODY ACADEMY: {p_name} • SOURCE: {source_channel.upper()} • FAIR USE"
     cw = get_text_width(font_credit, credit_text)
     draw.rectangle([(w - cw)//2 - 15, h - 90, (w + cw)//2 + 15, h - 45], fill=(30, 41, 59, 240), outline=persona["accent_color"], width=2)
@@ -455,20 +462,8 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
 def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
     persona = bundle["persona"]
     news = bundle["news"]
-    p_name = persona["name"]
-    p_prefix = persona["title_prefix"]
-    n_title = news["title"]
-    n_channel = news["channel"]
-    n_url = news["url"]
-    p_name = persona["name"]
-    p_prefix = persona["title_prefix"]
-    p_badge = persona["theme_badge"]
-    p_color = persona["accent_color"]
-    n_title = news["title"]
-    n_channel = news["channel"]
-    n_url = news["url"]
-    p_name = persona["name"]
-    p_prefix = persona["title_prefix"]
+    p_name = persona.get('name', 'Pixel Agent')
+    p_badge = persona.get('theme_badge', 'GAMING AI ACADEMY')
     print(f"🎬 Step 5: Rendering 16:9 Gaming AI Academy video with {p_name} avatar (1920x1080)...")
     
     w, h = 1920, 1080
@@ -503,7 +498,7 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
 
         # 1. Top Header Banner
         draw.rectangle([0, 0, w, 110], fill=(15, 23, 42, 240))
-        draw.text((60, 35), f"GAMING AI ACADEMY  |  {p_badge}", font=font_header, fill=persona["accent_color"])
+        draw.text((60, 35), f"GAMING AI ACADEMY  |  {p_badge}", font=font_header, fill=persona.get("accent_color", (56, 189, 248)))
         draw.line([(0, 110), (w, 110)], fill=(250, 204, 21), width=4)
 
         # 2. Slide Counter Pill
@@ -667,20 +662,6 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
     clean_desc = sanitize_text(description)
     persona = bundle["persona"]
     news = bundle["news"]
-    p_name = persona["name"]
-    p_prefix = persona["title_prefix"]
-    n_title = news["title"]
-    n_channel = news["channel"]
-    n_url = news["url"]
-    p_name = persona["name"]
-    p_prefix = persona["title_prefix"]
-    p_badge = persona["theme_badge"]
-    p_color = persona["accent_color"]
-    n_title = news["title"]
-    n_channel = news["channel"]
-    n_url = news["url"]
-    p_name = persona["name"]
-    p_prefix = persona["title_prefix"]
     print(f"🚀 Step 6: Uploading Gaming AI Academy video '{clean_title}' to YouTube...")
 
     client_id = os.environ.get("YOUTUBE_CLIENT_ID")
@@ -698,10 +679,10 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
 
     legal_attribution = (
         "📌 GAMING AI ACADEMY CREDIT & ATTRIBUTION:\n"
-        f"Host Persona: {p_name} ({p_prefix})\n"
-        f"Featured Topic: {n_title}\n"
-        f"Source Channel/Press: {n_channel}\n"
-        f"Source Link: {n_url}\n\n"
+        f"Host Persona: {persona['name']} ({persona['title_prefix']})\n"
+        f"Featured Topic: {news['title']}\n"
+        f"Source Channel/Press: {news['channel']}\n"
+        f"Source Link: {news['url']}\n\n"
         "⚖️ LEGAL STATEMENT, PARODY & COPYRIGHT COMPLIANCE:\n"
         "This video is an original parody, educational synthesis, and commentary show. All character avatars and graphics are original 2D procedural designs. Content re-use adheres to Fair Use principles under 17 U.S.C. Section 107.\n\n"
         "🤖 AI PRODUCTION DISCLAIMER:\n"
