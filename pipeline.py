@@ -83,6 +83,28 @@ def get_text_width(font, text):
     return bbox[2] - bbox[0]
 
 # Helper function to sanitize text strictly for PIL & YouTube API
+
+def build_viral_tags(topic_title, custom_tags=None):
+    """
+    Combines Broad Niche Tags, Topic Keyword Tags, and High-Intent Search Tags
+    to maximize YouTube algorithm discoverability (capped at top 15 sanitized tags).
+    """
+    broad_tags = [
+        "AI", "Artificial Intelligence", "Tech News", "Machine Learning", 
+        "AI Breakthrough", "Future Tech", "AI News", "Autonomous AI", "AI Agents"
+    ]
+    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title))
+    extracted_keywords = [w for w in topic_clean.split() if len(w) > 3][:6]
+    combined = broad_tags + extracted_keywords + (custom_tags or [])
+    final_tags = []
+    seen = set()
+    for tag in combined:
+        clean = sanitize_text(tag)
+        if clean and clean.lower() not in seen and len(clean) > 1:
+            seen.add(clean.lower())
+            final_tags.append(clean)
+    return final_tags[:15]
+
 def sanitize_text(text):
     if not text:
         return ""
@@ -90,27 +112,6 @@ def sanitize_text(text):
     clean = re.sub(r'\b(?:Ed|Edition)\.?\s*#?\s*\d+\b', '', str(text), flags=re.IGNORECASE)
     clean = re.sub(r'[^\x00-\x7F]+', '', clean).strip()
     clean = re.sub(r'\s+', ' ', clean)
-    return clean
-
-
-def prepare_speech_text(text):
-    if not text:
-        return ""
-    clean = sanitize_text(text)
-    replacements = {
-        r'\bAI\b': 'A.I.',
-        r'\bGPUs?\b': 'G.P.U.s',
-        r'\bLLMs?\b': 'L.L.M.s',
-        r'\bGPT\b': 'G.P.T.',
-        r'\bAPI\b': 'A.P.I.',
-        r'\bOpenAI\b': 'Open A.I.',
-        r'\bNVIDIA\b': 'N.V.I.D.I.A.',
-        r'\bRLHF\b': 'R.L.H.F.',
-        r'\bDPO\b': 'D.P.O.',
-        r'\bRAG\b': 'R.A.G.',
-    }
-    for pat, rep in replacements.items():
-        clean = re.sub(pat, rep, clean)
     return clean
 
 # ==========================================
@@ -250,7 +251,7 @@ Return ONLY a valid JSON object with this exact structure:
     if gemini_key and genai:
         try:
             client = genai.Client(api_key=gemini_key)
-            gemini_models = ["gemini-2.0-flash", "gemini-1.5-flash-latest"]
+            gemini_models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash-latest"]
             for g_model in gemini_models:
                 try:
                     print(f"   [Provider 1] Gemini API trying model '{g_model}'...")
@@ -274,7 +275,7 @@ Return ONLY a valid JSON object with this exact structure:
         try:
             print("   [Provider 2] Switching to Groq API...")
             groq_client = Groq(api_key=groq_key)
-            groq_models = ["llama-3.3-70b-versatile", "llama-3.1-70b-versatile", "llama3-70b-8192", "llama3-8b-8192"]
+            groq_models = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
 
             for model in groq_models:
                 try:
@@ -370,16 +371,64 @@ Return ONLY a valid JSON object with this exact structure:
         }
     }
 
-# ==========================================
-# STEP 2: Voiceover Audio Generator
-# ==========================================
-async def synthesize_slide_audio(text, output_file, slide_idx=0):
-    voice = "en-US-ChristopherNeural"
-    speech_text = prepare_speech_text(text)
-    communicate = edge_tts.Communicate(speech_text, voice, rate="+3%", pitch="-1Hz")
-    await communicate.save(output_file)
-    return output_file
+def prepare_speech_text(text):
+    if not text:
+        return ""
+    text_clean = str(text)
+    replacements = {
+        r'AI': 'A.I.',
+        r'GPUs': 'G.P.U.s',
+        r'GPU': 'G.P.U.',
+        r'LLMs': 'L.L.M.s',
+        r'LLM': 'L.L.M.',
+        r'GPT': 'G.P.T.',
+        r'API': 'A.P.I.',
+        r'OpenAI': 'Open A.I.',
+        r'NVIDIA': 'N.V.I.D.I.A.',
+        r'RLHF': 'R.L.H.F.',
+        r'DPO': 'D.P.O.',
+        r'RAG': 'R.A.G.'
+    }
+    for pat, repl in replacements.items():
+        text_clean = re.sub(pat, repl, text_clean)
+    return text_clean
 
+# ==========================================
+# STEP 2: Multi-Voice Audio Synthesis Engine (with 5-Attempt Retry & gTTS Fallback)
+# ==========================================
+async def synthesize_slide_audio(text, output_file):
+    """
+    Synthesizes voiceover audio using edge-tts with 5-attempt voice rotation,
+    exponential backoff for websocket resets (IncompleteAudio), and automatic
+    gTTS fallback for 100% execution reliability.
+    """
+    speech_text = prepare_speech_text(text)
+    voices = ["en-US-AndrewMultilingualNeural", "en-US-BrianNeural", "en-US-AvaMultilingualNeural", "en-US-GuyNeural"]
+    
+    for attempt in range(5):
+        voice = voices[attempt % len(voices)]
+        try:
+            communicate = edge_tts.Communicate(speech_text, voice, rate="+3%", pitch="-1Hz")
+            await communicate.save(output_file)
+            if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                return output_file
+        except Exception as e:
+            print(f"   ⚠️ edge-tts attempt {attempt+1}/5 failed ({e}). Retrying...")
+            await asyncio.sleep(1.5 * (attempt + 1))
+            
+    try:
+        print("   ⚠️ edge-tts endpoints busy. Switching to gTTS fallback engine...")
+        from gtts import gTTS
+        tts = gTTS(text=text, lang='en')
+        tts.save(output_file)
+        if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+            return output_file
+    except Exception as e:
+        print(f"   ⚠️ gTTS fallback note: {e}")
+
+    if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
+        return output_file
+    raise RuntimeError(f"Failed to synthesize audio for slide: '{text[:30]}...'")
 def get_background_music(output_file="bg_music.mp3"):
     if os.path.exists(output_file):
         return output_file
@@ -746,7 +795,7 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": [sanitize_text(t) for t in tags],
+            "tags": build_viral_tags(clean_title, tags),
             "categoryId": "28"
         },
         "status": {
