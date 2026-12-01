@@ -65,49 +65,6 @@ except ImportError:
     build = MediaFileUpload = Credentials = Request = HttpError = None
 
 # Helper function to load crisp system TTF fonts
-
-# ==============================================================================
-# HIGH-CTR VIRAL THUMBNAIL & MULTI-TIER SEO TAG HELPER ENGINE
-# ==============================================================================
-def extract_viral_hook(title_text):
-    clean = re.sub(r'\b(?:AI STUDIO BROADCAST|VIRAL 12H UPDATE|VIRAL 12H AI|AI EXPLAINED|#Shorts|#AINews)\b', '', str(title_text or ''), flags=re.IGNORECASE)
-    clean = re.sub(r'[^a-zA-Z0-9\s]', ' ', clean).strip()
-    words = [w for w in clean.split() if len(w) > 1]
-    if not words:
-        return ["AI BREAKTHROUGH", "UNVEILED!"]
-    hook_words = words[:4]
-    if len(" ".join(hook_words)) > 26:
-        hook_words = words[:3]
-    mid = max(1, len(hook_words) // 2)
-    line1 = " ".join(hook_words[:mid]).upper()
-    line2 = " ".join(hook_words[mid:]).upper()
-    if not line2:
-        line2 = "LEAKED & TESTED!"
-    return [line1, line2]
-
-def build_viral_tags(topic_title, custom_tags=None):
-    """
-    Combines Broad Niche Tags, Topic Keyword Tags, and High-Intent Search Tags.
-    100% compliant with YouTube policies against metadata spam (max 15 tags).
-    """
-    broad_tags = [
-        "AI", "Artificial Intelligence", "Tech News", "Machine Learning", 
-        "AI Breakthrough", "Future Tech", "AI News", "Autonomous AI", "AI Agents"
-    ]
-    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title or ''))
-    stopwords = {"with", "from", "that", "this", "what", "how", "why", "when", "about", "your", "more", "over", "into", "video", "shorts", "news", "tech", "official"}
-    extracted = [w for w in topic_clean.split() if len(w) > 3 and w.lower() not in stopwords][:6]
-    
-    combined = broad_tags + extracted + (custom_tags or [])
-    final_tags = []
-    seen = set()
-    for tag in combined:
-        clean = sanitize_text(str(tag)).strip()
-        if clean and clean.lower() not in seen and len(clean) >= 2:
-            seen.add(clean.lower())
-            final_tags.append(clean)
-    return final_tags[:15]
-
 def get_font(size):
     font_paths = [
         '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
@@ -440,27 +397,22 @@ def generate_procedural_background(width, height, bg_color):
 # STEP 4: 16:9 Thumbnail Generator (1280x720)
 # ==============================================================================
 def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, output_file="gaming_thumbnail.png"):
-    print("🖼️ Step 4: Generating 16:9 Gaming AI Academy High-CTR thumbnail (1280x720)...")
+    print("🖼️ Step 4: Generating 16:9 Gaming AI Academy thumbnail (1280x720)...")
     w, h = 1280, 720
-    base_img = generate_procedural_background(w, h, persona["bg_color"]).convert("RGBA")
+    base_img = generate_procedural_background(w, h, persona["bg_color"])
     draw = PIL.ImageDraw.Draw(base_img)
 
-    font_hook = get_font(60)
-    font_badge = get_font(28)
-    font_credit = get_font(22)
+    font_large = get_font(50)
+    font_badge = get_font(26)
+    font_credit = get_font(20)
 
-    # 1. Glowing Neon Outer Border
-    draw.rectangle([12, 12, w-12, h-12], outline=persona["accent_color"], width=8)
-    
-    # 2. Top Urgent Badge Pill
-    badge_str = f"🎮 {sanitize_text(badge_text).upper()}"
-    bw = get_text_width(font_badge, badge_str)
-    draw.rectangle([60, 50, 80 + bw, 110], fill=persona["accent_color"], outline=(255, 255, 255), width=2)
-    draw.text((75, 65), badge_str, font=font_badge, fill=(255, 255, 255))
+    draw.rectangle([15, 15, w-15, h-15], outline=persona["accent_color"], width=6)
+    draw.rectangle([60, 50, 480, 110], fill=persona["accent_color"], outline=(255, 255, 255), width=2)
+    draw.text((80, 65), badge_text, font=font_badge, fill=(255, 255, 255))
 
-    # 3. Draw Parody Character Face Preview on Thumbnail Left
+    # Draw Parody Character Face Preview on Thumbnail Left
     cx, cy = 200, 380
-    draw.rectangle([cx-110, cy-140, cx+110, cy+140], fill=(15, 23, 42, 235), outline=persona["accent_color"], width=4)
+    draw.rectangle([cx-110, cy-140, cx+110, cy+140], fill=(15, 23, 42, 230), outline=persona["accent_color"], width=4)
     draw.ellipse([cx-75, cy-75, cx+75, cy+75], fill=persona["accent_color"])
     draw.rectangle([cx-85, cy-95, cx+85, cy-55], fill=persona["hat_color"])
     draw.ellipse([cx-40, cy-25, cx-15, cy], fill=(255, 255, 255))
@@ -469,31 +421,37 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
     draw.ellipse([cx+22, cy-18, cx+32, cy-8], fill=(0, 0, 0))
     draw.text((cx-70, cy+90), persona["name"], font=get_font(18), fill=(250, 204, 21))
 
-    # 4. 3-4 Word Punchy Hook (Right Side)
-    lines = extract_viral_hook(title_text)
-    y_pos = 200
-    for line in lines:
-        if not line: continue
-        lw = get_text_width(font_hook, line)
-        x_center = 340 + ((w - 380 - lw) // 2) if (w - 380 > lw) else 340
-        draw.rectangle([x_center - 15, y_pos - 10, x_center + lw + 15, y_pos + 80], fill=(15, 23, 42, 240), outline=(250, 204, 21), width=3)
-        for dx in [-3, 0, 3]:
-            for dy in [-3, 0, 3]:
-                draw.text((x_center + dx, y_pos + dy), line, font=font_hook, fill=(0, 0, 0))
-        draw.text((x_center, y_pos), line, font=font_hook, fill=(250, 204, 21))
-        y_pos += 105
+    words = title_text.split()
+    lines_list = []
+    curr = []
+    for word in words:
+        curr.append(word)
+        if get_text_width(font_large, " ".join(curr)) > w - 460:
+            curr.pop()
+            lines_list.append(" ".join(curr))
+            curr = [word]
+    if curr:
+        lines_list.append(" ".join(curr))
 
-    # 5. On-Screen Legal Attribution & Fair Use Disclaimer
-    credit_text = f"HOST: {persona['name'].upper()} • SOURCE: {source_channel.upper()} • FAIR USE (17 U.S.C. § 107)"
+    y_start = 180
+    for line in lines_list[:3]:
+        lw = get_text_width(font_large, line)
+        draw.rectangle([360, y_start - 8, 360 + lw + 30, y_start + 65], fill=(15, 23, 42, 235))
+        draw.text((375, y_start), line, font=font_large, fill=(250, 204, 21))
+        y_start += 85
+
+    credit_text = f"PARODY ACADEMY: {persona['name']} • SOURCE: {source_channel.upper()} • FAIR USE"
     cw = get_text_width(font_credit, credit_text)
-    y_credit = h - 90
-    draw.rectangle([(w - cw)//2 - 15, y_credit - 10, (w + cw)//2 + 15, y_credit + 45], fill=(30, 41, 59, 240), outline=persona["accent_color"], width=2)
-    draw.text(((w - cw)//2, y_credit), credit_text, font=font_credit, fill=(255, 255, 255))
+    draw.rectangle([(w - cw)//2 - 15, h - 90, (w + cw)//2 + 15, h - 45], fill=(30, 41, 59, 240), outline=persona["accent_color"], width=2)
+    draw.text(((w - cw)//2, h - 75), credit_text, font=font_credit, fill=(255, 255, 255))
 
-    base_img.convert("RGB").save(output_file)
-    print(f"   ✅ High-CTR Gaming thumbnail generated: {output_file}")
+    base_img.save(output_file)
+    print(f"   ✅ Thumbnail generated: {output_file}")
     return output_file
 
+# ==============================================================================
+# STEP 5: 16:9 MoviePy Video Renderer with 2D Parody Presenter Avatar
+# ==============================================================================
 def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
     persona = bundle["persona"]
     news = bundle["news"]
@@ -727,7 +685,7 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": build_viral_tags(clean_title, tags),
+            "tags": [sanitize_text(t) for t in tags],
             "categoryId": "20" # Gaming category
         },
         "status": {

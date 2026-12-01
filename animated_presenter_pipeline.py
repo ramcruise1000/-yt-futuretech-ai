@@ -64,49 +64,6 @@ except ImportError:
     build = MediaFileUpload = Credentials = Request = HttpError = None
 
 # Helper function to load crisp system TTF fonts
-
-# ==============================================================================
-# HIGH-CTR VIRAL THUMBNAIL & MULTI-TIER SEO TAG HELPER ENGINE
-# ==============================================================================
-def extract_viral_hook(title_text):
-    clean = re.sub(r'\b(?:AI STUDIO BROADCAST|VIRAL 12H UPDATE|VIRAL 12H AI|AI EXPLAINED|#Shorts|#AINews)\b', '', str(title_text or ''), flags=re.IGNORECASE)
-    clean = re.sub(r'[^a-zA-Z0-9\s]', ' ', clean).strip()
-    words = [w for w in clean.split() if len(w) > 1]
-    if not words:
-        return ["AI BREAKTHROUGH", "UNVEILED!"]
-    hook_words = words[:4]
-    if len(" ".join(hook_words)) > 26:
-        hook_words = words[:3]
-    mid = max(1, len(hook_words) // 2)
-    line1 = " ".join(hook_words[:mid]).upper()
-    line2 = " ".join(hook_words[mid:]).upper()
-    if not line2:
-        line2 = "LEAKED & TESTED!"
-    return [line1, line2]
-
-def build_viral_tags(topic_title, custom_tags=None):
-    """
-    Combines Broad Niche Tags, Topic Keyword Tags, and High-Intent Search Tags.
-    100% compliant with YouTube policies against metadata spam (max 15 tags).
-    """
-    broad_tags = [
-        "AI", "Artificial Intelligence", "Tech News", "Machine Learning", 
-        "AI Breakthrough", "Future Tech", "AI News", "Autonomous AI", "AI Agents"
-    ]
-    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title or ''))
-    stopwords = {"with", "from", "that", "this", "what", "how", "why", "when", "about", "your", "more", "over", "into", "video", "shorts", "news", "tech", "official"}
-    extracted = [w for w in topic_clean.split() if len(w) > 3 and w.lower() not in stopwords][:6]
-    
-    combined = broad_tags + extracted + (custom_tags or [])
-    final_tags = []
-    seen = set()
-    for tag in combined:
-        clean = sanitize_text(str(tag)).strip()
-        if clean and clean.lower() not in seen and len(clean) >= 2:
-            seen.add(clean.lower())
-            final_tags.append(clean)
-    return final_tags[:15]
-
 def get_font(size):
     font_paths = [
         '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
@@ -399,49 +356,50 @@ def generate_procedural_background(width, height):
 # STEP 4: 16:9 Widescreen Thumbnail Generator (1280x720)
 # ==============================================================================
 def generate_presenter_thumbnail(title_text, badge_text, source_channel, output_file="presenter_thumbnail.png"):
-    print("🖼️ Step 4: Generating 16:9 Virtual Studio High-CTR thumbnail (1280x720)...")
+    print("🖼️ Step 4: Generating 16:9 Virtual Studio thumbnail (1280x720)...")
     w, h = 1280, 720
-    base_img = generate_procedural_background(w, h).convert("RGBA")
+    base_img = generate_procedural_background(w, h)
     draw = PIL.ImageDraw.Draw(base_img)
 
-    font_hook = get_font(66)
-    font_badge = get_font(32)
-    font_credit = get_font(24)
+    font_large = get_font(52)
+    font_badge = get_font(28)
+    font_credit = get_font(22)
 
-    # 1. Glowing Neon Outer Border
-    draw.rectangle([12, 12, w-12, h-12], outline=(56, 189, 248), width=8)
-    
-    # 2. Top Urgent Badge Pill
-    badge_str = f"🤖 {sanitize_text(badge_text).upper()}"
-    bw = get_text_width(font_badge, badge_str)
-    draw.rectangle([60, 50, 80 + bw, 110], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
-    draw.text((70, 62), badge_str, font=font_badge, fill=(255, 255, 255))
+    draw.rectangle([15, 15, w-15, h-15], outline=(56, 189, 248), width=6)
+    draw.rectangle([60, 60, 420, 120], fill=(236, 72, 153), outline=(255, 255, 255), width=2)
+    draw.text((80, 75), badge_text, font=font_badge, fill=(255, 255, 255))
 
-    # 3. 3-4 Word Punchy Hook
-    lines = extract_viral_hook(title_text)
-    y_pos = 200
-    for line in lines:
-        if not line: continue
-        lw = get_text_width(font_hook, line)
-        x_center = (w - lw) // 2
-        draw.rectangle([x_center - 20, y_pos - 10, x_center + lw + 20, y_pos + 85], fill=(15, 23, 42, 240), outline=(250, 204, 21), width=3)
-        for dx in [-3, 0, 3]:
-            for dy in [-3, 0, 3]:
-                draw.text((x_center + dx, y_pos + dy), line, font=font_hook, fill=(0, 0, 0))
-        draw.text((x_center, y_pos), line, font=font_hook, fill=(250, 204, 21))
-        y_pos += 110
+    words = title_text.split()
+    lines_list = []
+    curr = []
+    for word in words:
+        curr.append(word)
+        if get_text_width(font_large, " ".join(curr)) > w - 200:
+            curr.pop()
+            lines_list.append(" ".join(curr))
+            curr = [word]
+    if curr:
+        lines_list.append(" ".join(curr))
 
-    # 4. On-Screen Legal Attribution & Fair Use Disclaimer
-    credit_text = f"HOST: ALEX (AI ANCHOR) • SOURCE: {source_channel.upper()} • FAIR USE (17 U.S.C. § 107)"
+    y_start = 200
+    for line in lines_list[:3]:
+        lw = get_text_width(font_large, line)
+        draw.rectangle([(w - lw)//2 - 15, y_start - 8, (w + lw)//2 + 15, y_start + 65], fill=(15, 23, 42, 230))
+        draw.text(((w - lw)//2, y_start), line, font=font_large, fill=(250, 204, 21))
+        y_start += 85
+
+    credit_text = f"PRESENTER: ALEX (AI ANCHOR) • SOURCE: {source_channel.upper()} • FAIR USE"
     cw = get_text_width(font_credit, credit_text)
-    y_credit = h - 90
-    draw.rectangle([(w - cw)//2 - 15, y_credit - 10, (w + cw)//2 + 15, y_credit + 45], fill=(30, 41, 59, 240), outline=(56, 189, 248), width=2)
-    draw.text(((w - cw)//2, y_credit), credit_text, font=font_credit, fill=(255, 255, 255))
+    draw.rectangle([(w - cw)//2 - 15, h - 110, (w + cw)//2 + 15, h - 60], fill=(30, 41, 59, 240), outline=(56, 189, 248), width=2)
+    draw.text(((w - cw)//2, h - 92), credit_text, font=font_credit, fill=(255, 255, 255))
 
-    base_img.convert("RGB").save(output_file)
+    base_img.save(output_file)
     print(f"   ✅ Thumbnail generated: {output_file}")
     return output_file
 
+# ==============================================================================
+# STEP 5: 16:9 Virtual Studio MoviePy Video Renderer (1920x1080)
+# ==============================================================================
 def render_presenter_video(script_data, news_bundle, output_file="presenter_ai_video.mp4"):
     print("🎬 Step 5: Rendering 16:9 Virtual Studio Presenter video (1920x1080 resolution)...")
     w, h = 1920, 1080
@@ -592,7 +550,7 @@ def render_presenter_video(script_data, news_bundle, output_file="presenter_ai_v
 # ==============================================================================
 # STEP 6: YouTube Data API v3 Upload & Persistent History Logging
 # ==============================================================================
-def upload_presenter_to_youtube(video_file, title, description, tags, news_bundle, thumbnail_file=None):
+def upload_presenter_to_youtube(video_file, title, description, tags, news_bundle=None, news_target=None, source_target=None, thumbnail_file=None):
     clean_title = sanitize_text(title)
     clean_desc = sanitize_text(description)
     print(f"🚀 Step 6: Uploading Virtual Studio video '{clean_title}' to YouTube...")
@@ -626,7 +584,7 @@ def upload_presenter_to_youtube(video_file, title, description, tags, news_bundl
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": build_viral_tags(clean_title, tags),
+            "tags": [sanitize_text(t) for t in tags],
             "categoryId": "28"
         },
         "status": {
