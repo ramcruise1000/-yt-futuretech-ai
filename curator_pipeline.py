@@ -211,7 +211,8 @@ def fetch_viral_12h_ai_content():
 
     selected_item = random.choice(viral_items[:3])
     print(f"   𝔤 Selected 12H Viral Target: '{selected_item['title']}' from [{selected_item['channel']}]")
-    print(f"   𝝒40Compliance Status: {selected_item['license_type']}")
+    lic_type = selected_item["license_type"]
+    print(f"   𝝒40Compliance Status: {lic_type}")
     return selected_item
 
 # ==========================================
@@ -308,7 +309,7 @@ Return ONLY valid JSON in this EXACT structure:
         clean_target = "Latest Autonomous AI Agent Breakthrough"
     return {
         "title": f"VIRAL 12H UPDATE: {clean_target[:00]} #Shorts",
-        "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({viral_target['url']}).",
+        "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({target_url}).",
         "tags": ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"],
         "badge_text": "12H VIRAL BREAKDOWN",
         "slides": [
