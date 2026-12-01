@@ -1,5 +1,7 @@
 import unicodedata
 
+STOCK_TECH_PHOTOS = ['https://images.unsplash.com/photo-' + i + '?auto=format&fit=crop&w=1920&q=80' for i in ['1618005182384-a83a8bd57fbe', '1677442136019-21780efad99a', '1620712943543-bcc4688e7485', '1526374965328-7f61d4dc18c5', '1507413245164-6160d8298b31', '1614741118887-7a4ee193a5fa', '1531297484001-80022131f5a1', '1485827404703-89b55fcc595e', '1558494949-ef010cbdcc31', '1518770660439-4636190af475', '1635070041078-e363dbe005cb', '1525547719571-a2d4ac8945e2']]
+
 def is_english_text(text):
     if not text:
         return False
@@ -352,10 +354,27 @@ Return ONLY a valid JSON object with this exact structure:
 # ==========================================
 # STEP 2: Voiceover Audio Generator
 # ==========================================
-async def synthesize_slide_audio(text, output_file):
-    voice = "en-US-ChristopherNeural"
-    communicate = edge_tts.Communicate(text, voice)
-    await communicate.save(output_file)
+async def synthesize_slide_audio(text, output_file, slide_idx=0):
+    speech_text = prepare_speech_text(text)
+    voices = ["en-US-AndrewMultilingualNeural", "en-US-BrianNeural", "en-US-AvaMultilingualNeural", "en-US-GuyNeural"]
+    voice = voices[slide_idx % len(voices)]
+    for attempt in range(4):
+        try:
+            communicate = edge_tts.Communicate(speech_text, voice, rate="+3%", pitch="-1Hz")
+            await communicate.save(output_file)
+            if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                return output_file
+        except Exception as e:
+            print(f"   ⚠️ edge-tts attempt {attempt+1} note: {e}")
+            await asyncio.sleep(1.2)
+    try:
+        from gtts import gTTS
+        tts = gTTS(text=text, lang='en')
+        tts.save(output_file)
+        if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+            return output_file
+    except Exception as e:
+        print(f"   ⚠️ gTTS fallback note: {e}")
     return output_file
 
 def get_background_music(output_file="bg_music.mp3"):
@@ -374,20 +393,37 @@ def get_background_music(output_file="bg_music.mp3"):
     return None
 
 # Procedural Cyberpunk Dynamic Background Generator
-def generate_procedural_background(width, height, prompt="cybertech"):
+def generate_procedural_background(width, height, prompt="cybertech", slide_idx=0):
     img = PIL.Image.new("RGBA", (width, height), (10, 15, 30, 255))
     draw = PIL.ImageDraw.Draw(img)
-    colors = [(236, 72, 153, 110), (56, 189, 248, 110), (168, 85, 247, 110), (250, 204, 21, 110)]
-    for i in range(16):
+    color_palettes = [
+        [(236, 72, 153, 130), (56, 189, 248, 130), (168, 85, 247, 130), (250, 204, 21, 130)],
+        [(16, 185, 129, 130), (56, 189, 248, 130), (147, 51, 234, 130), (244, 63, 94, 130)],
+        [(250, 204, 21, 130), (236, 72, 153, 130), (56, 189, 248, 130), (99, 102, 241, 130)]
+    ]
+    colors = color_palettes[slide_idx % len(color_palettes)]
+    for i in range(18):
         x0 = random.randint(0, width)
         y0 = random.randint(0, height)
-        draw.ellipse([x0-250, y0-250, x0+250, y0+250], fill=colors[i % len(colors)])
+        draw.ellipse([x0-260, y0-260, x0+260, y0+260], fill=colors[i % len(colors)])
     img = img.filter(PIL.ImageFilter.GaussianBlur(25))
     draw_grid = PIL.ImageDraw.Draw(img)
-    for y in range(0, height, 45):
-        draw_grid.line([(0, y), (width, y)], fill=(255, 255, 255, 14))
-    for x in range(0, width, 45):
-        draw_grid.line([(x, 0), (x, height)], fill=(255, 255, 255, 14))
+    for y in range(0, height, 40):
+        draw_grid.line([(0, y), (width, y)], fill=(255, 255, 255, 16))
+    for x in range(0, width, 40):
+        draw_grid.line([(x, 0), (x, height)], fill=(255, 255, 255, 16))
+    nodes = []
+    for _ in range(12):
+        nx = random.randint(80, width - 80)
+        ny = random.randint(80, height - 80)
+        nodes.append((nx, ny))
+    for i in range(len(nodes)):
+        for j in range(i+1, len(nodes)):
+            dist = np.hypot(nodes[i][0]-nodes[j][0], nodes[i][1]-nodes[j][1])
+            if dist < 450:
+                draw_grid.line([nodes[i], nodes[j]], fill=(56, 189, 248, 100), width=2)
+    for nx, ny in nodes:
+        draw_grid.ellipse([nx-12, ny-12, nx+12, ny+12], fill=(250, 204, 21, 220), outline=(255, 255, 255), width=2)
     return img.convert("RGB")
 
 # ==========================================
@@ -542,13 +578,13 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         # 1. Synthesize voiceover audio for this slide
         audio_path = f"voice_{prefix}_slide_{idx}.mp3"
-        asyncio.run(synthesize_slide_audio(slide_text, audio_path))
+        asyncio.run(synthesize_slide_audio(slide_text, audio_path, slide_idx=idx))
         
         slide_audio = AudioFileClip(audio_path)
-        slide_dur = max(slide_audio.duration, 2.2)
+        slide_dur = max(slide_audio.duration + 0.6, 5.0)
         print(f"   Slide {idx+1}/{len(slides)}: Duration = {slide_dur:.2f}s | Badge = '{slide_badge}'")
 
-        # 2. Copyright-Safe Image Fetcher (Pollinations AI / Procedural)
+        # 2. Multi-Tier Visual Fetcher (Pollinations -> Unsplash Pool -> Procedural Canvas)
         seed = random.randint(10000, 999999)
         encoded_prompt = urllib.parse.quote(f"{slide_prompt}, dark cyber aesthetic 8k high quality render")
         img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
@@ -556,7 +592,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         base_img = None
         try:
-            res = requests.get(img_url, timeout=8)
+            res = requests.get(img_url, timeout=5)
             if res.status_code == 200 and len(res.content) > 5000:
                 with open(img_path, "wb") as f:
                     f.write(res.content)
@@ -565,7 +601,18 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
             pass
 
         if base_img is None:
-            base_img = generate_procedural_background(width, height, slide_prompt)
+            try:
+                stock_url = STOCK_TECH_PHOTOS[idx % len(STOCK_TECH_PHOTOS)]
+                res = requests.get(stock_url, timeout=5)
+                if res.status_code == 200 and len(res.content) > 5000:
+                    with open(img_path, "wb") as f:
+                        f.write(res.content)
+                    base_img = PIL.Image.open(img_path).convert("RGB").resize((width, height))
+            except Exception:
+                pass
+
+        if base_img is None:
+            base_img = generate_procedural_background(width, height, slide_prompt, slide_idx=idx)
 
         base_img.save(img_path)
 
@@ -629,7 +676,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
                         word_counter += 1
                     y_start += 58
 
-# Bottom CTA Sticker Removed per User Request
+
 
             else: # Widescreen 16:9
                 # Top Badge
@@ -658,7 +705,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
                         word_counter += 1
                     y_start += 52
 
-# Bottom CTA Bar Removed per User Request
+
 
             # Bottom Moving Progress Bar
             bar_y = h - 20 if is_short else h - 14
