@@ -1,18 +1,3 @@
-
-import unicodedata
-
-def is_english_text(text):
-    if not text:
-        return False
-    clean = str(text).strip()
-    ascii_count = sum(1 for c in clean if ord(c) < 128)
-    if ascii_count / max(len(clean), 1) < 0.88:
-        return False
-    non_ascii_count = sum(1 for c in clean if ord(c) > 127)
-    if non_ascii_count > 1:
-        return False
-    return True
-
 # =========================================
 # CURATOR PIPELINE: VIRAL 12-HOUR AI DIGEST
 # ========================================
@@ -103,9 +88,6 @@ def fetch_viral_12h_ai_content():
             # Query 1A: Search Creative Commons (CC-BY) AI videos from last 12h
             print("   💡 Searching Creative Commons (CC-BY) AI videos (Last 12H)...")
             cc_request = youtube.search().list(
-                relevanceLanguage="en",
-                regionCode="US",
-
                 q="AI artificial intelligence OpenAI Gemini Claude LLM breakthrough",
                 part="snippet",
                 type="video",
@@ -119,7 +101,7 @@ def fetch_viral_12h_ai_content():
             for item in cc_response.get("items", []):
                 snippet = item.get("snippet", {})
                 vid_id = item.get("id", {}).get("videoId")
-                if vid_id and is_english_text(snippet.get("title", "")):
+                if vid_id:
                     v_url = "https://" + "www.youtube.com/watch?v=" + str(vid_id)
                     viral_items.append({
                         "id": vid_id,
@@ -136,9 +118,6 @@ def fetch_viral_12h_ai_content():
             if not viral_items:
                 print("   💡 Searching top trending general AI videos (Last 12H for Fair Use Commentary)...")
                 gen_request = youtube.search().list(
-                relevanceLanguage="en",
-                regionCode="US",
-
                     q="AI breakthrough OR OpenAI OR Gemini 1.5 OR Claude 3.5 OR Nvidia AI",
                     part="snippet",
                     type="video",
@@ -150,7 +129,7 @@ def fetch_viral_12h_ai_content():
                 for item in gen_response.get("items", []):
                     snippet = item.get("snippet", {})
                     vid_id = item.get("id", {}).get("videoId")
-                    if vid_id and is_english_text(snippet.get("title", "")):
+                    if vid_id:
                         v_url = "https://" + "www.youtube.com/watch?v=" + str(vid_id)
                         viral_items.append({
                             "id": vid_id,
@@ -180,7 +159,6 @@ def fetch_viral_12h_ai_content():
                     feed = feedparser.parse(feed_url)
                     for entry in feed.entries[:3]:
                         title = sanitize_text(entry.title)
-                        if not is_english_text(title): continue
                         link = entry.link
                         summary = sanitize_text(entry.get("summary", title))
                         viral_items.append({
@@ -223,29 +201,28 @@ def generate_curation_script(viral_target):
     Generates a 100% original, transformative commentary & breakdown script 
     based on the 12-hour viral video item. Uses Gemini / Groq / OpenRouter / Procedural fallback.
     """
-    print("𝞥 Step 2: Generating transformative commentary & viral Shorts script...")
+    print("🎬 Step 2: Generating transformative commentary & viral Shorts script...")
     
-    title_orig = sanitize_text(viral_target.get("title", "Viral AI Update"))
-    channel_orig = sanitize_text(viral_target.get("channel", "AI Creator"))
-    desc_orig = sanitize_text(viral_target.get("description", ""))[:300]
-    license_type = sanitize_text(viral_target.get("license_type", "Licensed Commentary"))
-    clean_target_short = title_orig[:40]
+    title_orig = viral_target["title"]
+    channel_orig = viral_target["channel"]
+    desc_orig = viral_target["description"][:300]
+    license_type = viral_target["license_type"]
     
     prompt_lines = [
         "You are a top tech journalist creating a viral YouTube Short (40-45 seconds) analyzing a viral AI video that exploded in the last 12 hours.",
         "",
         "VIRAL TARGET DATA:",
-        f"- Original Title: {title_orig}",
-        f"- Original Creator/Channel: {channel_orig}",
-        f"- Target Details: {desc_orig}",
+        f"- Original Title: \"{title_orig}\"",
+        f"- Original Creator/Channel: \"{channel_orig}\"",
+        f"- Target Details: \"{desc_orig}\"",
         f"- Curation Mode: {license_type}",
         "",
         "RULES:",
-        "0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign words or non-English characters into clear English.",
         "1. Create a TRANSFORMATIONAL, exciting 4-slide commentary script.",
         "2. DO NOT just copy the target. Analyze WHY it's viral, what it means for viewers, and the key breakthrough.",
         "3. Keep spoken lines punchy (15-20 words per slide).",
         "4. Include strong hook title, description with channel credit, tags, and badge text.",
+        "5. CRITICAL LANGUAGE RULE: Everything MUST be strictly 100% in ENGLISH.",
         "",
         "Return ONLY valid JSON in this EXACT structure:",
         "{",
@@ -261,7 +238,7 @@ def generate_curation_script(viral_target):
         '    },',
         '    {',
         '      "badge": "KEY INNOVATION",',
-        f'      "text": "Here is why everyone is talking about {clean_target_short} and what it changes.",',
+        f'      "text": "Here is why everyone is talking about {title_orig[:30]} and what it changes.",',
         '      "highlight_word": "innovative"',
         '    },',
         '    {',
@@ -275,53 +252,48 @@ def generate_curation_script(viral_target):
         '      "highlight_word": "Subscribe"',
         '    }',
         '  ]',
-        '}'
+        "}"
     ]
-    prompt = chr(10).join(prompt_lines)
+    prompt = "\n".join(prompt_lines)
     
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        try:
-            client = genai.Client(api_key=gemini_key)
-            for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
-                try:
-                    response = client.models.generate_content(
-                        model=g_model,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(response_mime_type="application/json")
-                    )
-                    if response and response.text:
-                        return json.loads(response.text.strip())
-                except Exception as g_err:
-                    print(f"   ⚠️ Gemini ({g_model}) note: {g_err}")
-        except Exception as e:
-            print(f"   ⚠️ Gemini client error: {e}")
+        for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
+            try:
+                client = genai.Client(api_key=gemini_key)
+                response = client.models.generate_content(
+                    model=g_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json")
+                )
+                if response and response.text:
+                    parsed = json.loads(response.text)
+                    if "slides" in parsed and len(parsed["slides"]) >= 4:
+                        return parsed
+            except Exception as e:
+                print(f"   ⚠️ Gemini script generation note ({g_model}): {e}")
 
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key and Groq:
-        try:
-            client = Groq(api_key=groq_key)
-            groq_models = ["llama-3.3-70b-versatile", "llama-3.1-70b-versatile", "llama3-70b-8192", "llama3-8b-8192", "mixtral-8x7b-32768", "gemma2-9b-it"]
-            for q_model in groq_models:
-                try:
-                    completion = client.chat.completions.create(
-                        model=q_model,
-                        messages=[{"role": "user", "content": prompt}],
-                        response_format={"type": "json_object"}
-                    )
-                    if completion.choices and completion.choices[0].message.content:
-                        return json.loads(completion.choices[0].message.content.strip())
-                except Exception as q_err:
-                    print(f"   ⚠️ Groq ({q_model}) note: {q_err}")
-        except Exception as e:
-            print(f"   ⚠️ Groq client error: {e}")
+        for q_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
+            try:
+                client = Groq(api_key=groq_key)
+                completion = client.chat.completions.create(
+                    model=q_model,
+                    messages=[{"role": "user", "content": prompt}],
+                    response_format={"type": "json_object"}
+                )
+                if completion.choices and completion.choices[0].message.content:
+                    parsed = json.loads(completion.choices[0].message.content)
+                    if "slides" in parsed and len(parsed["slides"]) >= 4:
+                        return parsed
+            except Exception as e:
+                print(f"   ⚠️ Groq script generation note ({q_model}): {e}")
 
-    clean_target = title_orig
-    if not is_english_text(clean_target):
-        clean_target = "Latest Autonomous AI Agent Breakthrough"
+    clean_target = sanitize_text(title_orig)
     return {
-        "title": f"VIRAL 12H UPDATE: {clean_target[:45]} #Shorts",
-        "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig}.",
+        "title": f"VIRAL 12H UPDATE: {clean_target[:50]} #Shorts",
+        "description": f"Breaking down the viral AI breakthrough from {channel_orig} in the last 12 hours. Original Creator: {channel_orig} ({viral_target['url']}).",
         "tags": ["AI", "TechNews", "ViralAI", "Shorts", "ArtificialIntelligence"],
         "badge_text": "12H VIRAL BREAKDOWN",
         "slides": [
@@ -582,68 +554,15 @@ def render_curated_short_video(curated_data, viral_target, output_file="short_cu
     print(f"   ✅ Curated Short rendered successfully: {output_file}")
     return output_file
 
-# =========================================
-# STEP 6: YouTube Upload with Legal Attribution & Affiliate Links
-# =========================================
-def upload_curated_to_youtube(video_file, title, description, tags, source_target, thumbnail_file=None):
-    clean_title = sanitize_text(title)
-    clean_desc = sanitize_text(description)
-    print(f"Step 6: Uploading curated video '{clean_title}' to YouTube...")
     
-    client_id = os.environ.get("YOUTUBE_CLIENT_ID")
-    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET")
-    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
-    
-    if not all([client_id, client_secret, refresh_token]):
-        print("   ⚠️ YouTube OAuth credentials missing. Skipping live upload.")
-        return None
+    full_description = f"{clean_desc[:3500]}\n\n{legal_attribution}"
 
-    token_url = "https://" + "oauth2.googleapis.com/token"
-    creds = Credentials(
-        token=None,
-        refresh_token=refresh_token,
-        token_uri=token_url,
-        client_id=client_id,
-        client_secret=client_secret
-    )
-    creds.refresh(Request())
-    youtube = build("youtube", "v3", credentials=creds)
-    
-    s_title = source_target.get("title", "Viral Target") if isinstance(source_target, dict) else "Viral Target"
-    s_chan = source_target.get("channel", "Original Creator") if isinstance(source_target, dict) else "Original Creator"
-    s_url = source_target.get("url", "https://youtube.com") if isinstance(source_target, dict) else "https://youtube.com"
-    s_lic = source_target.get("license_type", "Transformative Fair Use") if isinstance(source_target, dict) else "Transformative Fair Use"
-    
-    affiliate_footer = (
-        "\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n"
-        "🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
-        "📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n"
-        "--------------------------------------------------\n"
-        "⚖️ AFFILIATE DISCLOSURE:\n"
-        "Some links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
-    )
-    
-    attr_lines = [
-        "📌 SOURCE CREDIT & ATTRIBUTION:",
-        f"Original Video: {s_title}",
-        f"Original Creator: {s_chan}",
-        f"Original Link: {s_url}",
-        f"License: {s_lic}",
-        "",
-        "⚖️ LEGAL STATEMENT & COPYRIGHT COMPLIANCE:",
-        "This video presents an original, transformative news synthesis, commentary, and educational breakdown of recent AI developments. Content re-use adheres to Creative Commons Attribution (CC-BY) guidelines and Fair Use principles under 17 U.S.C. Section 107.",
-        "",
-        "🤖 AI PRODUCTION DISCLAIMER:",
-        "This video features AI-synthesized narration, script commentary, and automated visual graphics generated for news reporting and educational purposes."
-    ]
-    legal_attribution = "\n".join(attr_lines)
-
-    full_description = f"{clean_desc[:3000]}{affiliate_footer}\n\n{legal_attribution}"
     body = {
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": [sanitize_text(t) for t in tags],
+            "tags": [sanitize_text(t)
+                    for t in tags],
             "categoryId": "28"
         },
         "status": {
@@ -653,7 +572,7 @@ def upload_curated_to_youtube(video_file, title, description, tags, source_targe
     }
     
     media = MediaFileUpload(video_file, chunksize=-1, resumable=True, mimetype="video/mp4")
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    request = youtube.videos().insert(part="snippet, status", body=body, media_body=media)
     
     response = None
     while response is None:
@@ -662,22 +581,21 @@ def upload_curated_to_youtube(video_file, title, description, tags, source_targe
             print(f"   Upload Progress: {int(status.progress() * 100)}%")
         
     video_id = response.get("id")
-    pub_link = "https://" + "youtu.be/" + str(video_id)
-    print(f"🎉 SUCCESS! Published Curated Short live: {pub_link}")
+    print(f"   SUCCESS! Published Curated Short live: https://youtu.be/{video_id}")
 
     if thumbnail_file and os.path.exists(thumbnail_file):
         try:
-            print(f"Setting custom thumbnail for Video ID {video_id}...")
+            print(f"    Setting custom thumbnail for Video IC {video_id}...")
             youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumbnail_file)).execute()
-            print("   ✅ Thumbnail updated successfully!")
+            print("   💵 Thumbnail updated successfully!")
         except Exception as e:
-            print(f"   ⚠️ Could not set thumbnail: {e}")
+            print(f"    Could not set thumbnail ({e}. Ensure channel phone verification.")
 
     return video_id
 
 # =========================================
 # MAIN EXECUTION PIPELINE
-# =========================================
+# ========================================
 def main():
     print("======================================================")
     print(" STARTING VIRAL 12-HOUR AI CURATOR PIPELINE")
@@ -709,6 +627,123 @@ def main():
     print("======================================================")
     print("✅ VIRAL 12H AI CURATOR PIPELINE COMPLETE")
     print("======================================================")
+
+if __name__ == "__main__":
+    main()
+
+# ==========================================
+# STEP 6: YouTube Upload with Legal Attribution
+# ========================================
+def upload_curated_to_youtube(video_file, title, description, tags, source_target, thumbnail_file=None):
+    clean_title = sanitize_text(title)
+    clean_desc = sanitize_text(description)
+    print(f"Step 6: Uploading curated video '{clean_title}' to YouTube...")
+    
+    client_id = os.environ.get("YOUTUBE_CLIENT_ID")
+    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET")
+    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
+    
+    if not all([client_id, client_secret, refresh_token]):
+        print("Credentials missing. Skipping live upload.")
+        return None
+
+    token_url = "https://" + "oauth2.googleapis.com/token"
+    creds = Credentials(
+        token=None,
+        refresh_token=refresh_token,
+        token_uri=token_url,
+        client_id=client_id,
+        client_secret=client_secret
+    )
+    creds.refresh(Request())
+    youtube = build("youtube", "v3", credentials=creds)
+    
+    source_title = source_target.get("title", "Original Source")
+    source_channel = source_target.get("channel", "Creator")
+    source_url = source_target.get("url", "https://" + "youtube.com")
+    license_type = source_target.get("license_type", "Licensed Commentary")
+    
+    legal_attribution = f"""
+📌 SOURCE CREDIT & ATTRIBUTION:
+Original Video: {source_title}
+Original Creator: {source_channel}
+Original Link: {source_url}
+License: {license_type}
+
+⚖️ LEGAL STATEMENT & COPYRIGHT COMPLIANCE:
+This video presents an original, transformative news synthesis, commentary, and educational breakdown of recent AI developments. Content re-use adheres to Creative Commons Attribution (CC-BY) guidelines and Fair Use principles under 17 U.S.C. Section 107.
+
+🤖 AI PRODUCTION DISCLAIMER:
+Narrated using AI synthesis and produced with automated technical curation tools for education and research.
+"""
+
+    full_description = f"{clean_desc[:3500]}\n\n{legal_attribution}"
+    body = {
+        "snippet": {
+            "title": clean_title[:100],
+            "description": full_description,
+            "tags": [sanitize_text(t)
+                    for t in tags],
+            "categoryId": "28"
+        },
+        "status": {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False
+        }
+    }
+    
+    media = MediaFileUpload(video_file, chunksize=-1, resumable=True, mimetype="video/mp4")
+    request = youtube.videos().insert(part="snippet, status", body=body, media_body=media)
+    
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"   Upload Progress: {int(status.progress() * 100)}%")
+        
+    video_id = response.get("id")
+    pub_link = "https://" + "youtu.be/" + str(video_id)
+    print(f"SUCCESS! Published Curated Short live: {pub_link}")
+
+    if thumbnail_file and os.path.exists(thumbnail_file):
+        try:
+            print(f"Setting custom thumbnail for Video ID {video_id}...")
+            youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumbnail_file)).execute()
+            print("Thumbnail updated successfully!")
+        except Exception as e:
+            print(f"Could not set thumbnail: {e}")
+
+    return video_id
+
+# =========================================
+# MAIN EXECUTION PIPELINE
+# ========================================
+def main():
+    print("STARTING VIRAL 12-HOUR AI CURATOR PIPELINE")
+    viral_target = fetch_viral_12h_ai_content()
+    curated_data = generate_curation_script(viral_target)
+    
+    thumb_file = generate_curated_thumbnail(
+        title_text=curated_data.get("title", "VIRAL 12H AI BREAKTHROUGH"),
+        badge_text=curated_data.get("badge_text", "12H VIRAL BREAKDOWN"),
+        source_channel=viral_target.get("channel", "Original Creator")
+    )
+    
+    video_file = render_curated_short_video(
+        curated_data=curated_data,
+        viral_target=viral_target
+    )
+    
+    upload_curated_to_youtube(
+        video_file=video_file,
+        title=curated_data.get("title", "VIRAL 12H AI BREAKTHROUGH"),
+        description=curated_data.get("description", "Viral AI news breakdown."),
+        tags=curated_data.get("tags", ["AI", "Shorts"]),
+        source_target=viral_target,
+        thumbnail_file=thumb_file
+    )
+    
+    print("VIRAL 12H AI CURATOR PIPELINE COMPLETE")
 
 if __name__ == "__main__":
     main()
