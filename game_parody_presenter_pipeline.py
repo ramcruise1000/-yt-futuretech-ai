@@ -1,16 +1,3 @@
-import unicodedata
-
-def is_english_text(text):
-    if not text:
-        return False
-    foreign_chars = 0
-    for char in str(text):
-        cp = ord(char)
-        if cp > 0x024F:
-            if unicodedata.category(char).startswith(('L', 'N', 'M', 'S')):
-                foreign_chars += 1
-    return foreign_chars <= 1
-
 # ==============================================================================
 # GAMING & PARODY AI ACADEMY PIPELINE (EVERY 6 HOURS)
 # 100% Original Parody Avatars, Transformative Fair Use (17 U.S.C. § 107), 16:9 5+ Min Video
@@ -199,8 +186,6 @@ def fetch_gaming_ai_trends():
     if client_id and client_secret and refresh_token and build:
         try:
             yt_request = youtube.search().list(
-                relevanceLanguage="en",
-                regionCode="US",
                 q="AI Pathfinding OR Game AI neural network OR Procedural Generation AI OR Reinforcement Learning",
                 part="snippet", type="video", order="viewCount", publishedAfter=time_48h_ago, maxResults=8
             )
@@ -209,7 +194,7 @@ def fetch_gaming_ai_trends():
                 snippet = item.get("snippet", {})
                 vid_id = item.get("id", {}).get("videoId")
                 title = snippet.get("title", "")
-                if vid_id and is_english_text(title) and not is_duplicate_topic(title, uploaded_titles, local_history):
+                if vid_id and not is_duplicate_topic(title, uploaded_titles, local_history):
                     news_items.append({
                         "title": title,
                         "channel": snippet.get("channelTitle", "AI Gaming Lab"),
@@ -231,7 +216,7 @@ def fetch_gaming_ai_trends():
                 feed = feedparser.parse(feed_url)
                 for entry in feed.entries[:3]:
                     f_title = sanitize_text(entry.title)
-                    if is_english_text(f_title) and not is_duplicate_topic(f_title, uploaded_titles, local_history):
+                    if not is_duplicate_topic(f_title, uploaded_titles, local_history):
                         news_items.append({
                             "title": f_title,
                             "channel": entry.get("author", "Tech Press Digest"),
@@ -285,7 +270,6 @@ def generate_gaming_script(bundle):
         f"TOPIC TO EXPLAIN: '{clean_title}'.",
         "",
         "RULES:",
-        "0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign words or non-English characters into clear English.",
         "1. Produce an original, exciting 14-slide educational script.",
         "2. CRITICAL: Each slide MUST contain 60 to 75 words of spoken commentary (~24 seconds per slide = ~5.5 minutes total runtime).",
         "3. Explain the technical AI concept using fun gaming/cartoon analogies, pixel math, and real developer insights.",
@@ -495,7 +479,9 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
         asyncio.run(synthesize_slide_audio(slide_text, audio_file))
 
         audio_clip = AudioFileClip(audio_file)
-        slide_duration = max(audio_clip.duration + 2.0, 28.0)
+        is_last = (idx == len(slides) - 1)
+        extra_pause = 1.5 if is_last else 0.05
+        slide_duration = max(audio_clip.duration + extra_pause, 1.0)
         badge_str = slide.get("badge", f"LEVEL {idx+1} OF {total_slides}")
         highlight_str = slide.get("highlight_word", "").lower()
         sticker_str = slide.get("sticker", "🎮 GAMING AI!")
@@ -696,7 +682,8 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
         "Hosted by synthetic AI persona using automated technical visual academy tools for education and research."
     )
 
-    full_description = clean_desc[:3500] + "\n\n" + legal_attribution
+    affiliate_footer = ("\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n--------------------------------------------------\n⚖️ AFFILIATE & LEGAL DISCLOSURE:\nSome links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!")
+    full_description = clean_desc[:3200] + affiliate_footer + "\n\n" + legal_attribution
     body = {
         "snippet": {
             "title": clean_title[:100],
