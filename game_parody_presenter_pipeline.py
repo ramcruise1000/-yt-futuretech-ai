@@ -1,3 +1,16 @@
+import unicodedata
+
+def is_english_text(text):
+    if not text:
+        return False
+    foreign_chars = 0
+    for char in str(text):
+        cp = ord(char)
+        if cp > 0x024F:
+            if unicodedata.category(char).startswith(('L', 'N', 'M', 'S')):
+                foreign_chars += 1
+    return foreign_chars <= 1
+
 # ==============================================================================
 # GAMING & PARODY AI ACADEMY PIPELINE (EVERY 6 HOURS)
 # 100% Original Parody Avatars, Transformative Fair Use (17 U.S.C. § 107), 16:9 5+ Min Video
@@ -186,6 +199,8 @@ def fetch_gaming_ai_trends():
     if client_id and client_secret and refresh_token and build:
         try:
             yt_request = youtube.search().list(
+                relevanceLanguage="en",
+                regionCode="US",
                 q="AI Pathfinding OR Game AI neural network OR Procedural Generation AI OR Reinforcement Learning",
                 part="snippet", type="video", order="viewCount", publishedAfter=time_48h_ago, maxResults=8
             )
@@ -194,7 +209,7 @@ def fetch_gaming_ai_trends():
                 snippet = item.get("snippet", {})
                 vid_id = item.get("id", {}).get("videoId")
                 title = snippet.get("title", "")
-                if vid_id and not is_duplicate_topic(title, uploaded_titles, local_history):
+                if vid_id and is_english_text(title) and not is_duplicate_topic(title, uploaded_titles, local_history):
                     news_items.append({
                         "title": title,
                         "channel": snippet.get("channelTitle", "AI Gaming Lab"),
@@ -216,7 +231,7 @@ def fetch_gaming_ai_trends():
                 feed = feedparser.parse(feed_url)
                 for entry in feed.entries[:3]:
                     f_title = sanitize_text(entry.title)
-                    if not is_duplicate_topic(f_title, uploaded_titles, local_history):
+                    if is_english_text(f_title) and not is_duplicate_topic(f_title, uploaded_titles, local_history):
                         news_items.append({
                             "title": f_title,
                             "channel": entry.get("author", "Tech Press Digest"),
@@ -250,9 +265,7 @@ def fetch_gaming_ai_trends():
     selected_item = news_items[0]
     persona = random.choice(PARODY_PERSONAS)
     
-    p_name = persona.get('name', 'Pixel Agent')
-    sel_title = selected_item.get('title', 'AI Breakthrough')
-    print(f"   ✅ Selected Persona: '{p_name}' presenting '{sel_title}'")
+    print(f"   ✅ Selected Persona: '{persona['name']}' presenting '{selected_item['title']}'")
     return {"news": selected_item, "persona": persona}
 
 # ==============================================================================
@@ -261,20 +274,18 @@ def fetch_gaming_ai_trends():
 def generate_gaming_script(bundle):
     news = bundle["news"]
     persona = bundle["persona"]
-    p_name = persona.get('name', 'Pixel Agent')
-    p_prefix = persona.get('title_prefix', 'PROFESSOR')
-    p_badge = persona.get('theme_badge', 'GAMING AI ACADEMY')
-    print(f"📝 Step 2: Generating 14-slide Educational Parody Script for {p_name} (~5-6 minutes runtime)...")
+    print(f"📝 Step 2: Generating 14-slide Educational Parody Script for {persona['name']} (~5-6 minutes runtime)...")
     
     clean_title = sanitize_text(news["title"])
     source_channel = news["channel"]
 
     prompt_lines = [
         f"You are the host of a fun, highly educational 16:9 YouTube show called '{persona['theme_badge']}'.",
-        f"CHARACTER PERSONA: {p_name} ({p_prefix}).",
+        f"CHARACTER PERSONA: {persona['name']} ({persona['title_prefix']}).",
         f"TOPIC TO EXPLAIN: '{clean_title}'.",
         "",
         "RULES:",
+        "0. CRITICAL LANGUAGE RULE: The generated title, description, tags, and all slide text MUST be strictly 100% in ENGLISH. Translate any foreign words or non-English characters into clear English.",
         "1. Produce an original, exciting 14-slide educational script.",
         "2. CRITICAL: Each slide MUST contain 60 to 75 words of spoken commentary (~24 seconds per slide = ~5.5 minutes total runtime).",
         "3. Explain the technical AI concept using fun gaming/cartoon analogies, pixel math, and real developer insights.",
@@ -316,7 +327,7 @@ def generate_gaming_script(bundle):
     print("   💡 Using local procedural 14-slide Gaming AI Academy script generator (~5.5 mins)...")
     clean_short = clean_title[:45]
     slides = [
-        {"badge": "WELCOME ACADEMY", "text": f"Welcome back to the Gaming AI Academy! I am your host, {p_name}. Today we are breaking down '{clean_short}' and how modern artificial intelligence powers virtual worlds.", "highlight_word": "artificial", "sticker": "🎮 WELCOME LEVEL 1!"},
+        {"badge": "WELCOME ACADEMY", "text": f"Welcome back to the Gaming AI Academy! I am your host, {persona['name']}. Today we are breaking down '{clean_short}' and how modern artificial intelligence powers virtual worlds.", "highlight_word": "artificial", "sticker": "🎮 WELCOME LEVEL 1!"},
         {"badge": "THE CORE MECHANIC", "text": f"Whether navigating complex game maps or processing multi-step algorithms, neural models developed at {source_channel} rely on specialized logic loops to calculate optimal outcomes.", "highlight_word": "algorithms", "sticker": "💡 CORE LOGIC!"},
         {"badge": "PATHFINDING & A* SEARCH", "text": "In game engines, autonomous characters use A-star pathfinding algorithms to calculate the shortest node distance across grid maps, avoiding obstacles while optimizing movement speed.", "highlight_word": "pathfinding", "sticker": "🗺️ A* PATHFINDING!"},
         {"badge": "PROCEDURAL WORLDGEN", "text": "Procedural generation uses mathematical noise functions like Perlin and Simplex noise to generate endless terrain, seed-based voxel structures, and dynamic dungeon layouts in real time.", "highlight_word": "Procedural", "sticker": "🧱 WORLDGEN NOISE!"},
@@ -332,12 +343,11 @@ def generate_gaming_script(bundle):
         {"badge": "SUBSCRIBE & LEVEL UP", "text": "Subscribe to FutureTech AI for weekly Gaming AI Academy lessons, algorithm breakdowns, and cutting-edge artificial intelligence deep dives!", "highlight_word": "Subscribe", "sticker": "⭐ SUBSCRIBE!"}
     ]
     
-    n_url = news.get('url', 'https://youtube.com')
     return {
-        "title": f"{p_prefix} {clean_title[:50]}: How AI Works! #AINews",
-        "description": f"Gaming AI Academy broadcast hosted by {p_name} analyzing '{clean_title}'.\n\nTimestamps:\n0:00 - Academy Intro\n0:45 - Core AI Mechanic\n1:45 - Pathfinding & WorldGen\n3:00 - Neural GPU Hardware\n4:30 - Final Verdict\n\nFeatured Source: {source_channel} ({n_url})",
+        "title": f"{persona['title_prefix']} {clean_title[:50]}: How AI Works! #AINews",
+        "description": f"Gaming AI Academy broadcast hosted by {persona['name']} analyzing '{clean_title}'.\n\nTimestamps:\n0:00 - Academy Intro\n0:45 - Core AI Mechanic\n1:45 - Pathfinding & WorldGen\n3:00 - Neural GPU Hardware\n4:30 - Final Verdict\n\nFeatured Source: {source_channel} ({news['url']})",
         "tags": ["AI", "GameAI", "ArtificialIntelligence", "SuperMario", "Minecraft", "AIAgents", "TechNews", "FutureTech"],
-        "badge_text": p_badge,
+        "badge_text": persona["theme_badge"],
         "slides": slides
     }
 
@@ -446,8 +456,7 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
         draw.text((375, y_start), line, font=font_large, fill=(250, 204, 21))
         y_start += 85
 
-    p_name = persona.get('name', 'Pixel Agent')
-    credit_text = f"PARODY ACADEMY: {p_name} • SOURCE: {source_channel.upper()} • FAIR USE"
+    credit_text = f"PARODY ACADEMY: {persona['name']} • SOURCE: {source_channel.upper()} • FAIR USE"
     cw = get_text_width(font_credit, credit_text)
     draw.rectangle([(w - cw)//2 - 15, h - 90, (w + cw)//2 + 15, h - 45], fill=(30, 41, 59, 240), outline=persona["accent_color"], width=2)
     draw.text(((w - cw)//2, h - 75), credit_text, font=font_credit, fill=(255, 255, 255))
@@ -462,9 +471,7 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
 def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
     persona = bundle["persona"]
     news = bundle["news"]
-    p_name = persona.get('name', 'Pixel Agent')
-    p_badge = persona.get('theme_badge', 'GAMING AI ACADEMY')
-    print(f"🎬 Step 5: Rendering 16:9 Gaming AI Academy video with {p_name} avatar (1920x1080)...")
+    print(f"🎬 Step 5: Rendering 16:9 Gaming AI Academy video with {persona['name']} avatar (1920x1080)...")
     
     w, h = 1920, 1080
     slides = script_data.get("slides", [])
@@ -498,7 +505,7 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
 
         # 1. Top Header Banner
         draw.rectangle([0, 0, w, 110], fill=(15, 23, 42, 240))
-        draw.text((60, 35), f"GAMING AI ACADEMY  |  {p_badge}", font=font_header, fill=persona.get("accent_color", (56, 189, 248)))
+        draw.text((60, 35), f"GAMING AI ACADEMY  |  {persona['theme_badge']}", font=font_header, fill=persona["accent_color"])
         draw.line([(0, 110), (w, 110)], fill=(250, 204, 21), width=4)
 
         # 2. Slide Counter Pill
