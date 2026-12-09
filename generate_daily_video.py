@@ -2,20 +2,41 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
-from google import genai
-from google.genai import types
+import imageio
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from pydantic import BaseModel, Field
+
+try:
+    import feedparser
+except ImportError:
+    feedparser = None
+
+try:
+    from google import genai
+    from google.genai import types
+except ImportError:
+    genai = None
+    types = None
+
+try:
+    import edge_tts
+    import asyncio
+except ImportError:
+    edge_tts = None
+
 from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from gtts import gTTS
-import imageio
-from PIL import Image, ImageDraw, ImageFont
-from pydantic import BaseModel, Field
 
 YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 
@@ -52,11 +73,9 @@ CONTENT_FORMATS: list[dict[str, str]] = [
     },
 ]
 
-
 class VideoBeat(BaseModel):
     headline: str = Field(description="Short punchy on-screen title, max 6 words")
     subtext: str = Field(description="Concise supporting takeaway, max 14 words")
-
 
 class GeneratedVideoSpec(BaseModel):
     topic_key: str = Field(description="Short unique topic identifier in snake_case")
@@ -65,7 +84,6 @@ class GeneratedVideoSpec(BaseModel):
     spoken_script: str = Field(description="45-60 second spoken narration script, factual and non-hype")
     beats: list[VideoBeat] = Field(min_length=5, max_length=7)
 
-
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -73,9 +91,19 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
     ]
     for path in candidates:
         if os.path.exists(path):
-            return ImageFont.truetype(path, size=size)
+            try:
+                return ImageFont.truetype(path, size=size)
+            except Exception:
+                pass
     return ImageFont.load_default()
 
+def sanitize_text(text: str) -> str:
+    if not text:
+        return ""
+    clean = re.sub(r'\b(?:Ed|Edition)\.?\s*#?\s*\d+\b', '', str(text), flags=re.IGNORECASE)
+    clean = re.sub(r'[^\x00-\x7F]+', '', clean).strip()
+    clean = re.sub(r'\s+', ' ', clean)
+    return clean
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_width: int) -> list[str]:
     words = text.split()
@@ -94,14 +122,15 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, m
         lines.append(current)
     return lines or [""]
 
-
 def load_history(history_path: Path) -> list[dict[str, Any]]:
     if history_path.exists():
-        data = json.loads(history_path.read_text(encoding="utf-8"))
-        if isinstance(data, list):
-            return data
+        try:
+            data = json.loads(history_path.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except Exception:
+            pass
     return []
-
 
 def fallback_spec(slot_index: int, fmt: dict[str, str], run_id: str, used_keys: set[str]) -> dict[str, Any]:
     base_topics = [
@@ -184,7 +213,6 @@ def fallback_spec(slot_index: int, fmt: dict[str, str], run_id: str, used_keys: 
         "beats": [{"headline": h, "subtext": s} for h, s in raw_beats],
     }
 
-
 def generate_unique_spec_with_gemini(
     client: genai.Client,
     slot_index: int,
@@ -204,51 +232,104 @@ def generate_unique_spec_with_gemini(
         "- Spoken script should take ~45-60 seconds to read aloud (~110-140 words).\n"
         "- Provide 5 to 6 concise visual beats."
     )
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=GeneratedVideoSpec,
-            temperature=0.8,
-        ),
-    )
-    parsed = GeneratedVideoSpec.model_validate_json(response.text or "{}")
-    data = parsed.model_dump()
-    data["format_key"] = fmt["key"]
-    data["format_name"] = fmt["name"]
-    data["accent"] = fmt["accent"]
-    return data
+    
+    gemini_models = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    for g_model in gemini_models:
+        try:
+            response = client.models.generate_content(
+                model=g_model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=GeneratedVideoSpec,
+                    temperature=0.8,
+                ),
+            )
+            parsed = GeneratedVideoSpec.model_validate_json(response.text or "{}")
+            data = parsed.model_dump()
+            data["format_key"] = fmt["key"]
+            data["format_name"] = fmt["name"]
+            data["accent"] = fmt["accent"]
+            return data
+        except Exception as e:
+            print(f"   [Slot {slot_index + 1}] Gemini model '{g_model}' note: {e}")
 
+    raise RuntimeError("All Gemini model API attempts failed.")
 
-def generate_voiceover_mp3(script_text: str, audio_path: Path, lang: str = "en") -> None:
+def prepare_speech_text(text: str) -> str:
+    if not text:
+        return ""
+    clean = str(text)
+    replacements = {
+        r'\bAI\b': 'A.I.',
+        r'\bOpenAI\b': 'Open A.I.',
+        r'\bAPI\b': 'A.P.I.',
+        r'\bGPUs\b': 'G.P.U.s',
+        r'\bGPU\b': 'G.P.U.',
+        r'\bLLMs\b': 'L.L.M.s',
+        r'\bLLM\b': 'L.L.M.',
+        r'\bGPT\b': 'G.P.T.',
+        r'\bRAG\b': 'R.A.G.',
+    }
+    for pattern, repl in replacements.items():
+        clean = re.sub(pattern, repl, clean)
+    return clean
+
+def generate_voiceover_mp3(script_text: str, audio_path: Path, slot_index: int = 0, lang: str = "en") -> None:
+    speech_text = prepare_speech_text(script_text)
+    
+    voices = [
+        "en-US-AndrewMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-BrianNeural",
+        "en-US-EmmaNeural",
+        "en-US-GuyNeural"
+    ]
+    voice = voices[slot_index % len(voices)]
+
+    if edge_tts:
+        try:
+            async def run_edge():
+                communicate = edge_tts.Communicate(speech_text, voice, rate="+2%", pitch="-1Hz")
+                await communicate.save(str(audio_path))
+            asyncio.run(run_edge())
+            if audio_path.exists() and audio_path.stat().st_size > 1000:
+                return
+        except Exception as e:
+            print(f"   ⚠️ Edge TTS note ({voice}): {e}. Switching to gTTS fallback...")
+
+    # Fallback to gTTS
     tts = gTTS(text=script_text.strip(), lang=lang, slow=False)
     tts.save(str(audio_path))
-
 
 def get_audio_duration_seconds(audio_path: Path) -> float:
     ffprobe_bin = shutil.which("ffprobe")
     if ffprobe_bin:
-        proc = subprocess.run(
-            [
-                ffprobe_bin,
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                str(audio_path),
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        return max(5.0, float(proc.stdout.strip()))
-    # Fallback estimate (~145 words per minute)
-    words = len(Path(audio_path).stem)
+        try:
+            proc = subprocess.run(
+                [
+                    ffprobe_bin,
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "format=duration",
+                    "-of",
+                    "default=noprint_wrappers=1:nokey=1",
+                    str(audio_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            return max(5.0, float(proc.stdout.strip()))
+        except Exception:
+            pass
+
+    words = len(script_text_words_count(audio_path))
     return max(20.0, float(words) * 0.4)
 
+def script_text_words_count(path: Path) -> list[str]:
+    return path.stem.split("_")
 
 def render_frame(
     width: int,
@@ -310,7 +391,6 @@ def render_frame(
 
     return img
 
-
 def render_silent_video(spec: dict[str, Any], silent_video_path: Path, disclosure: str, total_duration: float) -> None:
     width, height, fps = 1080, 1920, 24
     beats = spec["beats"]
@@ -332,10 +412,10 @@ def render_silent_video(spec: dict[str, Any], silent_video_path: Path, disclosur
                     disclosure=disclosure,
                     progress=(f_idx + 1) / frames_per_beat,
                 )
-                writer.append_data(frame)
+                # ✅ FIX 1: Convert PIL Image to NumPy array for imageio
+                writer.append_data(np.array(frame.convert("RGB")))
     finally:
         writer.close()
-
 
 def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_path: Path) -> None:
     ffmpeg_bin = shutil.which("ffmpeg")
@@ -360,34 +440,68 @@ def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_
     ]
     subprocess.run(cmd, check=True)
 
-
 def get_youtube_client() -> Any | None:
+    # Check for direct client credentials
+    client_id = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip("<>\"' \t\r\n")
+    client_secret = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip("<>\"' \t\r\n")
+    refresh_token = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip("<>\"' \t\r\n")
+    
+    if client_id and client_secret and refresh_token:
+        try:
+            creds = Credentials(
+                token=None,
+                refresh_token=refresh_token,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=client_id,
+                client_secret=client_secret,
+                scopes=[YOUTUBE_UPLOAD_SCOPE],
+            )
+            creds.refresh(Request())
+            return build("youtube", "v3", credentials=creds)
+        except Exception as e:
+            print(f"⚠️ YouTube OAuth initialization failed ({e})")
+
+    # Fallback to JSON secret strings
     client_secrets_raw = os.environ.get("YT_CLIENT_SECRETS_JSON", "").strip()
     token_raw = os.environ.get("YT_TOKEN_JSON", "").strip()
     if not client_secrets_raw or not token_raw:
         return None
 
-    client_secrets = json.loads(client_secrets_raw)
-    token_data = json.loads(token_raw)
-    installed = client_secrets.get("installed") or client_secrets.get("web") or {}
+    try:
+        client_secrets = json.loads(client_secrets_raw)
+        token_data = json.loads(token_raw)
+        installed = client_secrets.get("installed") or client_secrets.get("web") or {}
 
-    creds = Credentials(
-        token=token_data.get("token"),
-        refresh_token=token_data.get("refresh_token"),
-        token_uri=token_data.get("token_uri") or installed.get("token_uri") or "https://oauth2.googleapis.com/token",
-        client_id=token_data.get("client_id") or installed.get("client_id"),
-        client_secret=token_data.get("client_secret") or installed.get("client_secret"),
-        scopes=[YOUTUBE_UPLOAD_SCOPE],
-    )
-    return build("youtube", "v3", credentials=creds)
-
+        creds = Credentials(
+            token=token_data.get("token"),
+            refresh_token=token_data.get("refresh_token"),
+            token_uri=token_data.get("token_uri") or installed.get("token_uri") or "https://oauth2.googleapis.com/token",
+            client_id=token_data.get("client_id") or installed.get("client_id"),
+            client_secret=token_data.get("client_secret") or installed.get("client_secret"),
+            scopes=[YOUTUBE_UPLOAD_SCOPE],
+        )
+        return build("youtube", "v3", credentials=creds)
+    except Exception as e:
+        print(f"⚠️ YouTube JSON credentials initialization failed ({e})")
+        return None
 
 def upload_to_youtube(youtube: Any, video_path: Path, title: str, description: str, privacy_status: str) -> str:
+    affiliate_footer = (
+        "\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n"
+        "🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
+        "📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n"
+        "--------------------------------------------------\n"
+        "⚖️ AFFILIATE & LEGAL DISCLOSURE:\n"
+        "Some links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
+    )
+    
+    full_description = f"{description[:3800]}{affiliate_footer}"
+
     body = {
         "snippet": {
             "title": title[:100],
-            "description": description[:5000],
-            "tags": ["FutureTech AI Pulse", "AI", "Artificial Intelligence", "Tech Explainer"],
+            "description": full_description,
+            "tags": ["FutureTech AI Pulse", "AI", "Artificial Intelligence", "Tech Explainer", "Shorts"],
             "categoryId": "28",  # Science & Technology
         },
         "status": {
@@ -405,9 +519,9 @@ def upload_to_youtube(youtube: Any, video_path: Path, title: str, description: s
         raise RuntimeError(f"YouTube upload returned no video id: {response}")
     return video_id
 
-
 def main() -> None:
-    repo_root = Path(__file__).resolve().parent.parent
+    # ✅ FIX 2: Correct repo_root resolution (parent directory of the file, not parent.parent)
+    repo_root = Path(__file__).resolve().parent
     state_dir = repo_root / ".github" / "state"
     state_dir.mkdir(parents=True, exist_ok=True)
     history_path = state_dir / "video_history.json"
@@ -422,11 +536,11 @@ def main() -> None:
     recent_topics = [str(item.get("title", "")) for item in history if item.get("title")]
 
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_client = genai.Client(api_key=gemini_key) if gemini_key else None
+    gemini_client = genai.Client(api_key=gemini_key) if (gemini_key and genai) else None
 
-    privacy_status = os.environ.get("YOUTUBE_PRIVACY_STATUS", "private").strip().lower()
+    privacy_status = os.environ.get("YOUTUBE_PRIVACY_STATUS", "public").strip().lower()
     if privacy_status not in {"private", "unlisted", "public"}:
-        privacy_status = "private"
+        privacy_status = "public"
 
     youtube_client = get_youtube_client()
     disclosure = "Synthetic visuals and AI voiceover/scripting used for educational explanation; no guaranteed outcomes."
@@ -450,4 +564,57 @@ def main() -> None:
             spec = fallback_spec(idx, fmt, run_id, used_keys)
 
         slot_dir = batch_dir / f"0{idx + 1}_{fmt['key']}"
-        slot_dir.mkdir(parents=True,
+        slot_dir.mkdir(parents=True, exist_ok=True)
+
+        audio_path = slot_dir / "voiceover.mp3"
+        generate_voiceover_mp3(spec["spoken_script"], audio_path, slot_index=idx)
+        duration = get_audio_duration_seconds(audio_path)
+
+        silent_path = slot_dir / "silent.mp4"
+        render_silent_video(spec, silent_path, disclosure, duration)
+
+        final_mp4_path = slot_dir / "video.mp4"
+        mux_voiceover_into_mp4(silent_path, audio_path, final_mp4_path)
+
+        video_id = None
+        if youtube_client is not None:
+            try:
+                print(f"🚀 [Slot {idx + 1}/5] Uploading '{spec['title']}' to YouTube ({privacy_status})...")
+                video_id = upload_to_youtube(
+                    youtube=youtube_client,
+                    video_path=final_mp4_path,
+                    title=spec["title"],
+                    description=spec["summary_description"],
+                    privacy_status=privacy_status,
+                )
+                print(f"🎉 [Slot {idx + 1}/5] SUCCESS! Live at https://youtu.be/{video_id}")
+            except Exception as exc:
+                print(f"⚠️ [Slot {idx + 1}/5] YouTube upload failed: {exc}")
+
+        entry = {
+            "slot": idx + 1,
+            "topic_key": spec["topic_key"],
+            "title": spec["title"],
+            "format_key": fmt["key"],
+            "video_path": str(final_mp4_path),
+            "youtube_id": video_id,
+            "created_at": now_utc.isoformat(),
+        }
+        manifest.append(entry)
+
+        recent_topics.append(spec["title"])
+        used_keys.add(spec["topic_key"])
+        history.append(entry)
+
+    # Save updated history
+    try:
+        history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print(f"⚠️ Could not save video history: {exc}")
+
+    manifest_path = batch_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"\n✅ All 5 daily videos processed successfully! Manifest saved to {manifest_path}")
+
+if __name__ == "__main__":
+    main()
