@@ -20,6 +20,11 @@ except ImportError:
     feedparser = None
 
 try:
+    from groq import Groq
+except ImportError:
+    Groq = None
+
+try:
     from google import genai
     from google.genai import types
 except ImportError:
@@ -233,7 +238,7 @@ def generate_unique_spec_with_gemini(
         "- Provide 5 to 6 concise visual beats."
     )
     
-    gemini_models = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    gemini_models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash-latest", "gemini-1.5-flash", "gemini-1.5-pro"]
     for g_model in gemini_models:
         try:
             response = client.models.generate_content(
@@ -396,7 +401,7 @@ def render_silent_video(spec: dict[str, Any], silent_video_path: Path, disclosur
     beats = spec["beats"]
     frames_per_beat = max(fps * 2, math.ceil((total_duration * fps) / len(beats)))
 
-    writer = imageio.get_writer(str(silent_video_path), fps=fps, codec="libx264", quality=8)
+    writer = imageio.get_writer(str(silent_video_path), fps=fps, codec="libx264", quality=8, macro_block_size=None)
     try:
         for b_idx, beat in enumerate(beats):
             for f_idx in range(frames_per_beat):
@@ -420,7 +425,14 @@ def render_silent_video(spec: dict[str, Any], silent_video_path: Path, disclosur
 def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_path: Path) -> None:
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg was not found on PATH; cannot merge voiceover audio into MP4.")
+        try:
+            import imageio_ffmpeg
+            ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ffmpeg_bin = None
+
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg binary not found on system PATH or imageio_ffmpeg package; cannot merge voiceover audio into MP4.")
 
     cmd = [
         ffmpeg_bin,
