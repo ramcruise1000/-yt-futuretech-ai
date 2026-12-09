@@ -1,6 +1,3 @@
-# =========================================
-# PIPELINE.PY: AUTOMATED YOUTUBE CONTENT GENERATOR
-# =========================================
 import os
 import re
 import json
@@ -13,6 +10,7 @@ import urllib.parse
 import numpy as np
 from datetime import datetime
 
+# Explicit PIL imports & deprecation warning fix
 import PIL.Image
 import PIL.ImageDraw
 import PIL.ImageFont
@@ -38,11 +36,7 @@ try:
 except ImportError:
     Groq = None
 
-try:
-    import edge_tts
-except ImportError:
-    edge_tts = None
-
+import edge_tts
 from moviepy.editor import (
     VideoClip, ImageClip, AudioFileClip, CompositeVideoClip, 
     CompositeAudioClip, concatenate_videoclips
@@ -79,30 +73,11 @@ def get_text_width(font, text):
 def sanitize_text(text):
     if not text:
         return ""
+    # Strip edition tags like "Ed. #123", "Edition 222", "Ed 99" safely
     clean = re.sub(r'\b(?:Ed|Edition)\.?\s*#?\s*\d+\b', '', str(text), flags=re.IGNORECASE)
-    clean = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', clean).strip()
+    clean = re.sub(r'[^\x00-\x7F]+', '', clean).strip()
     clean = re.sub(r'\s+', ' ', clean)
     return clean
-
-# Language filter to enforce 100% English script text
-def is_english_text(text):
-    if not text:
-        return True
-    non_english_pattern = re.compile(
-        r'[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u0d00-\u0d7f\u0900-\u097f\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\uac00-\ud7af]'
-    )
-    if non_english_pattern.search(str(text)):
-        return False
-    return True
-
-def build_viral_tags(raw_tags, topic="AI News"):
-    base_tags = ["AI", "Artificial Intelligence", "Tech News", "FutureTech", "Shorts", "Machine Learning"]
-    combined = [sanitize_text(t) for t in raw_tags if t] + [sanitize_text(topic)] + base_tags
-    unique_tags = []
-    for tag in combined:
-        if tag and tag.lower() not in [ut.lower() for ut in unique_tags]:
-            unique_tags.append(tag)
-    return unique_tags[:15]
 
 # ==========================================
 # STEP 0: Real-Time AI News & Educational Topic Ingestion
@@ -129,7 +104,7 @@ def get_trending_news_and_learning_topic():
                     summary = entry.get("summary", "")[:300]
                     full_text = f"{title} {summary}".lower()
                     
-                    if any(kw in full_text for kw in ai_keywords) and is_english_text(title):
+                    if any(kw in full_text for kw in ai_keywords):
                         clean_title = sanitize_text(title.replace('"', "'").replace("\n", " "))
                         clean_summary = sanitize_text(summary.replace('"', "'").replace("\n", " "))
                         news_items.append({"title": clean_title, "summary": clean_summary})
@@ -163,18 +138,16 @@ def get_trending_news_and_learning_topic():
 # STEP 1: Multi-Provider AI Script Generation Engine
 # ==========================================
 def generate_triple_scripts():
-    print("🧠 Step 1: Generating Short, Long News, and Separate 3.5-Min AI Learning Masterclass Packages...")
-    gemini_key = os.environ.get("GEMINI_API_KEY")
-    groq_key = os.environ.get("GROQ_API_KEY")
-    openrouter_key = os.environ.get("OPENROUTER_API_KEY")
+    """
+    Generates 3 distinct script packages:
+    1. Short (9:16 vertical)
+    2. Long (16:9 news deep dive)
+    3. Learning (16:9 educational 3-minute masterclass)
+    """
     news_item, learning_topic = get_trending_news_and_learning_topic()
-    
-    raw_news_title = sanitize_text(news_item.get("title", "Breaking AI Update"))
-    raw_news_summary = sanitize_text(news_item.get("summary", ""))
-    short_news_title = raw_news_title[:60]
-    long_news_title = raw_news_title[:80]
-    
-    news_context = f"Headline: {raw_news_title} | Summary: {raw_news_summary}"
+    print(f"📝 Step 1: Generating triple scripts for News: '{news_item['title'][:45]}...' & Lesson: '{learning_topic}'...")
+
+    news_context = f"Headline: {news_item['title']} | Summary: {news_item['summary']}"
     current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
 
     prompt_lines = [
@@ -186,8 +159,8 @@ def generate_triple_scripts():
         "CRITICAL DIRECTIVES:",
         "Generate THREE distinct video content packages:",
         "1. \"short\": Vertical 9:16 Short DERIVED DIRECTLY from the main AI news story (5 slides, ~40-50s spoken audio, total 90-120 words).",
-        "2. \"long\": Widescreen 16:9 Main AI News Video explaining the latest news in detail (10 slides, ~3.0-3.5 mins spoken audio, total 380-450 words). CRITICAL: Each slide in 'long' MUST contain 3 to 4 rich sentences (38-45 words per slide) to ensure a full 3.5-minute video duration.",
-        f"3. \"learning\": SEPARATE Widescreen 16:9 Educational AI Masterclass Lesson explaining '{learning_topic}' step-by-step (12 slides, ~3.5-4.0 mins spoken audio, total 480-550 words focusing exclusively on this single AI topic). CRITICAL: Each slide in 'learning' MUST contain 3 to 4 rich, detailed technical sentences (42-50 words per slide) to ensure deep educational coverage and a full 3.5-minute video duration. The 12th slide MUST be an explicit, warm subscribe call-to-action thanking viewers and asking them to like and subscribe for daily AI lessons.",
+        "2. \"long\": Widescreen 16:9 Main AI News Video explaining the latest news in detail (8 slides, ~1.5-2 mins spoken audio, total 250-300 words).",
+        f"3. \"learning\": SEPARATE Widescreen 16:9 Educational AI Masterclass Lesson explaining '{learning_topic}' step-by-step (11 slides, ~2.5-3 mins spoken audio, total 350-450 words focusing exclusively on this single AI topic).",
         "",
         "IMPORTANT: Do NOT include any edition numbers, run IDs, or 'Ed. #' tags in titles or descriptions!",
         "CRITICAL LANGUAGE RULE: Must be strictly 100% in ENGLISH.",
@@ -195,7 +168,7 @@ def generate_triple_scripts():
         "Return ONLY a valid JSON object with this exact structure:",
         "{",
         '  "short": {',
-        f'    "title": "{short_news_title} | #Shorts",',
+        f'    "title": "{news_item['title'][:60]} | #Shorts",',
         '    "description": "Quick breakdown of latest AI news. #Shorts #AINews #Tech",',
         '    "thumb_prompt": "cybernetic humanoid robot head glowing cyan neon dark technical background 8k",',
         '    "tags": ["AI News", "Shorts", "Tech", "Artificial Intelligence"],',
@@ -208,51 +181,47 @@ def generate_triple_scripts():
         '    ]',
         '  },',
         '  "long": {',
-        f'    "title": "{long_news_title} | FutureTech Pulse",',
-        f'    "description": "Comprehensive deep dive into recent artificial intelligence developments: {raw_news_summary}",',
+        f'    "title": "{news_item['title'][:80]} | FutureTech Pulse",',
+        f'    "description": "Comprehensive deep dive into recent artificial intelligence developments: {news_item['summary']}",',
         '    "thumb_prompt": "supercomputer matrix glowing blue circuits cybernetic AI core 8k render",',
         '    "tags": ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"],',
         '    "slides": [',
-        '      {"text": "Slide 1 detailed 40-word explanation...", "prompt": "visual prompt 1", "badge": "AI DEEP DIVE"},',
-        '      {"text": "Slide 2 detailed 40-word explanation...", "prompt": "visual prompt 2", "badge": "NEURAL TECH"},',
-        '      {"text": "Slide 3 detailed 40-word explanation...", "prompt": "visual prompt 3", "badge": "INNOVATION"},',
-        '      {"text": "Slide 4 detailed 40-word explanation...", "prompt": "visual prompt 4", "badge": "BENCHMARKS"},',
-        '      {"text": "Slide 5 detailed 40-word explanation...", "prompt": "visual prompt 5", "badge": "INTEGRATION"},',
-        '      {"text": "Slide 6 detailed 40-word explanation...", "prompt": "visual prompt 6", "badge": "ALIGNMENT"},',
-        '      {"text": "Slide 7 detailed 40-word explanation...", "prompt": "visual prompt 7", "badge": "FUTURE HORIZON"},',
-        '      {"text": "Slide 8 detailed 40-word explanation...", "prompt": "visual prompt 8", "badge": "GLOBAL IMPACT"},',
-        '      {"text": "Slide 9 detailed 40-word explanation...", "prompt": "visual prompt 9", "badge": "STRATEGIC VISION"},',
-        '      {"text": "Thank you for watching FutureTech Pulse! Like this video and subscribe right now for daily comprehensive coverage of artificial intelligence!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}',
+        '      {"text": "Slide 1 sentence...", "prompt": "visual prompt 1", "badge": "AI DEEP DIVE"},',
+        '      {"text": "Slide 2 sentence...", "prompt": "visual prompt 2", "badge": "NEURAL TECH"},',
+        '      {"text": "Slide 3 sentence...", "prompt": "visual prompt 3", "badge": "INNOVATION"},',
+        '      {"text": "Slide 4 sentence...", "prompt": "visual prompt 4", "badge": "BENCHMARKS"},',
+        '      {"text": "Slide 5 sentence...", "prompt": "visual prompt 5", "badge": "INTEGRATION"},',
+        '      {"text": "Slide 6 sentence...", "prompt": "visual prompt 6", "badge": "ALIGNMENT"},',
+        '      {"text": "Slide 7 sentence...", "prompt": "visual prompt 7", "badge": "FUTURE HORIZON"},',
+        '      {"text": "Make sure to subscribe to FutureTech Pulse for daily comprehensive AI coverage!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}',
         '    ]',
         '  },',
         '  "learning": {',
-        f'    "title": "AI EXPLAINED: {learning_topic} (3.5-Min Masterclass) | FutureTech Pulse",',
-        f'    "description": "Master {learning_topic} step-by-step in this comprehensive 3.5-minute educational AI masterclass lesson.",',
+        f'    "title": "AI EXPLAINED: {learning_topic} (Full Masterclass) | FutureTech Pulse",',
+        f'    "description": "Master {learning_topic} step-by-step in this 2-3 minute educational AI slideshow lesson.",',
         '    "thumb_prompt": "glowing holographic neural network diagram learning class technical 8k render",',
         '    "tags": ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"],',
         '    "slides": [',
-        f'      {{"text": "Welcome to FutureTech AI Academy. In this comprehensive 3.5-minute masterclass lesson, we are breaking down {learning_topic} step-by-step from fundamental architecture to real-world deployment.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"}},',
-        '      {"text": "To master this concept, we first examine how traditional data algorithms differ from high-dimensional neural representations. Modern AI models process information by projecting unstructured input data into continuous mathematical vector spaces.", "prompt": "data flow matrix comparison glowing cyan data streams", "badge": "CORE FOUNDATION"},',
-        '      {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into dense mathematical vector embeddings. These high-dimensional vectors capture complex semantic relationships across thousands of contextual dimensions simultaneously.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},',
-        '      {"text": "Next, multi-head self-attention mechanisms calculate contextual importance weights for every token relative to the overall sequence. This allows the neural network to focus dynamically on key relationships regardless of distance within the text.", "prompt": "multi head attention mechanism visualization glowing beams", "badge": "ATTENTION LAYERS"},',
-        '      {"text": "By computing these multi-head attention scores in parallel, modern GPU clusters scale computation across hundreds of billions of parameters seamlessly. This parallel processing architecture is what enables massive foundation models to train efficiently.", "prompt": "supercomputer parallel processing GPU cluster neon trails", "badge": "PARALLEL COMPUTATION"},',
-        '      {"text": "During the training phase, mathematical loss functions continuously evaluate model predictions against target outputs. Backpropagation calculates partial derivatives, updating synaptic weights across billions of parameters using gradient descent optimization.", "prompt": "gradient descent mathematical surface optimization 3d graph", "badge": "GRADIENT DESCENT"},',
-        '      {"text": "To align raw neural outputs with human intent, reinforcement learning from human feedback and direct preference optimization fine-tune model behavior. This process ensures safety, factual grounding, and helpful conversational responses.", "prompt": "human feedback alignment neural network reward optimization", "badge": "ALIGNMENT & DPO"},',
-        '      {"text": "In real-world deployment, these trained foundation models power autonomous AI software agents. These digital agents perceive environments, formulate strategic multi-step plans, and execute complex code workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},',
-        '      {"text": "To reduce computational overhead and latency, modern models utilize INT8 quantization and speculative decoding. These architectural optimizations enable powerful AI models to run efficiently on edge devices and local hardware.", "prompt": "chip architecture local AI edge computing neural processor", "badge": "INFERENCE SPEEDUP"},',
-        '      {"text": "Retrieval-augmented generation connects neural models with external vector databases in real-time. This architectural pattern eliminates hallucinations by grounding model responses in verified live documentation.", "prompt": "RAG vector database search neural query cyan matrix", "badge": "GROUNDED REASONING"},',
-        '      {"text": "Mastering these architectural foundations gives software engineers and tech creators a massive strategic advantage in the rapidly evolving artificial intelligence landscape globally.", "prompt": "multimodal AI brain robotics control cybernetic vision", "badge": "STRATEGIC ADVANTAGE"},',
-        '      {"text": "Thank you for watching this FutureTech Pulse AI masterclass! Make sure to like this video, leave your thoughts in the comments below, and subscribe right now for daily cutting-edge AI lessons and tech updates!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}',
+        f'      {{"text": "Welcome to FutureTech AI Academy. In this 3-minute lesson, we are breaking down {learning_topic} step-by-step.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"}},',
+        '      {"text": "To master this concept, we first look at how traditional data algorithms differ from high-dimensional neural representations.", "prompt": "data flow matrix comparison traditional vs neural networks cyan", "badge": "CORE FOUNDATION"},',
+        '      {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into mathematical vector embeddings.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},',
+        '      {"text": "These mathematical vectors allow the neural model to capture semantic relationships across thousands of dimensions simultaneously.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},',
+        '      {"text": "Next, multi-head self-attention mechanisms calculate contextual importance weights for every token relative to the overall sequence.", "prompt": "multi head attention mechanism visualization glowing beams", "badge": "ATTENTION LAYERS"},',
+        '      {"text": "By computing these attention scores in parallel, modern GPUs scale computation across billions of parameters seamlessly.", "prompt": "supercomputer parallel processing GPU cluster neon trails", "badge": "PARALLEL COMPUTATION"},',
+        '      {"text": "During the training phase, mathematical loss functions evaluate model predictions and guide gradient descent optimization.", "prompt": "gradient descent mathematical surface optimization 3d graph", "badge": "GRADIENT DESCENT"},',
+        '      {"text": "Backpropagation then calculates partial derivatives, updating synaptic weights across all neural network layers continuously.", "prompt": "backpropagation neural network weight updates glowing nodes", "badge": "WEIGHT UPDATES"},',
+        '      {"text": "In production environments, this enables autonomous software agents to reason, plan, and execute complex workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},',
+        '      {"text": "Understanding these architectural foundations gives you a massive strategic edge as artificial intelligence transforms software engineering globally.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC IMPACT"},',
+        '      {"text": "Subscribe to FutureTech Pulse for daily 3-minute educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}',
         '    ]',
         '  }',
         '}'
     ]
     prompt = "\n".join(prompt_lines)
 
-    # 1. Gemini API Fallbacks
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        for g_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.0-flash-exp"]:
+        for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
             try:
                 client = genai.Client(api_key=gemini_key)
                 response = client.models.generate_content(
@@ -261,139 +230,128 @@ def generate_triple_scripts():
                     config=types.GenerateContentConfig(response_mime_type="application/json")
                 )
                 if response and response.text:
-                    parsed = json.loads(response.text.strip())
-                    if isinstance(parsed, dict) and "short" in parsed and "long" in parsed and "learning" in parsed:
-                        print(f"   ✅ Gemini ({g_model}) script success!")
+                    parsed = json.loads(response.text)
+                    if "short" in parsed and "long" in parsed:
                         return parsed
             except Exception as e:
-                print(f"   ⚠️ Gemini model '{g_model}' note: {e}")
+                print(f"   ⚠️ Gemini triple script note ({g_model}): {e}")
 
-    # 2. Groq API Fallbacks
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key and Groq:
-        for q_model in ["llama-3.3-70b-versatile", "llama-3.1-70b-versatile", "llama3-70b-8192", "llama3-8b-8192", "mixtral-8x7b-32768", "gemma2-9b-it"]:
+        for q_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "llama3-70b-8192"]:
             try:
                 client = Groq(api_key=groq_key)
                 completion = client.chat.completions.create(
                     model=q_model,
                     messages=[{"role": "user", "content": prompt}],
-                    response_format={"type": "json_object"},
-                    max_tokens=3200
+                    response_format={"type": "json_object"}
                 )
-                if completion.choices and completion.choices[0].message.content:
-                    parsed = json.loads(completion.choices[0].message.content.strip())
-                    if isinstance(parsed, dict) and "short" in parsed and "long" in parsed and "learning" in parsed:
-                        print(f"   ✅ Groq ({q_model}) script success!")
+                if completion.choices:
+                    parsed = json.loads(completion.choices[0].message.content)
+                    if "short" in parsed and "long" in parsed:
                         return parsed
             except Exception as e:
-                print(f"   ⚠️ Groq model '{q_model}' note: {e}")
+                print(f"   ⚠️ Groq triple script note ({q_model}): {e}")
 
-    # 3. Local Procedural Script Generator Fallback (Guaranteed 3.5+ Min Depth)
-    print("   💡 Using local procedural deep-dive script generator (~3.5+ mins duration)...")
-    t_head = raw_news_title
-    t_sum = raw_news_summary
-
+    clean_news = sanitize_text(news_item["title"])
     return {
         "short": {
-            "title": f"BREAKING: {t_head[:55]} | #Shorts",
-            "description": f"Latest AI news update: {t_sum[:200]} #Shorts #AINews #Tech",
-            "thumb_prompt": "humanoid robot engineer glowing holographic cybernetics dark neon tech",
-            "tags": build_viral_tags(["AI News", "Shorts", "Tech", "Artificial Intelligence"], topic=t_head[:30]),
+            "title": f"{clean_news[:55]} | #Shorts",
+            "description": f"Quick breakdown of latest AI news regarding {clean_news[:80]}. #Shorts #AINews #Tech",
+            "thumb_prompt": "cybernetic humanoid robot head glowing cyan neon dark technical background 8k",
+            "tags": build_viral_tags(clean_news, ["AI News", "Shorts", "Tech", "Artificial Intelligence"]),
             "slides": [
-                {"text": f"Breaking AI news today: {t_head}.", "prompt": "glowing cybernetic AI brain dark cyan neon 8k", "badge": "BREAKING AI"},
-                {"text": f"Here are the details: {t_sum}", "prompt": "humanoid robot working at holographic terminal", "badge": "NEWS BREAKDOWN"},
-                {"text": "Tech industry analysts report this breakthrough will significantly accelerate enterprise automation.", "prompt": "quantum computing server room glowing blue data streams", "badge": "INDUSTRY IMPACT"},
-                {"text": "As deployment expands globally, researchers highlight key safety and benchmark performance metrics.", "prompt": "cybersecurity shield glowing neon circuit background", "badge": "SAFETY & CONTROL"},
-                {"text": "Subscribe to FutureTech Pulse right now for daily breaking AI news updates!", "prompt": "futuristic neon subscribe button circuit background", "badge": "SUBSCRIBE NOW"}
+                {"text": f"Breaking artificial intelligence news: {clean_news[:70]}.", "prompt": "futuristic neural network breaking news glowing cyan", "badge": "BREAKING AI"},
+                {"text": f"Researchers and developers report massive efficiency gains from this breakthrough.", "prompt": "supercomputer cluster parallel processing trails", "badge": "EFFICIENCY GAINS"},
+                {"text": "Autonomous software agents are integrating these models directly into enterprise production.", "prompt": "autonomous software agent holographic dashboard", "badge": "ENTERPRISE IMPACT"},
+                {"text": "This milestone marks a major shift toward self-optimizing neural network pipelines.", "prompt": "synaptic neural connections firing glowing nodes", "badge": "FUTURE OUTLOOK"},
+                {"text": "Subscribe to FutureTech Pulse right now for daily breaking AI news!", "prompt": "futuristic neon subscribe button circuit background", "badge": "SUBSCRIBE NOW"}
             ]
         },
         "long": {
-            "title": f"INSANE: {t_head[:75]} | FutureTech Pulse",
-            "description": f"Comprehensive deep dive into recent artificial intelligence developments: {t_sum}",
-            "thumb_prompt": "quantum supercomputing server matrix glowing cyan AI brain 8k render",
-            "tags": build_viral_tags(["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"], topic=t_head[:30]),
+            "title": f"{clean_news[:75]} | FutureTech Pulse",
+            "description": f"Comprehensive deep dive into recent artificial intelligence developments: {news_item['summary']}",
+            "thumb_prompt": "supercomputer matrix glowing blue circuits cybernetic AI core 8k render",
+            "tags": build_viral_tags(clean_news, ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"]),
             "slides": [
-                {"text": f"Welcome to FutureTech Pulse. Today we are exploring milestone artificial intelligence developments regarding {t_head}. This breakthrough represents a major technological leap forward for the industry.", "prompt": "futuristic glowing cybernetic AI brain 8k", "badge": "AI DEEP DIVE"},
-                {"text": f"To fully understand this story, let us examine the core mechanics: {t_sum} Engineering teams have spent months optimizing these neural architectures for maximum operational efficiency.", "prompt": "high tech robotics laboratory dark aesthetic", "badge": "NEWS ANALYSIS"},
-                {"text": "Leading research laboratories demonstrate that this new architecture dramatically improves execution speed across complex multi-step reasoning workflows. Industry benchmarks confirm a massive jump in throughput.", "prompt": "floating holographic code matrix glowing cyan", "badge": "SOFTWARE INNOVATION"},
-                {"text": "In rigorous benchmark evaluations, the neural system surpassed existing state-of-the-art industry standards in mathematical reasoning and automated software generation.", "prompt": "supercomputer server room glowing neon circuit trails", "badge": "BENCHMARK PERFORMANCE"},
-                {"text": "Major cloud infrastructure providers are already preparing to integrate these high-performance models directly into enterprise software suites globally.", "prompt": "futuristic digital globe with connected data streams", "badge": "ENTERPRISE INTEGRATION"},
-                {"text": "At the same time, security researchers are introducing novel alignment and safety frameworks to ensure reliable and trustworthy AI operations at scale.", "prompt": "cybersecurity shield visual glowing neon lock code", "badge": "SAFETY & ALIGNMENT"},
-                {"text": "Industry experts project that these neural systems will become the primary foundation engine for enterprise software engineering within the decade.", "prompt": "futuristic city skyline at night floating glowing network", "badge": "FUTURE HORIZON"},
-                {"text": "Autonomous software agents will soon execute complete product engineering lifecycles independently based on high-level human prompt instructions.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "AUTONOMOUS FUTURE"},
-                {"text": "Understanding these architectural shifts gives software creators and tech researchers a massive strategic edge in the rapidly evolving artificial intelligence landscape.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC ADVANTAGE"},
-                {"text": "Thank you for watching FutureTech Pulse! Make sure to like this video, leave a comment below, and subscribe right now for daily comprehensive AI news coverage!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}
+                {"text": f"Welcome to FutureTech Pulse. Today we are analyzing a major AI development: {clean_news[:60]}.", "prompt": "cybernetic neural core glowing blue matrix 8k", "badge": "AI DEEP DIVE"},
+                {"text": "Underlying neural architecture improvements allow faster inference and higher context retention.", "prompt": "neural transformer architecture visualization glowing", "badge": "NEURAL ARCHITECTURE"},
+                {"text": "In recent benchmark evaluations, these models achieved record performance scores across reasoning tests.", "prompt": "performance benchmark charts 3d holographic visualization", "badge": "RECORD BENCHMARKS"},
+                {"text": "Hardware acceleration clusters process high-bandwidth vector calculations with minimal latency.", "prompt": "GPU server rack cluster glowing cyan trails", "badge": "HARDWARE SCALING"},
+                {"text": "Software development teams can now deploy autonomous coding assistants to refactor entire codebases.", "prompt": "software developer reviewing holographic code AI assistant", "badge": "DEVELOPER IMPACT"},
+                {"text": "Safety researchers continue implementing strict alignment guardrails and sandboxed execution environments.", "prompt": "digital security guardrails shield neural core 8k", "badge": "SAFETY & ALIGNMENT"},
+                {"text": "As multi-modal agents evolve, real-time synthesis of voice, vision, and code will define software engineering.", "prompt": "futuristic multi modal AI agent synthesizing data streams", "badge": "FUTURE HORIZON"},
+                {"text": "Make sure to subscribe to FutureTech Pulse for daily comprehensive artificial intelligence coverage!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}
             ]
         },
         "learning": {
-            "title": f"AI EXPLAINED: {learning_topic} (3.5-Min Masterclass) | FutureTech Pulse",
-            "description": f"Master the mechanics of {learning_topic} in this 3.5-minute educational slideshow lesson.",
-            "thumb_prompt": "glowing holographic AI agent brain learning diagram masterclass cyan neon 8k",
-            "tags": build_viral_tags(["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"], topic=learning_topic),
+            "title": f"AI EXPLAINED: {learning_topic} (Full Masterclass) | FutureTech Pulse",
+            "description": f"Master {learning_topic} step-by-step in this 2-3 minute educational AI slideshow lesson.",
+            "thumb_prompt": "glowing holographic neural network diagram learning class technical 8k render",
+            "tags": build_viral_tags(learning_topic, ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"]),
             "slides": [
-                {"text": f"Welcome to FutureTech AI Academy. In this comprehensive 3.5-minute masterclass lesson, we are breaking down {learning_topic} step-by-step from core math to real-world code implementation.", "prompt": f"futuristic holographic academy classroom explaining {learning_topic} glowing neural diagram 8k", "badge": "LESSON OVERVIEW"},
-                {"text": "To master this concept, we first examine how traditional data algorithms differ from high-dimensional neural representations. Modern AI models process information by projecting unstructured data into continuous mathematical vector spaces.", "prompt": f"data flow matrix comparison {learning_topic} glowing cyan data streams", "badge": "CORE FOUNDATION"},
-                {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into dense mathematical vector embeddings. These high-dimensional vectors capture complex semantic relationships across thousands of contextual dimensions simultaneously.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},
-                {"text": "These mathematical vectors allow the neural model to capture semantic relationships across thousands of dimensions simultaneously. By calculating dot-product similarities, the model determines how concepts correlate in high-dimensional space.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},
-                {"text": "Next, multi-head self-attention mechanisms calculate contextual importance weights for every token relative to the overall sequence. This allows the neural network to focus dynamically on key relationships regardless of distance within the text.", "prompt": "multi head attention mechanism visualization glowing beams", "badge": "ATTENTION LAYERS"},
-                {"text": "By computing these attention scores in parallel, modern GPU clusters scale computation across hundreds of billions of parameters seamlessly. This parallel processing architecture is what enables massive foundation models to train efficiently.", "prompt": "supercomputer parallel processing GPU cluster neon trails", "badge": "PARALLEL COMPUTATION"},
-                {"text": "During the training phase, mathematical loss functions continuously evaluate model predictions against target outputs. Backpropagation calculates partial derivatives, updating synaptic weights across billions of parameters using gradient descent optimization.", "prompt": "gradient descent mathematical surface optimization 3d graph", "badge": "GRADIENT DESCENT"},
-                {"text": "To align raw neural outputs with human intent, reinforcement learning from human feedback and direct preference optimization fine-tune model behavior. This process ensures safety, factual grounding, and helpful conversational responses.", "prompt": "human feedback alignment neural network reward optimization", "badge": "ALIGNMENT & DPO"},
-                {"text": "In real-world deployment, these trained foundation models power autonomous AI software agents. These digital agents perceive environments, formulate strategic multi-step plans, and execute complex code workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},
-                {"text": "To reduce computational overhead and latency, modern models utilize INT8 quantization and speculative decoding. These architectural optimizations enable powerful AI models to run efficiently on edge devices and local hardware.", "prompt": "chip architecture local AI edge computing neural processor", "badge": "INFERENCE SPEEDUP"},
-                {"text": "Retrieval-augmented generation connects neural models with external vector databases in real-time. This architectural pattern eliminates hallucinations by grounding model responses in verified live documentation.", "prompt": "RAG vector database search neural query cyan matrix", "badge": "GROUNDED REASONING"},
-                {"text": "Thank you for watching this FutureTech Pulse AI masterclass! Make sure to like this video, leave your thoughts in the comments below, and subscribe right now for daily cutting-edge AI lessons and tech updates!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}
+                {"text": f"Welcome to FutureTech AI Academy. In this 3-minute lesson, we are breaking down {learning_topic} step-by-step.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"},
+                {"text": "To master this concept, we first look at how traditional data algorithms differ from high-dimensional neural representations.", "prompt": "data flow matrix comparison traditional vs neural networks cyan", "badge": "CORE FOUNDATION"},
+                {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into mathematical vector embeddings.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},
+                {"text": "These mathematical vectors allow the neural model to capture semantic relationships across thousands of dimensions simultaneously.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},
+                {"text": "Next, multi-head self-attention mechanisms calculate contextual importance weights for every token relative to the overall sequence.", "prompt": "multi head attention mechanism visualization glowing beams", "badge": "ATTENTION LAYERS"},
+                {"text": "By computing these attention scores in parallel, modern GPUs scale computation across billions of parameters seamlessly.", "prompt": "supercomputer parallel processing GPU cluster neon trails", "badge": "PARALLEL COMPUTATION"},
+                {"text": "During the training phase, mathematical loss functions evaluate model predictions and guide gradient descent optimization.", "prompt": "gradient descent mathematical surface optimization 3d graph", "badge": "GRADIENT DESCENT"},
+                {"text": "Backpropagation then calculates partial derivatives, updating synaptic weights across all neural network layers continuously.", "prompt": "backpropagation neural network weight updates glowing nodes", "badge": "WEIGHT UPDATES"},
+                {"text": "In production environments, this enables autonomous software agents to reason, plan, and execute complex workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},
+                {"text": "Understanding these architectural foundations gives you a massive strategic edge as artificial intelligence transforms software engineering globally.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC IMPACT"},
+                {"text": "Subscribe to FutureTech Pulse for daily 3-minute educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}
             ]
         }
     }
 
-# ==========================================
-# STEP 2: Voiceover Audio Generator
-# ==========================================
 def prepare_speech_text(text):
     if not text:
         return ""
     clean = str(text)
     replacements = {
-        r'\bAI\b': 'A.I.',
-        r'\bOpenAI\b': 'Open A.I.',
-        r'\bAPI\b': 'A.P.I.',
-        r'\bAPIs\b': 'A.P.I.s',
-        r'\bGPU\b': 'G.P.U.',
-        r'\bGPUs\b': 'G.P.U.s',
-        r'\bLLM\b': 'L.L.M.',
-        r'\bLLMs\b': 'L.L.M.s',
-        r'\bGPT\b': 'G.P.T.',
-        r'\bTTS\b': 'T.T.S.',
-        r'\bUI\b': 'U.I.',
-        r'\bHUD\b': 'H.U.D.'
+        r'AI': 'A.I.',
+        r'OpenAI': 'Open A.I.',
+        r'API': 'A.P.I.',
+        r'APIs': 'A.P.I.s',
+        r'GPU': 'G.P.U.',
+        r'GPUs': 'G.P.U.s',
+        r'LLM': 'L.L.M.',
+        r'LLMs': 'L.L.M.s',
+        r'GPT': 'G.P.T.',
+        r'TTS': 'T.T.S.',
+        r'UI': 'U.I.',
+        r'HUD': 'H.U.D.'
     }
     for pattern, repl in replacements.items():
         clean = re.sub(pattern, repl, clean)
     return clean
 
 async def synthesize_slide_audio(text, output_file, slide_idx=0):
+    """
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
+    (speech rate +2%, pitch -1Hz), natural tech acronym prosody, and male/female voice switching across slides.
+    """
     speech_text = prepare_speech_text(text)
     
-    neural_voices = [
+    voices = [
         "en-US-AndrewMultilingualNeural",
-        "en-US-BrianNeural",
         "en-US-AvaMultilingualNeural",
-        "en-US-GuyNeural",
+        "en-US-BrianNeural",
         "en-US-EmmaNeural",
-        "en-US-ChristopherNeural"
+        "en-US-GuyNeural",
+        "en-US-AriaNeural"
     ]
-    
+
     if edge_tts:
         for attempt in range(5):
-            candidate_voice = neural_voices[(slide_idx + attempt) % len(neural_voices)]
+            candidate_voice = voices[(slide_idx + attempt) % len(voices)]
             try:
                 communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+2%", pitch="-1Hz")
                 await communicate.save(output_file)
                 if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
                     return output_file
-            except Exception as e:
-                print(f"   ⚠️ edge-tts attempt {attempt+1}/5 failed ({e}). Retrying...")
+            except Exception:
                 await asyncio.sleep(1.2 * (attempt + 1))
 
     try:
@@ -403,11 +361,11 @@ async def synthesize_slide_audio(text, output_file, slide_idx=0):
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ gTTS fallback note: {e}")
+        print(f"   ⚠️ Audio synthesis fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError(f"Failed to synthesize voiceover audio for slide text: '{text[:30]}...'")
+    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
 
 def get_background_music(output_file="bg_music.mp3"):
     if os.path.exists(output_file):
@@ -425,38 +383,20 @@ def get_background_music(output_file="bg_music.mp3"):
     return None
 
 # Procedural Cyberpunk Dynamic Background Generator
-def generate_procedural_background(width, height, prompt="cybertech", slide_idx=0):
+def generate_procedural_background(width, height, prompt="cybertech"):
     img = PIL.Image.new("RGBA", (width, height), (10, 15, 30, 255))
     draw = PIL.ImageDraw.Draw(img)
-    color_palettes = [
-        [(56, 189, 248, 110), (236, 72, 153, 110), (168, 85, 247, 110)],
-        [(250, 204, 21, 110), (16, 185, 129, 110), (56, 189, 248, 110)],
-        [(168, 85, 247, 110), (244, 63, 94, 110), (250, 204, 21, 110)],
-        [(16, 185, 129, 110), (56, 189, 248, 110), (236, 72, 153, 110)]
-    ]
-    colors = color_palettes[slide_idx % len(color_palettes)]
-    for i in range(18):
+    colors = [(236, 72, 153, 110), (56, 189, 248, 110), (168, 85, 247, 110), (250, 204, 21, 110)]
+    for i in range(16):
         x0 = random.randint(0, width)
         y0 = random.randint(0, height)
-        r = random.randint(180, 320)
-        draw.ellipse([x0-r, y0-r, x0+r, y0+r], fill=colors[i % len(colors)])
-    img = img.filter(PIL.ImageFilter.GaussianBlur(28))
+        draw.ellipse([x0-250, y0-250, x0+250, y0+250], fill=colors[i % len(colors)])
+    img = img.filter(PIL.ImageFilter.GaussianBlur(25))
     draw_grid = PIL.ImageDraw.Draw(img)
-    for y in range(0, height, 50):
-        draw_grid.line([(0, y), (width, y)], fill=(255, 255, 255, 12))
-    for x in range(0, width, 50):
-        draw_grid.line([(x, 0), (x, height)], fill=(255, 255, 255, 12))
-    
-    # Draw central neural network nodes
-    cx, cy = width // 2, height // 2
-    for angle in range(0, 360, 45):
-        rad = np.radians(angle)
-        nx = int(cx + 250 * np.cos(rad))
-        ny = int(cy + 250 * np.sin(rad))
-        draw_grid.line([(cx, cy), (nx, ny)], fill=(56, 189, 248, 80), width=2)
-        draw_grid.ellipse([nx-12, ny-12, nx+12, ny+12], fill=(250, 204, 21, 200))
-    draw_grid.ellipse([cx-25, cy-25, cx+25, cy+25], fill=(236, 72, 153, 240))
-    
+    for y in range(0, height, 45):
+        draw_grid.line([(0, y), (width, y)], fill=(255, 255, 255, 14))
+    for x in range(0, width, 45):
+        draw_grid.line([(x, 0), (x, height)], fill=(255, 255, 255, 14))
     return img.convert("RGB")
 
 # ==========================================
@@ -485,22 +425,15 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
 
     # Source 2: Unsplash Tech Photo Fallback (License Free)
     if base_img is None:
-        stock_photos = [
-            "https://images.unsplash.com/photo-1620712943543-bcc4688e7485",
-            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
-            "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5"
-        ]
-        for photo in stock_photos:
-            try:
-                unsplash_url = f"{photo}?auto=format&fit=crop&w={width}&h={height}&q=80"
-                res = requests.get(unsplash_url, timeout=6)
-                if res.status_code == 200 and len(res.content) > 5000:
-                    with open("thumb_bg_temp.png", "wb") as f:
-                        f.write(res.content)
-                    base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
-                    break
-            except Exception:
-                pass
+        try:
+            unsplash_url = f"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w={width}&h={height}&q=80"
+            res = requests.get(unsplash_url, timeout=8)
+            if res.status_code == 200 and len(res.content) > 5000:
+                with open("thumb_bg_temp.png", "wb") as f:
+                    f.write(res.content)
+                base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
+        except Exception:
+            pass
 
     # Source 3: Procedural High-Contrast Radial Canvas
     if base_img is None:
@@ -521,60 +454,42 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
 
     # Outer Neon Glowing Frame
     border_color = (250, 204, 21) if "LESSON" in badge_text.upper() or "MASTERCLASS" in badge_text.upper() else (56, 189, 248)
-    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=12)
+    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=10)
 
     # Crisp System TTF Fonts
     badge_font = get_font(38 if is_short else 44)
+    title_font = get_font(56 if is_short else 68)
     cta_font = get_font(34 if is_short else 40)
 
     clean_badge = sanitize_text(badge_text).upper()
-    
-    # Extract punchy 3-4 word viral hook for thumbnail
-    clean_title = sanitize_text(title_text).upper()
-    if ":" in clean_title:
-        short_hook = clean_title.split(":")[1].split("|")[0].strip()
-    elif "|" in clean_title:
-        short_hook = clean_title.split("|")[0].strip()
-    else:
-        short_hook = clean_title
-    
-    words_hook = short_hook.split()
-    if len(words_hook) > 5:
-        short_hook = " ".join(words_hook[:5])
+    clean_title = sanitize_text(title_text)
 
     if is_short:
         # Vertical 9:16 Thumbnail Design
         draw.rectangle([(50, 140), (1030, 260)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
         draw.text((90, 172), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
 
-        # Glass Container Box
-        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 160), outline=border_color, width=6)
+        # Translucent Glass Box
+        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 140), outline=border_color, width=6)
         
-        # Calculate dynamic font size to guarantee ZERO word cutoff
-        font_size = 72
-        title_font = get_font(font_size)
-        while font_size > 42 and get_text_width(title_font, short_hook) > 880:
-            font_size -= 4
-            title_font = get_font(font_size)
-
-        words = short_hook.split()
+        words = clean_title.split()
         lines, current_line = [], []
         for word in words:
             current_line.append(word)
-            if get_text_width(title_font, " ".join(current_line)) > 840:
+            if len(" ".join(current_line)) > 16:
                 lines.append(" ".join(current_line[:-1]))
                 current_line = [word]
         if current_line:
             lines.append(" ".join(current_line))
 
-        y_off = 1180
-        for idx_l, line in enumerate(lines[:4]):
+        y_off = 1140
+        for idx, line in enumerate(lines[:6]):
             safe_line = sanitize_text(line)
-            for dx, dy in [(-4,-4), (4,-4), (-4,4), (4,4), (0,5), (0,-5), (5,0), (-5,0)]:
+            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
                 draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx_l % 2 == 0 else (255, 255, 255)
+            text_color = (250, 204, 21) if idx % 2 == 0 else (56, 189, 248)
             draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
-            y_off += font_size + 24
+            y_off += 90
 
         # Bottom Call to Action Sticker
         draw.rectangle([(50, 1760), (1030, 1860)], fill=(16, 185, 129, 245))
@@ -589,34 +504,27 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
         draw.rectangle([(720, 50), (1220, 150)], fill=(147, 51, 234, 245), outline=(255, 255, 255), width=3)
         draw.text((750, 75), right_badge_text, fill=(255, 255, 255), font=badge_font)
 
-        # Glass Container Box
-        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 150), outline=border_color, width=6)
+        # Translucent Glass Box
+        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 130), outline=border_color, width=6)
 
-        # Calculate dynamic font size to guarantee ZERO word cutoff
-        font_size = 76
-        title_font = get_font(font_size)
-        while font_size > 44 and get_text_width(title_font, short_hook) > 1100:
-            font_size -= 4
-            title_font = get_font(font_size)
-
-        words = short_hook.split()
+        words = clean_title.split()
         lines, current_line = [], []
         for word in words:
             current_line.append(word)
-            if get_text_width(title_font, " ".join(current_line)) > 1050:
+            if len(" ".join(current_line)) > 20:
                 lines.append(" ".join(current_line[:-1]))
                 current_line = [word]
         if current_line:
             lines.append(" ".join(current_line))
 
-        y_off = 230
-        for idx_l, line in enumerate(lines[:3]):
+        y_off = 210
+        for idx, line in enumerate(lines[:5]):
             safe_line = sanitize_text(line)
-            for dx, dy in [(-4,-4), (4,-4), (-4,4), (4,4), (0,5), (0,-5), (5,0), (-5,0)]:
+            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
                 draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx_l % 2 == 0 else (255, 255, 255)
+            text_color = (250, 204, 21) if idx % 2 == 0 else (255, 255, 255)
             draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
-            y_off += font_size + 28
+            y_off += 90
 
     base_img = base_img.convert("RGB")
     base_img.save(output_file)
@@ -633,24 +541,8 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
     bg_music_file = get_background_music()
     slide_clips = []
-    font_caption = get_font(56 if is_short else 64)
+    font_caption = get_font(42 if is_short else 46)
     font_badge = get_font(32 if is_short else 36)
-
-    # Curated High-Res AI Stock Photo Pool
-    stock_tech_photos = [
-        "https://images.unsplash.com/photo-1620712943543-bcc4688e7485",
-        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
-        "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
-        "https://images.unsplash.com/photo-1677442136019-21780efad99a",
-        "https://images.unsplash.com/photo-1507146426996-ef05306b995a",
-        "https://images.unsplash.com/photo-1518770660439-4636190af475",
-        "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
-        "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
-        "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-        "https://images.unsplash.com/photo-1526374870839-e155464bb9b2",
-        "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
-        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-    ]
 
     for idx, slide in enumerate(slides):
         slide_text = sanitize_text(slide.get("text", ""))
@@ -667,7 +559,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
         slide_dur = max(slide_audio.duration + extra_pause, 1.0)
         print(f"   Slide {idx+1}/{len(slides)}: Duration = {slide_dur:.2f}s | Badge = '{slide_badge}'")
 
-        # 2. Copyright-Safe Image Fetcher (Pollinations AI -> Unsplash Stock -> Procedural)
+        # 2. Copyright-Safe Image Fetcher (Pollinations AI / Procedural)
         seed = random.randint(10000, 999999)
         encoded_prompt = urllib.parse.quote(f"{slide_prompt}, dark cyber aesthetic 8k high quality render")
         img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
@@ -675,7 +567,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         base_img = None
         try:
-            res = requests.get(img_url, timeout=7)
+            res = requests.get(img_url, timeout=8)
             if res.status_code == 200 and len(res.content) > 5000:
                 with open(img_path, "wb") as f:
                     f.write(res.content)
@@ -684,31 +576,49 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
             pass
 
         if base_img is None:
+            stock_tech_photos = [
+                "https://images.unsplash.com/photo-1620712943543-bcc4688e7485",
+                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+                "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
+                "https://images.unsplash.com/photo-1677442136019-21780efad99a",
+                "https://images.unsplash.com/photo-1507146426996-ef05306b995a",
+                "https://images.unsplash.com/photo-1518770660439-4636190af475",
+                "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+                "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+                "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+                "https://images.unsplash.com/photo-1526374870839-e155464bb9b2",
+                "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+            ]
             photo_url = f"{stock_tech_photos[idx % len(stock_tech_photos)]}?auto=format&fit=crop&w={width}&h={height}&q=80"
             try:
                 res = requests.get(photo_url, timeout=6)
                 if res.status_code == 200 and len(res.content) > 5000:
-                    with open(img_path, "wb") as f:
-                        f.write(res.content)
+                    with open(img_path, "wb") as f_img:
+                        f_img.write(res.content)
                     base_img = PIL.Image.open(img_path).convert("RGB").resize((width, height))
             except Exception:
                 pass
 
         if base_img is None:
-            base_img = generate_procedural_background(width, height, slide_prompt, slide_idx=idx)
+            base_img = generate_procedural_background(width, height, slide_prompt)
 
         base_img.save(img_path)
 
-        # 3. Dynamic Motion Frame Generator with Active Phrase Word-by-Word Highlight Subtitles
+        # 3. Dynamic Motion Frame Generator with Word-by-Word Highlight Captions
         words = slide_text.split()
-        chunk_size = 4 if is_short else 5
-        chunks = []
-        for c_i in range(0, len(words), chunk_size):
-            chunks.append(words[c_i:c_i + chunk_size])
-        if not chunks:
-            chunks = [["FutureTech", "AI"]]
+        max_chars_per_line = 22 if is_short else 45
+        lines = []
+        curr_line = []
+        for word in words:
+            curr_line.append(word)
+            if len(" ".join(curr_line)) > max_chars_per_line:
+                lines.append(curr_line[:-1])
+                curr_line = [word]
+        if curr_line:
+            lines.append(curr_line)
 
-        def make_animated_frame(t, base_pil=base_img, dur=slide_dur, w=width, h=height, badge=slide_badge, is_last=is_last_slide):
+        def make_animated_frame(t, base_pil=base_img, dur=slide_dur, w=width, h=height, badge=slide_badge):
             progress = min(t / max(dur, 0.1), 1.0)
             
             # Ken Burns Continuous Motion Zoom & Pan
@@ -728,46 +638,67 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
             scan_y = int((t * 220) % h)
             draw.line([(0, scan_y), (w, scan_y)], fill=(56, 189, 248, 90), width=3)
 
-            # Top Badge
-            top_badge_y = 140 if is_short else 50
-            draw.rectangle([(80 if is_short else 100, top_badge_y), (1000 if is_short else 750, top_badge_y + 90)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=3)
-            draw.text((120 if is_short else 130, top_badge_y + 22), f"FUTURETECH AI | {badge[:25].upper()}", fill=(56, 189, 248), font=font_badge)
+            if is_short:
+                # Top Badge
+                draw.rectangle([(80, 140), (1000, 230)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=3)
+                draw.text((120, 168), badge[:30].upper(), fill=(56, 189, 248), font=font_badge)
 
-            # AI Content Disclaimer Badge
-            disc_x = 620 if is_short else 1400
-            draw.rectangle([(disc_x, top_badge_y - 80 if is_short else 50), (disc_x + 380, top_badge_y - 20 if is_short else 110)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
-            draw.text((disc_x + 20, top_badge_y - 62 if is_short else 70), "[AI-GENERATED CONTENT]", fill=(244, 63, 94), font=get_font(24))
+                # AI Content Disclaimer Badge
+                draw.rectangle([(620, 60), (1000, 120)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
+                draw.text((640, 80), "[AI-GENERATED MEDIA]", fill=(244, 63, 94), font=get_font(24))
 
-            # Dynamic Active Phrase Subtitles
-            total_chunks = max(len(chunks), 1)
-            chunk_idx = min(int(progress * total_chunks), total_chunks - 1)
-            current_chunk = chunks[chunk_idx]
-            
-            chunk_text = " ".join(current_chunk)
-            c_words = len(current_chunk)
-            local_prog = (progress * total_chunks) - chunk_idx
-            active_word_in_chunk = min(int(local_prog * c_words), c_words - 1)
+                # Caption Container
+                draw.rectangle([(60, 1240), (1020, 1680)], fill=(10, 15, 30, 220), outline=(56, 189, 248), width=3)
 
-            # Center-Screen Dynamic Subtitle
-            sub_y = 1350 if is_short else 780
-            phrase_w = get_text_width(font_caption, chunk_text)
-            start_x = (w - phrase_w) // 2
+                # Word-by-Word Highlight Animation
+                total_words = max(len(words), 1)
+                active_word_idx = int(progress * total_words)
 
-            curr_x = start_x
-            for w_idx, w_text in enumerate(current_chunk):
-                # 6px Drop Shadow Outline
-                for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
-                    draw.text((curr_x + dx, sub_y + dy), w_text + " ", fill=(0, 0, 0), font=font_caption)
-                
-                text_color = (250, 204, 21) if w_idx == active_word_in_chunk else (255, 255, 255)
-                draw.text((curr_x, sub_y), w_text + " ", fill=text_color, font=font_caption)
-                curr_x += get_text_width(font_caption, w_text + " ")
+                y_start = 1270
+                word_counter = 0
+                for line_words in lines[:6]:
+                    x = 90
+                    for w_text in line_words:
+                        text_color = (250, 204, 21) if word_counter <= active_word_idx else (200, 215, 235)
+                        draw.text((x, y_start), w_text + " ", fill=text_color, font=font_caption)
+                        x += get_text_width(font_caption, w_text + " ")
+                        word_counter += 1
+                    y_start += 58
 
-            # End Screen Call to Action Overlay on Last Slide ONLY
-            if is_last:
-                cta_y = h - 280 if is_short else h - 180
-                draw.rectangle([(60 if is_short else 120, cta_y), (w - (60 if is_short else 120), cta_y + 110)], fill=(56, 189, 248, 245), outline=(250, 204, 21), width=4)
-                draw.text((100 if is_short else 180, cta_y + 30), "👉 SUBSCRIBE TO FUTURETECH PULSE FOR DAILY AI NEWS!", fill=(15, 23, 42), font=get_font(32 if is_short else 36))
+                if is_last_slide:
+                    draw.rectangle([(60, 1720), (1020, 1820)], fill=(56, 189, 248, 240), outline=(250, 204, 21), width=4)
+                    draw.text((140, 1750), "👉 SUBSCRIBE FOR DAILY AI NEWS!", fill=(15, 23, 42), font=get_font(36))
+
+            else: # Widescreen 16:9
+                # Top Badge
+                draw.rectangle([(100, 50), (750, 120)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=2)
+                draw.text((130, 72), f"FUTURETECH AI | {badge[:25].upper()}", fill=(56, 189, 248), font=font_badge)
+
+                # AI Content Disclaimer Badge
+                draw.rectangle([(1400, 50), (1820, 110)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
+                draw.text((1430, 70), "[AI-GENERATED CONTENT]", fill=(244, 63, 94), font=get_font(26))
+
+                # Caption Container
+                draw.rectangle([(100, 700), (1820, 960)], fill=(10, 15, 30, 220), outline=(56, 189, 248), width=3)
+
+                # Word-by-Word Highlight Animation
+                total_words = max(len(words), 1)
+                active_word_idx = int(progress * total_words)
+
+                y_start = 730
+                word_counter = 0
+                for line_words in lines[:4]:
+                    x = 130
+                    for w_text in line_words:
+                        text_color = (250, 204, 21) if word_counter <= active_word_idx else (220, 230, 245)
+                        draw.text((x, y_start), w_text + " ", fill=text_color, font=font_caption)
+                        x += get_text_width(font_caption, w_text + " ")
+                        word_counter += 1
+                    y_start += 52
+
+                if is_last_slide:
+                    draw.rectangle([(100, 980), (1820, 1040)], fill=(56, 189, 248, 230), outline=(250, 204, 21), width=4)
+                    draw.text((550, 995), "👉 SUBSCRIBE TO FUTURETECH PULSE FOR DAILY AI NEWS!", fill=(15, 23, 42), font=get_font(32))
 
             # Bottom Moving Progress Bar
             bar_y = h - 20 if is_short else h - 14
@@ -804,18 +735,20 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
     clean_desc = sanitize_text(description)
     print(f"🚀 Uploading {video_file} to YouTube | Title: '{clean_title}'...")
     
-    client_id = os.environ.get("YOUTUBE_CLIENT_ID")
-    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET")
-    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
+    client_id = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip("<>\"' \t\r\n")
+    client_secret = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip("<>\"' \t\r\n")
+    refresh_token = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip("<>\"' \t\r\n")
     
     if not all([client_id, client_secret, refresh_token]):
         print("⚠️ YouTube OAuth credentials not fully set in environment. Skipping live upload step.")
         return None
 
+    clean_token_uri = "https://oauth2.googleapis.com/token".strip("<> ")
+
     creds = Credentials(
         token=None,
         refresh_token=refresh_token,
-        token_uri="https://oauth2.googleapis.com/token",
+        token_uri=clean_token_uri,
         client_id=client_id,
         client_secret=client_secret
     )
@@ -838,7 +771,7 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": build_viral_tags(tags, topic=clean_title[:30]),
+            "tags": [sanitize_text(t) for t in tags],
             "categoryId": "28"
         },
         "status": {
@@ -907,8 +840,8 @@ if __name__ == "__main__":
     )
     upload_to_youtube(short_file, short_data["title"], short_data["description"], short_data["tags"], thumbnail_file=thumb_short)
     
-    # 2. Render & Upload Main AI News Video (16:9 Widescreen, 3.5+ Mins)
-    print("\n--- 2. GENERATING MAIN AI NEWS VIDEO (16:9 WIDESCREEN, 3.5+ MINS) ---")
+    # 2. Render & Upload Main AI News Video (16:9 Widescreen)
+    print("\n--- 2. GENERATING MAIN AI NEWS VIDEO (16:9 WIDESCREEN) ---")
     long_data = pkg["long"]
     long_slides = long_data.get("slides", [])
     
@@ -928,8 +861,8 @@ if __name__ == "__main__":
     )
     upload_to_youtube(long_file, long_data["title"], long_data["description"], long_data["tags"], thumbnail_file=thumb_long)
 
-    # 3. Render & Upload Separate AI Learning Masterclass Video (16:9 Widescreen, 3.5+ Mins)
-    print("\n--- 3. GENERATING SEPARATE AI LEARNING MASTERCLASS (16:9 WIDESCREEN, 3.5+ MINS) ---")
+    # 3. Render & Upload Separate AI Learning Masterclass Video (16:9 Widescreen, 2-3 Mins)
+    print("\n--- 3. GENERATING SEPARATE AI LEARNING MASTERCLASS (16:9 WIDESCREEN, 2-3 MINS) ---")
     learning_data = pkg["learning"]
     learning_slides = learning_data.get("slides", [])
     
