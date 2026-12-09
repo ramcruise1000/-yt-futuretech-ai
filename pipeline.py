@@ -130,7 +130,8 @@ def get_trending_news_and_learning_topic():
     ]
     selected_learning = random.choice(learning_topics)
 
-    print(f"   ✅ Selected News: {selected_item['title'][:70]}...")
+    sel_t = selected_item.get("title", "")
+    print(f"   ✅ Selected News: {sel_t[:70]}...")
     print(f"   🎓 Selected AI Learning Topic: {selected_learning}")
     return selected_item, selected_learning
 
@@ -142,12 +143,16 @@ def generate_triple_scripts():
     Generates 3 distinct script packages:
     1. Short (9:16 vertical)
     2. Long (16:9 news deep dive)
-    3. Learning (16:9 educational 3-minute masterclass)
+    3. Learning (16:9 educational masterclass)
     """
     news_item, learning_topic = get_trending_news_and_learning_topic()
-    print(f"📝 Step 1: Generating triple scripts for News: '{news_item['title'][:45]}...' & Lesson: '{learning_topic}'...")
-
-    news_context = f"Headline: {news_item['title']} | Summary: {news_item['summary']}"
+    raw_news_title = sanitize_text(news_item.get("title", ""))
+    raw_news_summary = sanitize_text(news_item.get("summary", ""))
+    news_title_short = raw_news_title[:60]
+    news_title_long = raw_news_title[:80]
+    news_summary_text = raw_news_summary[:300]
+    n_t = raw_news_title[:45]
+    news_context = f"Headline: {raw_news_title} | Summary: {raw_news_summary}"
     current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
 
     prompt_lines = [
@@ -168,7 +173,7 @@ def generate_triple_scripts():
         "Return ONLY a valid JSON object with this exact structure:",
         "{",
         '  "short": {',
-        f'    "title": "{news_item['title'][:60]} | #Shorts",',
+        f'    "title": "{news_title_short} | #Shorts",'
         '    "description": "Quick breakdown of latest AI news. #Shorts #AINews #Tech",',
         '    "thumb_prompt": "cybernetic humanoid robot head glowing cyan neon dark technical background 8k",',
         '    "tags": ["AI News", "Shorts", "Tech", "Artificial Intelligence"],',
@@ -181,8 +186,8 @@ def generate_triple_scripts():
         '    ]',
         '  },',
         '  "long": {',
-        f'    "title": "{news_item['title'][:80]} | FutureTech Pulse",',
-        f'    "description": "Comprehensive deep dive into recent artificial intelligence developments: {news_item['summary']}",',
+        f'    "title": "{news_title_long} | FutureTech Pulse",'
+        f'    "description": "Comprehensive deep dive into recent artificial intelligence developments: {news_summary_text}",'
         '    "thumb_prompt": "supercomputer matrix glowing blue circuits cybernetic AI core 8k render",',
         '    "tags": ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"],',
         '    "slides": [',
@@ -198,11 +203,11 @@ def generate_triple_scripts():
         '  },',
         '  "learning": {',
         f'    "title": "AI EXPLAINED: {learning_topic} (Full Masterclass) | FutureTech Pulse",',
-        f'    "description": "Master {learning_topic} step-by-step in this 2-3 minute educational AI slideshow lesson.",',
+        f'    "description": "Master {learning_topic} step-by-step in this comprehensive educational AI masterclass lesson.",',
         '    "thumb_prompt": "glowing holographic neural network diagram learning class technical 8k render",',
         '    "tags": ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"],',
         '    "slides": [',
-        f'      {{"text": "Welcome to FutureTech AI Academy. In this 3-minute lesson, we are breaking down {learning_topic} step-by-step.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"}},',
+        f'      {{"text": "Welcome to FutureTech AI Academy. In this masterclass lesson, we are breaking down {learning_topic} step-by-step.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"}},',
         '      {"text": "To master this concept, we first look at how traditional data algorithms differ from high-dimensional neural representations.", "prompt": "data flow matrix comparison traditional vs neural networks cyan", "badge": "CORE FOUNDATION"},',
         '      {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into mathematical vector embeddings.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},',
         '      {"text": "These mathematical vectors allow the neural model to capture semantic relationships across thousands of dimensions simultaneously.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},',
@@ -212,7 +217,7 @@ def generate_triple_scripts():
         '      {"text": "Backpropagation then calculates partial derivatives, updating synaptic weights across all neural network layers continuously.", "prompt": "backpropagation neural network weight updates glowing nodes", "badge": "WEIGHT UPDATES"},',
         '      {"text": "In production environments, this enables autonomous software agents to reason, plan, and execute complex workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},',
         '      {"text": "Understanding these architectural foundations gives you a massive strategic edge as artificial intelligence transforms software engineering globally.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC IMPACT"},',
-        '      {"text": "Subscribe to FutureTech Pulse for daily 3-minute educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}',
+        '      {"text": "Subscribe to FutureTech Pulse for daily educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}',
         '    ]',
         '  }',
         '}'
@@ -270,7 +275,7 @@ def generate_triple_scripts():
         },
         "long": {
             "title": f"{clean_news[:75]} | FutureTech Pulse",
-            "description": f"Comprehensive deep dive into recent artificial intelligence developments: {news_item['summary']}",
+            "description": f"Comprehensive deep dive into recent artificial intelligence developments: {t_sum}",
             "thumb_prompt": "supercomputer matrix glowing blue circuits cybernetic AI core 8k render",
             "tags": build_viral_tags(clean_news, ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"]),
             "slides": [
@@ -286,11 +291,11 @@ def generate_triple_scripts():
         },
         "learning": {
             "title": f"AI EXPLAINED: {learning_topic} (Full Masterclass) | FutureTech Pulse",
-            "description": f"Master {learning_topic} step-by-step in this 2-3 minute educational AI slideshow lesson.",
+            "description": f"Master {learning_topic} step-by-step in this comprehensive educational AI masterclass lesson.",
             "thumb_prompt": "glowing holographic neural network diagram learning class technical 8k render",
             "tags": build_viral_tags(learning_topic, ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"]),
             "slides": [
-                {"text": f"Welcome to FutureTech AI Academy. In this 3-minute lesson, we are breaking down {learning_topic} step-by-step.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"},
+                {"text": f"Welcome to FutureTech AI Academy. In this masterclass lesson, we are breaking down {learning_topic} step-by-step.", "prompt": "futuristic holographic academy classroom glowing neural diagram 8k", "badge": "LESSON OVERVIEW"},
                 {"text": "To master this concept, we first look at how traditional data algorithms differ from high-dimensional neural representations.", "prompt": "data flow matrix comparison traditional vs neural networks cyan", "badge": "CORE FOUNDATION"},
                 {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into mathematical vector embeddings.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},
                 {"text": "These mathematical vectors allow the neural model to capture semantic relationships across thousands of dimensions simultaneously.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},
@@ -300,7 +305,7 @@ def generate_triple_scripts():
                 {"text": "Backpropagation then calculates partial derivatives, updating synaptic weights across all neural network layers continuously.", "prompt": "backpropagation neural network weight updates glowing nodes", "badge": "WEIGHT UPDATES"},
                 {"text": "In production environments, this enables autonomous software agents to reason, plan, and execute complex workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},
                 {"text": "Understanding these architectural foundations gives you a massive strategic edge as artificial intelligence transforms software engineering globally.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC IMPACT"},
-                {"text": "Subscribe to FutureTech Pulse for daily 3-minute educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}
+                {"text": "Subscribe to FutureTech Pulse for daily educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}
             ]
         }
     }
@@ -329,30 +334,35 @@ def prepare_speech_text(text):
 
 async def synthesize_slide_audio(text, output_file, slide_idx=0):
     """
-    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
-    (speech rate +2%, pitch -1Hz), natural tech acronym prosody, and male/female voice switching across slides.
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with alternating 
+    male and female neural presenter voices across slides, speech prosody modulation 
+    (rate=+2%, pitch=-1Hz), natural tech acronym prosody, and 5-attempt fallback.
     """
     speech_text = prepare_speech_text(text)
     
-    voices = [
-        "en-US-AndrewMultilingualNeural",
-        "en-US-AvaMultilingualNeural",
-        "en-US-BrianNeural",
-        "en-US-EmmaNeural",
-        "en-US-GuyNeural",
-        "en-US-AriaNeural"
+    # Alternating male and female natural neural voices
+    neural_voices = [
+        "en-US-AndrewMultilingualNeural",  # Male
+        "en-US-AvaMultilingualNeural",     # Female
+        "en-US-BrianNeural",               # Male
+        "en-US-EmmaNeural",              # Female
+        "en-US-GuyNeural",               # Male
+        "en-US-AriaNeural"                # Female
     ]
+    
+    start_voice_idx = slide_idx % len(neural_voices)
+    ordered_voices = neural_voices[start_voice_idx:] + neural_voices[:start_voice_idx]
 
     if edge_tts:
-        for attempt in range(5):
-            candidate_voice = voices[(slide_idx + attempt) % len(voices)]
-            try:
-                communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+2%", pitch="-1Hz")
-                await communicate.save(output_file)
-                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                    return output_file
-            except Exception:
-                await asyncio.sleep(1.2 * (attempt + 1))
+        for candidate_voice in ordered_voices:
+            for attempt in range(2):
+                try:
+                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+2%", pitch="-1Hz")
+                    await communicate.save(output_file)
+                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                        return output_file
+                except Exception:
+                    await asyncio.sleep(0.8)
 
     try:
         from gtts import gTTS
@@ -423,23 +433,35 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
     except Exception as e:
         print(f"   ⚠️ Pollinations thumbnail note: {e}")
 
-    # Source 2: Unsplash Tech Photo Fallback (License Free)
+    # Source 2: Unsplash Tech Photo Fallback (12 Curated High-Res Photos)
     if base_img is None:
-        try:
-            unsplash_url = f"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w={width}&h={height}&q=80"
-            res = requests.get(unsplash_url, timeout=8)
-            if res.status_code == 200 and len(res.content) > 5000:
-                with open("thumb_bg_temp.png", "wb") as f:
-                    f.write(res.content)
-                base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
-        except Exception:
-            pass
+        stock_photos = [
+            "https://images.unsplash.com/photo-1620712943543-bcc4688e7485",
+            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+            "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
+            "https://images.unsplash.com/photo-1677442136019-21780efad99a",
+            "https://images.unsplash.com/photo-1507146426996-ef05306b995a",
+            "https://images.unsplash.com/photo-1518770660439-4636190af475",
+            "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+            "https://images.unsplash.com/photo-1485827404703-89b55fcc595e"
+        ]
+        for photo in stock_photos:
+            try:
+                unsplash_url = f"{photo}?auto=format&fit=crop&w={width}&h={height}&q=80"
+                res = requests.get(unsplash_url, timeout=6)
+                if res.status_code == 200 and len(res.content) > 5000:
+                    with open("thumb_bg_temp.png", "wb") as f:
+                        f.write(res.content)
+                    base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
+                    break
+            except Exception:
+                pass
 
     # Source 3: Procedural High-Contrast Radial Canvas
     if base_img is None:
         base_img = generate_procedural_background(width, height, clean_visual).convert("RGBA")
 
-    # Apply Translucent Overlay for High Readability
+    # Apply Translucent Gradient Overlay for Maximum Text Contrast
     gradient = PIL.Image.new("RGBA", (width, height), (0, 0, 0, 0))
     g_draw = PIL.ImageDraw.Draw(gradient)
     if is_short:
@@ -452,44 +474,61 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
     base_img = PIL.Image.alpha_composite(base_img, gradient)
     draw = PIL.ImageDraw.Draw(base_img)
 
-    # Outer Neon Glowing Frame
+    # Outer Glowing Neon Frame
     border_color = (250, 204, 21) if "LESSON" in badge_text.upper() or "MASTERCLASS" in badge_text.upper() else (56, 189, 248)
-    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=10)
+    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=12)
 
-    # Crisp System TTF Fonts
     badge_font = get_font(38 if is_short else 44)
-    title_font = get_font(56 if is_short else 68)
     cta_font = get_font(34 if is_short else 40)
 
     clean_badge = sanitize_text(badge_text).upper()
-    clean_title = sanitize_text(title_text)
+    
+    # Extract punchy 3-4 word viral hook for thumbnail
+    clean_title = sanitize_text(title_text).upper()
+    if ":" in clean_title:
+        short_hook = clean_title.split(":")[1].split("|")[0].strip()
+    elif "|" in clean_title:
+        short_hook = clean_title.split("|")[0].strip()
+    else:
+        short_hook = clean_title
+    
+    words_hook = short_hook.split()
+    if len(words_hook) > 5:
+        short_hook = " ".join(words_hook[:5])
 
     if is_short:
         # Vertical 9:16 Thumbnail Design
         draw.rectangle([(50, 140), (1030, 260)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
-        draw.text((90, 172), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+        draw.text((90, 172), f"🔥 {clean_badge}", fill=(255, 255, 255), font=badge_font)
 
         # Translucent Glass Box
-        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 140), outline=border_color, width=6)
+        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 160), outline=border_color, width=6)
         
-        words = clean_title.split()
+        # Calculate dynamic font size to guarantee ZERO word cutoff
+        font_size = 72
+        title_font = get_font(font_size)
+        while font_size > 42 and get_text_width(title_font, short_hook) > 880:
+            font_size -= 4
+            title_font = get_font(font_size)
+
+        words = short_hook.split()
         lines, current_line = [], []
         for word in words:
             current_line.append(word)
-            if len(" ".join(current_line)) > 16:
+            if get_text_width(title_font, " ".join(current_line)) > 840:
                 lines.append(" ".join(current_line[:-1]))
                 current_line = [word]
         if current_line:
             lines.append(" ".join(current_line))
 
-        y_off = 1140
-        for idx, line in enumerate(lines[:6]):
+        y_off = 1180
+        for idx_l, line in enumerate(lines[:4]):
             safe_line = sanitize_text(line)
-            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
+            for dx, dy in [(-4,-4), (4,-4), (-4,4), (4,4), (0,5), (0,-5), (5,0), (-5,0)]:
                 draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx % 2 == 0 else (56, 189, 248)
+            text_color = (250, 204, 21) if idx_l % 2 == 0 else (255, 255, 255)
             draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
-            y_off += 90
+            y_off += font_size + 24
 
         # Bottom Call to Action Sticker
         draw.rectangle([(50, 1760), (1030, 1860)], fill=(16, 185, 129, 245))
@@ -498,33 +537,40 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
     else:
         # Widescreen 16:9 Thumbnail Design
         draw.rectangle([(60, 50), (680, 150)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
-        draw.text((90, 75), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+        draw.text((90, 75), f"🔥 {clean_badge}", fill=(255, 255, 255), font=badge_font)
 
-        right_badge_text = "NEW 2026 LESSON" if "MASTERCLASS" in clean_badge or "LESSON" in clean_badge else "BREAKING REPORT"
+        right_badge_text = "🎓 MASTERCLASS LESSON" if "MASTERCLASS" in clean_badge or "LESSON" in clean_badge else "⚡ BREAKING REPORT"
         draw.rectangle([(720, 50), (1220, 150)], fill=(147, 51, 234, 245), outline=(255, 255, 255), width=3)
         draw.text((750, 75), right_badge_text, fill=(255, 255, 255), font=badge_font)
 
         # Translucent Glass Box
-        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 130), outline=border_color, width=6)
+        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 150), outline=border_color, width=6)
 
-        words = clean_title.split()
+        # Calculate dynamic font size to guarantee ZERO word cutoff
+        font_size = 76
+        title_font = get_font(font_size)
+        while font_size > 44 and get_text_width(title_font, short_hook) > 1100:
+            font_size -= 4
+            title_font = get_font(font_size)
+
+        words = short_hook.split()
         lines, current_line = [], []
         for word in words:
             current_line.append(word)
-            if len(" ".join(current_line)) > 20:
+            if get_text_width(title_font, " ".join(current_line)) > 1050:
                 lines.append(" ".join(current_line[:-1]))
                 current_line = [word]
         if current_line:
             lines.append(" ".join(current_line))
 
-        y_off = 210
-        for idx, line in enumerate(lines[:5]):
+        y_off = 230
+        for idx_l, line in enumerate(lines[:3]):
             safe_line = sanitize_text(line)
-            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
+            for dx, dy in [(-4,-4), (4,-4), (-4,4), (4,4), (0,5), (0,-5), (5,0), (-5,0)]:
                 draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx % 2 == 0 else (255, 255, 255)
+            text_color = (250, 204, 21) if idx_l % 2 == 0 else (255, 255, 255)
             draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
-            y_off += 90
+            y_off += font_size + 28
 
     base_img = base_img.convert("RGB")
     base_img.save(output_file)
@@ -541,25 +587,41 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
     bg_music_file = get_background_music()
     slide_clips = []
-    font_caption = get_font(42 if is_short else 46)
+    font_caption = get_font(56 if is_short else 64)
     font_badge = get_font(32 if is_short else 36)
+
+    # Curated High-Res AI Stock Photo Pool
+    stock_tech_photos = [
+        "https://images.unsplash.com/photo-1620712943543-bcc4688e7485",
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+        "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
+        "https://images.unsplash.com/photo-1677442136019-21780efad99a",
+        "https://images.unsplash.com/photo-1507146426996-ef05306b995a",
+        "https://images.unsplash.com/photo-1518770660439-4636190af475",
+        "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+        "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+        "https://images.unsplash.com/photo-1526374870839-e155464bb9b2",
+        "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+    ]
 
     for idx, slide in enumerate(slides):
         slide_text = sanitize_text(slide.get("text", ""))
         slide_prompt = sanitize_text(slide.get("prompt", "futuristic AI technology dark"))
         slide_badge = sanitize_text(slide.get("badge", "FUTURETECH AI"))
 
-        # 1. Synthesize voiceover audio for this slide
+        # 1. Synthesize voiceover audio for this slide (alternating male/female voice)
         audio_path = f"voice_{prefix}_slide_{idx}.mp3"
         asyncio.run(synthesize_slide_audio(slide_text, audio_path, slide_idx=idx))
         
         slide_audio = AudioFileClip(audio_path)
         is_last_slide = (idx == len(slides) - 1)
-        extra_pause = 1.5 if is_last_slide else 0.05
-        slide_dur = max(slide_audio.duration + extra_pause, 1.0)
+        pause_buffer = 1.5 if is_last_slide else 0.05
+        slide_dur = max(slide_audio.duration + pause_buffer, 1.0)
         print(f"   Slide {idx+1}/{len(slides)}: Duration = {slide_dur:.2f}s | Badge = '{slide_badge}'")
 
-        # 2. Copyright-Safe Image Fetcher (Pollinations AI / Procedural)
+        # 2. Copyright-Safe Image Fetcher (Pollinations AI -> Unsplash Stock -> Procedural)
         seed = random.randint(10000, 999999)
         encoded_prompt = urllib.parse.quote(f"{slide_prompt}, dark cyber aesthetic 8k high quality render")
         img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
@@ -567,7 +629,7 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         base_img = None
         try:
-            res = requests.get(img_url, timeout=8)
+            res = requests.get(img_url, timeout=7)
             if res.status_code == 200 and len(res.content) > 5000:
                 with open(img_path, "wb") as f:
                     f.write(res.content)
@@ -576,26 +638,12 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
             pass
 
         if base_img is None:
-            stock_tech_photos = [
-                "https://images.unsplash.com/photo-1620712943543-bcc4688e7485",
-                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
-                "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
-                "https://images.unsplash.com/photo-1677442136019-21780efad99a",
-                "https://images.unsplash.com/photo-1507146426996-ef05306b995a",
-                "https://images.unsplash.com/photo-1518770660439-4636190af475",
-                "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
-                "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
-                "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-                "https://images.unsplash.com/photo-1526374870839-e155464bb9b2",
-                "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
-                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-            ]
             photo_url = f"{stock_tech_photos[idx % len(stock_tech_photos)]}?auto=format&fit=crop&w={width}&h={height}&q=80"
             try:
                 res = requests.get(photo_url, timeout=6)
                 if res.status_code == 200 and len(res.content) > 5000:
-                    with open(img_path, "wb") as f_img:
-                        f_img.write(res.content)
+                    with open(img_path, "wb") as f:
+                        f.write(res.content)
                     base_img = PIL.Image.open(img_path).convert("RGB").resize((width, height))
             except Exception:
                 pass
@@ -605,20 +653,16 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
 
         base_img.save(img_path)
 
-        # 3. Dynamic Motion Frame Generator with Word-by-Word Highlight Captions
+        # 3. Dynamic Motion Frame Generator with Active Phrase Word-by-Word Highlight Subtitles
         words = slide_text.split()
-        max_chars_per_line = 22 if is_short else 45
-        lines = []
-        curr_line = []
-        for word in words:
-            curr_line.append(word)
-            if len(" ".join(curr_line)) > max_chars_per_line:
-                lines.append(curr_line[:-1])
-                curr_line = [word]
-        if curr_line:
-            lines.append(curr_line)
+        chunk_size = 4 if is_short else 5
+        chunks = []
+        for c_i in range(0, len(words), chunk_size):
+            chunks.append(words[c_i:c_i + chunk_size])
+        if not chunks:
+            chunks = [["FutureTech", "AI"]]
 
-        def make_animated_frame(t, base_pil=base_img, dur=slide_dur, w=width, h=height, badge=slide_badge):
+        def make_animated_frame(t, base_pil=base_img, dur=slide_dur, w=width, h=height, badge=slide_badge, is_last=is_last_slide):
             progress = min(t / max(dur, 0.1), 1.0)
             
             # Ken Burns Continuous Motion Zoom & Pan
@@ -638,67 +682,46 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
             scan_y = int((t * 220) % h)
             draw.line([(0, scan_y), (w, scan_y)], fill=(56, 189, 248, 90), width=3)
 
-            if is_short:
-                # Top Badge
-                draw.rectangle([(80, 140), (1000, 230)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=3)
-                draw.text((120, 168), badge[:30].upper(), fill=(56, 189, 248), font=font_badge)
+            # Top Badge
+            top_badge_y = 140 if is_short else 50
+            draw.rectangle([(80 if is_short else 100, top_badge_y), (1000 if is_short else 750, top_badge_y + 90)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=3)
+            draw.text((120 if is_short else 130, top_badge_y + 22), f"FUTURETECH AI | {badge[:25].upper()}", fill=(56, 189, 248), font=font_badge)
 
-                # AI Content Disclaimer Badge
-                draw.rectangle([(620, 60), (1000, 120)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
-                draw.text((640, 80), "[AI-GENERATED MEDIA]", fill=(244, 63, 94), font=get_font(24))
+            # AI Content Disclaimer Badge
+            disc_x = 620 if is_short else 1400
+            draw.rectangle([(disc_x, top_badge_y - 80 if is_short else 50), (disc_x + 380, top_badge_y - 20 if is_short else 110)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
+            draw.text((disc_x + 20, top_badge_y - 62 if is_short else 70), "[AI-GENERATED CONTENT]", fill=(244, 63, 94), font=get_font(24))
 
-                # Caption Container
-                draw.rectangle([(60, 1240), (1020, 1680)], fill=(10, 15, 30, 220), outline=(56, 189, 248), width=3)
+            # Dynamic Active Phrase Subtitles
+            total_chunks = max(len(chunks), 1)
+            chunk_idx = min(int(progress * total_chunks), total_chunks - 1)
+            current_chunk = chunks[chunk_idx]
+            
+            chunk_text = " ".join(current_chunk)
+            c_words = len(current_chunk)
+            local_prog = (progress * total_chunks) - chunk_idx
+            active_word_in_chunk = min(int(local_prog * c_words), c_words - 1)
 
-                # Word-by-Word Highlight Animation
-                total_words = max(len(words), 1)
-                active_word_idx = int(progress * total_words)
+            # Center-Screen Dynamic Subtitle
+            sub_y = 1350 if is_short else 780
+            phrase_w = get_text_width(font_caption, chunk_text)
+            start_x = (w - phrase_w) // 2
 
-                y_start = 1270
-                word_counter = 0
-                for line_words in lines[:6]:
-                    x = 90
-                    for w_text in line_words:
-                        text_color = (250, 204, 21) if word_counter <= active_word_idx else (200, 215, 235)
-                        draw.text((x, y_start), w_text + " ", fill=text_color, font=font_caption)
-                        x += get_text_width(font_caption, w_text + " ")
-                        word_counter += 1
-                    y_start += 58
+            curr_x = start_x
+            for w_idx, w_text in enumerate(current_chunk):
+                # 6px Drop Shadow Outline
+                for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
+                    draw.text((curr_x + dx, sub_y + dy), w_text + " ", fill=(0, 0, 0), font=font_caption)
+                
+                text_color = (250, 204, 21) if w_idx == active_word_in_chunk else (255, 255, 255)
+                draw.text((curr_x, sub_y), w_text + " ", fill=text_color, font=font_caption)
+                curr_x += get_text_width(font_caption, w_text + " ")
 
-                if is_last_slide:
-                    draw.rectangle([(60, 1720), (1020, 1820)], fill=(56, 189, 248, 240), outline=(250, 204, 21), width=4)
-                    draw.text((140, 1750), "👉 SUBSCRIBE FOR DAILY AI NEWS!", fill=(15, 23, 42), font=get_font(36))
-
-            else: # Widescreen 16:9
-                # Top Badge
-                draw.rectangle([(100, 50), (750, 120)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=2)
-                draw.text((130, 72), f"FUTURETECH AI | {badge[:25].upper()}", fill=(56, 189, 248), font=font_badge)
-
-                # AI Content Disclaimer Badge
-                draw.rectangle([(1400, 50), (1820, 110)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
-                draw.text((1430, 70), "[AI-GENERATED CONTENT]", fill=(244, 63, 94), font=get_font(26))
-
-                # Caption Container
-                draw.rectangle([(100, 700), (1820, 960)], fill=(10, 15, 30, 220), outline=(56, 189, 248), width=3)
-
-                # Word-by-Word Highlight Animation
-                total_words = max(len(words), 1)
-                active_word_idx = int(progress * total_words)
-
-                y_start = 730
-                word_counter = 0
-                for line_words in lines[:4]:
-                    x = 130
-                    for w_text in line_words:
-                        text_color = (250, 204, 21) if word_counter <= active_word_idx else (220, 230, 245)
-                        draw.text((x, y_start), w_text + " ", fill=text_color, font=font_caption)
-                        x += get_text_width(font_caption, w_text + " ")
-                        word_counter += 1
-                    y_start += 52
-
-                if is_last_slide:
-                    draw.rectangle([(100, 980), (1820, 1040)], fill=(56, 189, 248, 230), outline=(250, 204, 21), width=4)
-                    draw.text((550, 995), "👉 SUBSCRIBE TO FUTURETECH PULSE FOR DAILY AI NEWS!", fill=(15, 23, 42), font=get_font(32))
+            # End Screen Call to Action Overlay on Last Slide Only
+            if is_last:
+                cta_y = h - 280 if is_short else h - 180
+                draw.rectangle([(60 if is_short else 100, cta_y), (w - (60 if is_short else 100), cta_y + 110)], fill=(56, 189, 248, 245), outline=(250, 204, 21), width=4)
+                draw.text((100 if is_short else 180, cta_y + 30), "👉 SUBSCRIBE TO FUTURETECH PULSE FOR DAILY AI NEWS!", fill=(15, 23, 42), font=get_font(32 if is_short else 36))
 
             # Bottom Moving Progress Bar
             bar_y = h - 20 if is_short else h - 14
@@ -727,9 +750,6 @@ def render_multislide_video(title_text, slides, is_short=True, output_file="vide
     print(f"   ✅ Motion-Animated Video rendered: {output_file}")
     return output_file
 
-# ==========================================
-# STEP 5: YouTube API Uploader
-# ==========================================
 def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None):
     clean_title = sanitize_text(title)
     clean_desc = sanitize_text(description)
@@ -756,16 +776,7 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
     
     youtube = build("youtube", "v3", credentials=creds)
     
-    affiliate_footer = (
-        "\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n"
-        "🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
-        "📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n"
-        "--------------------------------------------------\n"
-        "⚖️ AFFILIATE & LEGAL DISCLOSURE:\n"
-        "Some links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
-    )
-    
-    full_description = f"{clean_desc[:3800]}{affiliate_footer}\n\n🤖 AI CONTENT DISCLAIMER: This video features AI-synthesized narration, script analysis, and visual graphics generated for automated tech news reporting and education."
+    full_description = f"{clean_desc[:4500]}\n\n🤖 AI CONTENT DISCLAIMER: This video features AI-synthesized narration, script analysis, and visual graphics generated for automated tech news reporting and education."
 
     body = {
         "snippet": {
