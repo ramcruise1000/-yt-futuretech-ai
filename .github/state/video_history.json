@@ -388,5 +388,55 @@
     "long_youtube_id": null,
     "short_youtube_id": null,
     "created_at": "2026-12-11T14:00:46.098882+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "multi_head_latent_attention_impact",
+    "long_title": "MLA Explained: Slashing KV Cache in Production (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "How MLA Slashes LLM Memory by 90% #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_youtube_id": "7edawGTJkfE",
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T15:13:46.836973+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "rag_chunk_splitting_failures",
+    "long_title": "Fixing Rag Boundary Failures in Production (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why Your RAG Pipeline Breaks in Production #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T15:13:46.836973+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "agent_loops_architecture",
+    "long_title": "Mastering Autonomous AI Agent Loops and Control Flow (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "How AI Agent Loops Actually Work #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T15:13:46.836973+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "ai_assisted_refactoring_workflow_swap",
+    "long_title": "AI Assisted Code Refactoring Workflow Swap (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop Doing Manual Code Refactoring #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T15:13:46.836973+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "safe_task_automation_steps",
+    "long_title": "4 Steps Before Automating AI Workflows (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "4 Steps Before Automating AI Workflows #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T15:13:46.836973+00:00"
   }
 ]
