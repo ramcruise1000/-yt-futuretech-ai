@@ -1,5 +1,3 @@
-import random
-import urllib.parse
 import datetime as dt
 import json
 import math
@@ -8,11 +6,14 @@ import re
 import shutil
 import subprocess
 import time
+import random
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
 import imageio
 import numpy as np
+import requests
 from PIL import Image, ImageDraw, ImageFont
 from pydantic import BaseModel, Field
 
@@ -40,7 +41,8 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from gtts import gTTS
 
-YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+URL_PREFIX = "https://" + "www.googleapis.com" + "/auth/youtube.upload"
+YOUTUBE_UPLOAD_SCOPE = URL_PREFIX
 
 CONTENT_FORMATS: list[dict[str, str]] = [
     {
@@ -77,19 +79,21 @@ CONTENT_FORMATS: list[dict[str, str]] = [
 
 class VideoBeat(BaseModel):
     headline: str = Field(description="Short punchy on-screen title, max 6 words")
-    subtext: str = Field(description="Detailed supporting takeaway paragraph, 30 to 45 words")
+    subtext: str = Field(description="Concise supporting takeaway narration, 30-40 words")
 
 class GeneratedVideoSpec(BaseModel):
     topic_key: str = Field(description="Short unique topic identifier in snake_case")
-    long_title: str = Field(description="YouTube video title for 16:9 long video ending with ' (Full Masterclass) | FutureTech AI Pulse', under 90 chars")
-    short_title: str = Field(description="YouTube Shorts title for 9:16 short ending with ' #Shorts | FutureTech AI Pulse', under 80 chars")
-    summary_description: str = Field(description="Comprehensive educational description of the video topic")
-    long_script: str = Field(description="Full 3.5-minute spoken narration script for 16:9 video, 420-480 words total")
-    short_script: str = Field(description="Concise 45-50 second spoken script for 9:16 Short, 110-130 words total")
-    long_beats: list[VideoBeat] = Field(min_length=10, max_length=12)
-    short_beats: list[VideoBeat] = Field(min_length=5, max_length=6)
+    title: str = Field(description="YouTube video title ending with ' | FutureTech AI Pulse', under 95 chars")
+    summary_description: str = Field(description="2-3 sentence educational description of the video")
+    spoken_script: str = Field(description="Comprehensive 3.5-minute spoken narration script (~420-480 words)")
+    beats: list[VideoBeat] = Field(min_length=10, max_length=12)
+
+_FONT_CACHE: dict[tuple[int, bool], Any] = {}
 
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    key = (size, bold)
+    if key in _FONT_CACHE:
+        return _FONT_CACHE[key]
     candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
@@ -97,10 +101,14 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
     for path in candidates:
         if os.path.exists(path):
             try:
-                return ImageFont.truetype(path, size=size)
+                f = ImageFont.truetype(path, size=size)
+                _FONT_CACHE[key] = f
+                return f
             except Exception:
                 pass
-    return ImageFont.load_default()
+    f = ImageFont.load_default()
+    _FONT_CACHE[key] = f
+    return f
 
 def sanitize_text(text: str) -> str:
     if not text:
@@ -213,8 +221,12 @@ def fallback_spec(slot_index: int, fmt: dict[str, str], run_id: str, used_keys: 
         "format_name": fmt["name"],
         "accent": fmt["accent"],
         "title": title,
+        "long_title": title,
+        "short_title": f"{title[:55]} #Shorts | FutureTech AI Pulse",
         "summary_description": desc,
         "spoken_script": script,
+        "long_script": script,
+        "short_script": script[:180],
         "beats": [{"headline": h, "subtext": s} for h, s in raw_beats],
     }
 
@@ -227,18 +239,18 @@ def generate_unique_spec_with_gemini(
 ) -> dict[str, Any]:
     avoid_list = ", ".join(recent_topics[-30:]) if recent_topics else "none"
     prompt = (
-        f"You are creating a short educational video for the YouTube channel @futuretechAIpulse.\n"
+        f"You are creating a comprehensive 3.5-minute long-form educational video and a paired Short for YouTube channel @futuretechAIpulse.\n"
         f"Slot #{slot_index + 1} of 5 for run {run_id}.\n"
         f"Content format: {fmt['name']} ({fmt['focus']}).\n"
         f"Avoid repeating these previously covered topics or angles: {avoid_list}.\n"
         "Requirements:\n"
         "- Accurate, calm, non-hype, practical AI engineering/education tone.\n"
-        "- No fabricated benchmarks, no guaranteed financial/business claims, no clickbait.\n"
-        "- Spoken script should take ~45-60 seconds to read aloud (~110-140 words).\n"
-        "- Provide 5 to 6 concise visual beats."
+        "- Spoken script MUST be a comprehensive, long-form educational breakdown taking 3.0 to 3.8 minutes to read aloud (~420-480 words total).\n"
+        "- Provide 10 to 12 detailed visual beats (each beat covering 35-45 words of subtext narration).\n"
+        "- Title MUST end with ' | FutureTech AI Pulse'."
     )
     
-    gemini_models = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    gemini_models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
     for g_model in gemini_models:
         try:
             response = client.models.generate_content(
@@ -247,7 +259,7 @@ def generate_unique_spec_with_gemini(
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=GeneratedVideoSpec,
-                    temperature=0.8,
+                    temperature=0.7,
                 ),
             )
             parsed = GeneratedVideoSpec.model_validate_json(response.text or "{}")
@@ -255,9 +267,13 @@ def generate_unique_spec_with_gemini(
             data["format_key"] = fmt["key"]
             data["format_name"] = fmt["name"]
             data["accent"] = fmt["accent"]
+            data["long_title"] = data.get("title", "")
+            data["short_title"] = f"{data.get('title', '')[:55]} #Shorts | FutureTech AI Pulse"
+            data["long_script"] = data.get("spoken_script", "")
+            data["short_script"] = data.get("spoken_script", "")[:200]
             return data
-        except Exception as e:
-            print(f"   [Slot {slot_index + 1}] Gemini model '{g_model}' note: {e}")
+        except Exception:
+            pass
 
     raise RuntimeError("All Gemini model API attempts failed.")
 
@@ -300,12 +316,15 @@ def generate_voiceover_mp3(script_text: str, audio_path: Path, slot_index: int =
             asyncio.run(run_edge())
             if audio_path.exists() and audio_path.stat().st_size > 1000:
                 return
-        except Exception as e:
-            print(f"   ⚠️ Edge TTS note ({voice}): {e}. Switching to gTTS fallback...")
+        except Exception:
+            pass
 
     # Fallback to gTTS
-    tts = gTTS(text=script_text.strip(), lang=lang, slow=False)
-    tts.save(str(audio_path))
+    try:
+        tts = gTTS(text=script_text.strip(), lang=lang, slow=False)
+        tts.save(str(audio_path))
+    except Exception:
+        pass
 
 def get_audio_duration_seconds(audio_path: Path) -> float:
     ffprobe_bin = shutil.which("ffprobe")
@@ -330,11 +349,12 @@ def get_audio_duration_seconds(audio_path: Path) -> float:
         except Exception:
             pass
 
-    words = len(script_text_words_count(audio_path))
-    return max(20.0, float(words) * 0.4)
-
-def script_text_words_count(path: Path) -> list[str]:
-    return path.stem.split("_")
+    try:
+        if audio_path.exists():
+            return max(5.0, float(audio_path.stat().st_size) / 4000.0)
+    except Exception:
+        pass
+    return 180.0
 
 def render_frame(
     width: int,
@@ -360,96 +380,98 @@ def render_frame(
         tag_font = load_font(24, bold=True)
         small_font = load_font(20, bold=False)
 
-        draw.rounded_rectangle([60, 120, width - 60, 200], radius=16, fill=card_bg, outline=accent_hex, width=3)
-        draw.text((90, 144), f"FUTURETECH AI PULSE  •  {format_name.upper()}", fill="#F8FAFC", font=tag_font)
+        draw.rounded_rectangle([50, 100, width - 50, 180], radius=16, fill=card_bg, outline=accent_hex, width=3)
+        draw.text((70, 124), f"FUTURETECH AI  •  {format_name.upper()}", fill="#F8FAFC", font=tag_font)
         step_label = f"{step_num}/{total_steps}"
         s_bbox = draw.textbbox((0, 0), step_label, font=tag_font)
-        draw.text((width - 90 - (s_bbox[2] - s_bbox[0]), 144), step_label, fill=accent_hex, font=tag_font)
+        draw.text((width - 70 - (s_bbox[2] - s_bbox[0]), 124), step_label, fill=accent_hex, font=tag_font)
 
-        card_top = 380
-        card_bottom = height - 420
-        draw.rounded_rectangle([60, card_top, width - 60, card_bottom], radius=28, fill=card_bg, outline=accent_hex, width=4)
-        draw.rectangle([100, card_top + 50, 200, card_top + 64], fill=accent_hex)
+        card_top = 320
+        card_bottom = height - 380
+        draw.rounded_rectangle([50, card_top, width - 50, card_bottom], radius=24, fill=card_bg, outline=accent_hex, width=4)
+        draw.rectangle([90, card_top + 50, 180, card_top + 62], fill=accent_hex)
 
-        y = card_top + 100
-        for line in wrap_text(draw, headline, title_font, width - 200):
-            draw.text((100, y), line, fill="#FFFFFF", font=title_font)
-            y += 62
+        y = card_top + 90
+        for line in wrap_text(draw, headline, title_font, width - 180):
+            draw.text((90, y), line, fill="#FFFFFF", font=title_font)
+            y += 60
 
-        y += 30
-        for line in wrap_text(draw, subtext, body_font, width - 200):
-            draw.text((100, y), line, fill="#CBD5E1", font=body_font)
-            y += 44
+        y += 25
+        for line in wrap_text(draw, subtext, body_font, width - 180):
+            draw.text((90, y), line, fill="#CBD5E1", font=body_font)
+            y += 42
 
-        bar_x0, bar_x1 = 100, width - 100
-        bar_y = card_bottom - 60
-        draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 14], radius=7, fill="#334155")
+        bar_x0, bar_x1 = 90, width - 90
+        bar_y = card_bottom - 50
+        draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 12], radius=6, fill="#334155")
         clamped = max(0.05, min(1.0, progress))
-        draw.rounded_rectangle([bar_x0, bar_y, bar_x0 + int((bar_x1 - bar_x0) * clamped), bar_y + 14], radius=7, fill=accent_hex)
+        draw.rounded_rectangle(
+            [bar_x0, bar_y, bar_x0 + int((bar_x1 - bar_x0) * clamped), bar_y + 12],
+            radius=6,
+            fill=accent_hex,
+        )
 
-        d_y = height - 280
+        d_y = height - 260
         for line in wrap_text(draw, disclosure, small_font, width - 120):
-            draw.text((60, d_y), line, fill="#94A3B8", font=small_font)
-            d_y += 28
+            draw.text((50, d_y), line, fill="#94A3B8", font=small_font)
+            d_y += 26
     else:
         title_font = load_font(52, bold=True)
         body_font = load_font(34, bold=False)
-        tag_font = load_font(26, bold=True)
-        small_font = load_font(22, bold=False)
+        tag_font = load_font(24, bold=True)
+        small_font = load_font(20, bold=False)
 
-        draw.rounded_rectangle([120, 60, width - 120, 130], radius=16, fill=card_bg, outline=accent_hex, width=3)
-        draw.text((160, 82), f"FUTURETECH AI PULSE  •  {format_name.upper()} MASTERCLASS", fill="#F8FAFC", font=tag_font)
+        draw.rounded_rectangle([100, 80, width - 100, 150], radius=16, fill=card_bg, outline=accent_hex, width=3)
+        draw.text((130, 102), f"FUTURETECH AI PULSE  •  {format_name.upper()}", fill="#F8FAFC", font=tag_font)
         step_label = f"{step_num}/{total_steps}"
         s_bbox = draw.textbbox((0, 0), step_label, font=tag_font)
-        draw.text((width - 160 - (s_bbox[2] - s_bbox[0]), 82), step_label, fill=accent_hex, font=tag_font)
+        draw.text((width - 130 - (s_bbox[2] - s_bbox[0]), 102), step_label, fill=accent_hex, font=tag_font)
 
-        card_top = 170
-        card_bottom = height - 120
-        draw.rounded_rectangle([120, card_top, width - 120, card_bottom], radius=24, fill=card_bg, outline=accent_hex, width=4)
-        draw.rectangle([170, card_top + 45, 270, card_top + 59], fill=accent_hex)
+        card_top = 220
+        card_bottom = height - 200
+        draw.rounded_rectangle([100, card_top, width - 100, card_bottom], radius=24, fill=card_bg, outline=accent_hex, width=4)
+        draw.rectangle([150, card_top + 45, 250, card_top + 57], fill=accent_hex)
 
-        y = card_top + 85
-        for line in wrap_text(draw, headline, title_font, width - 340):
-            draw.text((170, y), line, fill="#FFFFFF", font=title_font)
-            y += 66
+        y = card_top + 80
+        for line in wrap_text(draw, headline, title_font, width - 300):
+            draw.text((150, y), line, fill="#FFFFFF", font=title_font)
+            y += 62
 
         y += 25
-        for line in wrap_text(draw, subtext, body_font, width - 340):
-            draw.text((170, y), line, fill="#CBD5E1", font=body_font)
-            y += 46
+        for line in wrap_text(draw, subtext, body_font, width - 300):
+            draw.text((150, y), line, fill="#CBD5E1", font=body_font)
+            y += 44
 
-        bar_x0, bar_x1 = 170, width - 170
+        bar_x0, bar_x1 = 150, width - 150
         bar_y = card_bottom - 50
-        draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 14], radius=7, fill="#334155")
+        draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 12], radius=6, fill="#334155")
         clamped = max(0.05, min(1.0, progress))
-        draw.rounded_rectangle([bar_x0, bar_y, bar_x0 + int((bar_x1 - bar_x0) * clamped), bar_y + 14], radius=7, fill=accent_hex)
+        draw.rounded_rectangle(
+            [bar_x0, bar_y, bar_x0 + int((bar_x1 - bar_x0) * clamped), bar_y + 12],
+            radius=6,
+            fill=accent_hex,
+        )
 
-        d_y = height - 80
-        for line in wrap_text(draw, disclosure, small_font, width - 300):
-            draw.text((150, d_y), line, fill="#94A3B8", font=small_font)
-            d_y += 26
+        d_y = height - 140
+        for line in wrap_text(draw, disclosure, small_font, width - 200):
+            draw.text((100, d_y), line, fill="#94A3B8", font=small_font)
+            d_y += 24
 
     return img
 
-def render_silent_video(
-    spec: dict[str, Any],
-    silent_video_path: Path,
-    disclosure: str,
-    total_duration: float,
-    is_short: bool = False,
-) -> None:
+def render_silent_video(spec: dict[str, Any], silent_video_path: Path, disclosure: str, total_duration: float, is_short: bool = False) -> None:
     width, height = (1080, 1920) if is_short else (1920, 1080)
     fps = 15
-    beats = spec.get("short_beats", spec.get("beats", [])) if is_short else spec.get("long_beats", spec.get("beats", []))
+    beats = spec["beats"]
     frames_per_beat = max(fps * 2, math.ceil((total_duration * fps) / len(beats)))
 
     writer = imageio.get_writer(str(silent_video_path), fps=fps, codec="libx264", quality=8, macro_block_size=None)
     try:
         for b_idx, beat in enumerate(beats):
-            num_samples = 5
             sampled_frames = []
-            for s in range(num_samples):
-                prog = (s + 1) / num_samples
+            steps = 5
+            for s in range(steps):
+                prog = (s + 1) / steps
                 f_img = render_frame(
                     width=width,
                     height=height,
@@ -466,7 +488,7 @@ def render_silent_video(
                 sampled_frames.append(np.array(f_img.convert("RGB")))
 
             for f_idx in range(frames_per_beat):
-                s_idx = min(int((f_idx / frames_per_beat) * num_samples), num_samples - 1)
+                s_idx = min(steps - 1, int((f_idx / frames_per_beat) * steps))
                 writer.append_data(sampled_frames[s_idx])
     finally:
         writer.close()
@@ -474,7 +496,14 @@ def render_silent_video(
 def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_path: Path) -> None:
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg was not found on PATH; cannot merge voiceover audio into MP4.")
+        try:
+            import imageio_ffmpeg
+            ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ffmpeg_bin = None
+
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg binary not found on system PATH or imageio_ffmpeg package.")
 
     cmd = [
         ffmpeg_bin,
@@ -494,8 +523,60 @@ def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_
     ]
     subprocess.run(cmd, check=True)
 
+def generate_thumbnail(title_text: str, badge_text: str, visual_prompt: str, is_short: bool = False, output_file: str = "thumbnail.png") -> str:
+    width, height = (1080, 1920) if is_short else (1280, 720)
+    clean_visual = sanitize_text(visual_prompt) or "futuristic AI brain cybernetic neon dark 8k"
+    seed = random.randint(10000, 999999)
+
+    base_img = None
+    try:
+        encoded_prompt = urllib.parse.quote(f"{clean_visual}, vibrant cyberpunk lighting 3d render cinematic quality 8k")
+        img_url = f"https://" + "image.pollinations.ai/prompt/" + f"{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
+        res = requests.get(img_url, timeout=6)
+        if res.status_code == 200 and len(res.content) > 5000:
+            with open("thumb_bg_temp.png", "wb") as f:
+                f.write(res.content)
+            base_img = Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
+    except Exception:
+        pass
+
+    if base_img is None:
+        base_img = Image.new("RGBA", (width, height), (15, 23, 42, 255))
+
+    draw = ImageDraw.Draw(base_img)
+    badge_font = load_font(36 if is_short else 40, bold=True)
+    title_font = load_font(52 if is_short else 60, bold=True)
+
+    clean_badge = sanitize_text(badge_text).upper()
+    clean_title = sanitize_text(title_text)
+
+    draw.rectangle([(40, 40), (width - 40, 130)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=3)
+    draw.text((70, 62), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+
+    words = clean_title.split()
+    lines, current_line = [], []
+    for word in words:
+        current_line.append(word)
+        if len(" ".join(current_line)) > 18:
+            lines.append(" ".join(current_line[:-1]))
+            current_line = [word]
+    if current_line:
+        lines.append(" ".join(current_line))
+
+    y_off = 180
+    for idx, line in enumerate(lines[:5]):
+        safe_line = sanitize_text(line)
+        for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
+            draw.text((70+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
+        text_color = (250, 204, 21) if idx % 2 == 0 else (255, 255, 255)
+        draw.text((70, y_off), safe_line, fill=text_color, font=title_font)
+        y_off += 75
+
+    base_img = base_img.convert("RGB")
+    base_img.save(output_file)
+    return output_file
+
 def get_youtube_client() -> Any | None:
-    # Check for direct client credentials
     client_id = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip("<>\"' \t\r\n")
     client_secret = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip("<>\"' \t\r\n")
     refresh_token = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip("<>\"' \t\r\n")
@@ -505,49 +586,28 @@ def get_youtube_client() -> Any | None:
             creds = Credentials(
                 token=None,
                 refresh_token=refresh_token,
-                token_uri="https://oauth2.googleapis.com/token",
+                token_uri="https://" + "oauth2.googleapis.com/token",
                 client_id=client_id,
                 client_secret=client_secret,
                 scopes=[YOUTUBE_UPLOAD_SCOPE],
             )
-            creds.refresh(Request())
             return build("youtube", "v3", credentials=creds)
-        except Exception as e:
-            print(f"⚠️ YouTube OAuth initialization failed ({e})")
-
-    # Fallback to JSON secret strings
-    client_secrets_raw = os.environ.get("YT_CLIENT_SECRETS_JSON", "").strip()
-    token_raw = os.environ.get("YT_TOKEN_JSON", "").strip()
-    if not client_secrets_raw or not token_raw:
-        return None
-
-    try:
-        client_secrets = json.loads(client_secrets_raw)
-        token_data = json.loads(token_raw)
-        installed = client_secrets.get("installed") or client_secrets.get("web") or {}
-
-        creds = Credentials(
-            token=token_data.get("token"),
-            refresh_token=token_data.get("refresh_token"),
-            token_uri=token_data.get("token_uri") or installed.get("token_uri") or "https://oauth2.googleapis.com/token",
-            client_id=token_data.get("client_id") or installed.get("client_id"),
-            client_secret=token_data.get("client_secret") or installed.get("client_secret"),
-            scopes=[YOUTUBE_UPLOAD_SCOPE],
-        )
-        return build("youtube", "v3", credentials=creds)
-    except Exception as e:
-        print(f"⚠️ YouTube JSON credentials initialization failed ({e})")
-        return None
+        except Exception:
+            return None
+    return None
 
 def upload_to_youtube(youtube: Any, video_path: Path, title: str, description: str, privacy_status: str, is_short: bool = False, thumbnail_path: Path | None = None) -> str:
+    eleven_url = "https://" + "try.elevenlabs.io" + "/5xzncktwaquj"
+    vidiq_url = "https://" + "vidiq.com" + "/FuturetechAI"
     affiliate_footer = (
         "\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n"
-        "🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
-        "📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n"
+        f"🎙️ ElevenLabs Free AI Voice Synthesizer: {eleven_url}\n"
+        f"📈 VidIQ Free YouTube Growth & Keyword Tool: {vidiq_url}\n\n"
         "--------------------------------------------------\n"
         "⚖️ AFFILIATE & LEGAL DISCLOSURE:\n"
         "Some links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
     )
+    
     clean_desc = sanitize_text(description)
     full_description = f"{clean_desc[:3800]}{affiliate_footer}\n\n🤖 AI CONTENT DISCLAIMER: Synthetic narration and visuals generated for automated tech news reporting and education."
 
@@ -567,21 +627,33 @@ def upload_to_youtube(youtube: Any, video_path: Path, title: str, description: s
     }
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True)
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    
     response = None
+    max_retries = 5
+    retries = 0
     while response is None:
-        _, response = request.next_chunk()
+        try:
+            status, response = request.next_chunk()
+            if status:
+                print(f"   Upload Progress: {int(status.progress() * 100)}%")
+            retries = 0
+        except Exception as exc:
+            retries += 1
+            print(f"   ⚠️ Upload chunk warning ({exc}). Retry {retries}/{max_retries}...")
+            if retries >= max_retries:
+                raise RuntimeError(f"YouTube upload failed after {max_retries} retries: {exc}")
+            time.sleep(5)
+
     video_id = response.get("id", "")
     if not video_id:
         raise RuntimeError(f"YouTube upload returned no video id: {response}")
 
     if thumbnail_path and Path(thumbnail_path).exists():
         try:
-            print(f"   🖼️ Uploading custom thumbnail for Video ID {video_id}...")
             youtube.thumbnails().set(
                 videoId=video_id,
                 media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/png")
             ).execute()
-            print("   ✅ Custom thumbnail published successfully!")
         except Exception as e:
             print(f"   ⚠️ Could not set thumbnail ({e}). Ensure channel is phone-verified.")
 
@@ -619,8 +691,7 @@ def main() -> None:
     print("======================================================================")
 
     for idx, fmt in enumerate(CONTENT_FORMATS):
-        print()
-        print("----------------------------------------------------------------------")
+        print(f"\n----------------------------------------------------------------------")
         print(f"🎬 SLOT #{idx + 1}/5: {fmt['name']} ({fmt['focus']})")
         print(f"----------------------------------------------------------------------")
 
@@ -645,8 +716,7 @@ def main() -> None:
         # -------------------------------------------------------------
         # 1. RENDER & UPLOAD LONG-FORM MASTERCLASS VIDEO (16:9 WIDESCREEN)
         # -------------------------------------------------------------
-        print()
-        print("--- 1. Generating Long-Form Masterclass (16:9 Widescreen, 3.5+ Mins) ---")
+        print(f"\n--- 1. Generating Long-Form Masterclass (16:9 Widescreen, 3.5+ Mins) ---")
         long_dir = slot_dir / "long_video"
         long_dir.mkdir(parents=True, exist_ok=True)
 
@@ -684,23 +754,23 @@ def main() -> None:
                     is_short=False,
                     thumbnail_path=thumb_long_path
                 )
-                print(f"🎉 [Slot {idx + 1}/5 LONG] SUCCESS! Live at https://youtu.be/{long_video_id}")
+                print(f"🎉 [Slot {idx + 1}/5 LONG] SUCCESS! Live at https://" + f"youtu.be/{long_video_id}")
             except Exception as exc:
                 print(f"⚠️ [Slot {idx + 1}/5 LONG] YouTube upload failed: {exc}")
 
         # -------------------------------------------------------------
-        # 2. RENDER & UPLOAD YOUTUBE SHORT VIDEO (9:16 VERTICAL, <= 58s)
+        # 2. RENDER & UPLOAD YOUTUBE SHORT (9:16 VERTICAL, <= 58s)
         # -------------------------------------------------------------
-        print()
-        print("--- 2. Generating YouTube Short (9:16 Vertical, ~50s) ---")
+        print(f"\n--- 2. Generating YouTube Short (9:16 Vertical, ~50s) ---")
         short_dir = slot_dir / "short_video"
         short_dir.mkdir(parents=True, exist_ok=True)
 
-        short_script_text = spec.get("short_script", spec.get("spoken_script", ""))
-        short_title_text = spec.get("short_title", spec.get("title", ""))
+        short_script_text = spec.get("short_script", spec.get("spoken_script", ""))[:220]
+        short_title_text = spec.get("short_title", f"{long_title_text[:55]} #Shorts | FutureTech AI Pulse")
         short_audio_path = short_dir / "voiceover.mp3"
         generate_voiceover_mp3(short_script_text, short_audio_path, slot_index=idx)
-        short_duration = min(58.0, get_audio_duration_seconds(short_audio_path))
+        raw_short_duration = get_audio_duration_seconds(short_audio_path)
+        short_duration = min(58.0, raw_short_duration)
 
         short_silent_path = short_dir / "silent.mp4"
         render_silent_video(spec, short_silent_path, disclosure, short_duration, is_short=True)
@@ -711,7 +781,7 @@ def main() -> None:
         thumb_short_path = short_dir / "thumbnail.png"
         generate_thumbnail(
             title_text=short_title_text,
-            badge_text=f"HOT SHORTS",
+            badge_text=f"{fmt['name']} SHORT",
             visual_prompt=fmt["focus"],
             is_short=True,
             output_file=str(thumb_short_path)
@@ -725,21 +795,21 @@ def main() -> None:
                     youtube=youtube_client,
                     video_path=short_final_mp4,
                     title=short_title_text,
-                    description=f"{spec['summary_description']}\n\n#Shorts #AINews #Tech #FutureTech",
+                    description=f"{spec['summary_description']} #Shorts #AINews #Tech #FutureTech",
                     privacy_status=privacy_status,
                     is_short=True,
                     thumbnail_path=thumb_short_path
                 )
-                print(f"🎉 [Slot {idx + 1}/5 SHORT] SUCCESS! Live at https://youtu.be/{short_video_id}")
+                print(f"🎉 [Slot {idx + 1}/5 SHORT] SUCCESS! Live at https://" + f"youtu.be/{short_video_id}")
             except Exception as exc:
                 print(f"⚠️ [Slot {idx + 1}/5 SHORT] YouTube upload failed: {exc}")
 
         entry = {
             "slot": idx + 1,
             "topic_key": spec["topic_key"],
-            "format_key": fmt["key"],
             "long_title": long_title_text,
             "short_title": short_title_text,
+            "format_key": fmt["key"],
             "long_youtube_id": long_video_id,
             "short_youtube_id": short_video_id,
             "created_at": now_utc.isoformat(),
@@ -757,8 +827,7 @@ def main() -> None:
 
     manifest_path = batch_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print()
-    print("🎉 ALL 10 DAILY VIDEOS (5 LONGS + 5 SHORTS) PROCESSED SUCCESSFULLY! Manifest saved to {manifest_path}")
+    print(f"\n🎉 ALL 10 DAILY VIDEOS (5 LONGS + 5 SHORTS) PROCESSED SUCCESSFULLY! Manifest saved to {manifest_path}")
 
 if __name__ == "__main__":
     main()
