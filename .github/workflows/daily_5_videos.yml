@@ -2,9 +2,12 @@ name: 🎬 Daily 5 Video Automation
 
 on:
   schedule:
-    # Runs daily at 12:00 PM UTC (4:00 AM PST / 7:00 AM EST)
     - cron: '0 12 * * *'
   workflow_dispatch:
+
+# 🟢 ADD THIS LINE TO GRANT GIT PUSH PERMISSIONS:
+permissions:
+  contents: write
 
 jobs:
   run-daily-videos:
@@ -48,6 +51,4 @@ jobs:
             git add .github/state/video_history.json
             git commit -m "chore: Update video topic history [skip ci]" || echo "No history changes to commit"
             git push
-          else
-            echo "No video history file created yet to commit."
           fi
