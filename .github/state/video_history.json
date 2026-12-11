@@ -98,5 +98,65 @@
     "long_youtube_id": null,
     "short_youtube_id": null,
     "created_at": "2026-12-11T08:49:19.085898+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "why_rag_chunking_matters",
+    "long_title": "Why Bad Chunking Breaks RAG Answers (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why Bad Chunking Breaks RAG Answers #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "fWp4TroyUds",
+    "short_youtube_id": "1ozXcqaoQY4",
+    "created_at": "2026-12-11T10:01:33.647282+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "context_window_hallucination_traps",
+    "long_title": "Context Window Hallucination Traps (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Context Window Trap #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "-JBOVAnmWSQ",
+    "short_youtube_id": "pbze0zlM-n0",
+    "created_at": "2026-12-11T10:01:33.647282+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "agent_loops_architecture_bridge",
+    "long_title": "Mastering AI Agent Loops & Autonomous Reasoning (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why AI Agent Loops Fail & How to Fix Them #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "_5cIjiZa_E0",
+    "short_youtube_id": "OqtXKtSEj4o",
+    "created_at": "2026-12-11T10:01:33.647282+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "ai_assisted_code_refactoring_workflow",
+    "long_title": "AI-Assisted Legacy Code Refactoring (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop Manual Code Refactoring #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "PyVzFB5iD3o",
+    "short_youtube_id": "XxNCS0Pt5tA",
+    "created_at": "2026-12-11T10:01:33.647282+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "fine_tuning_vs_rag_noise",
+    "long_title": "Fine-Tuning vs RAG Architecture (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Fine-Tuning vs RAG: Stop Guessing #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_100133/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "hTS7CA0bJhE",
+    "short_youtube_id": "dQk1iSEejHQ",
+    "created_at": "2026-12-11T10:01:33.647282+00:00"
   }
 ]
