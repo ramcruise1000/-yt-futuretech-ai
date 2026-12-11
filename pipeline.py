@@ -51,17 +51,27 @@ except ImportError:
 
 try:
     import edge_tts
+    import asyncio
 except ImportError:
     edge_tts = None
-
 try:
     from moviepy.editor import (
         VideoClip, ImageClip, AudioFileClip, CompositeVideoClip, 
         CompositeAudioClip, concatenate_videoclips
     )
 except ImportError:
-    pass
-
+    try:
+        from moviepy.video.VideoClip import VideoClip, ImageClip
+        from moviepy.audio.AudioClip import AudioFileClip, CompositeAudioClip
+        from moviepy.video.compositing.CompositeVideoClip import CompositeVideoClip
+        from moviepy.video.compositing.concatenate import concatenate_videoclips
+    except ImportError:
+        VideoClip = None
+        ImageClip = None
+        AudioFileClip = None
+        CompositeVideoClip = None
+        CompositeAudioClip = None
+        concatenate_videoclips = None
 try:
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -69,7 +79,11 @@ try:
     from google.auth.transport.requests import Request
     from googleapiclient.errors import HttpError
 except ImportError:
-    pass
+    build = None
+    MediaFileUpload = None
+    Credentials = None
+    Request = None
+    HttpError = Exception
 
 # Helper function to load crisp system TTF fonts
 def get_font(size):
@@ -102,6 +116,17 @@ def sanitize_text(text):
     clean = re.sub(r'[^\x00-\x7F]+', '', clean).strip()
     clean = re.sub(r'\s+', ' ', clean)
     return clean
+
+def build_viral_tags(topic="AI News", default_tags=None):
+    if default_tags is None:
+        default_tags = ["AI", "TechNews", "ArtificialIntelligence", "FutureTech"]
+    base_tags = ["AI", "Artificial Intelligence", "Tech News", "FutureTech", "Machine Learning", "Shorts"]
+    raw = [sanitize_text(t) for t in default_tags] + [sanitize_text(topic)[:30]] + base_tags
+    unique_tags = []
+    for tag in raw:
+        if tag and tag.lower() not in [ut.lower() for ut in unique_tags]:
+            unique_tags.append(tag)
+    return unique_tags[:15]
 
 # ==========================================
 # STEP 0: Real-Time AI News & Educational Topic Ingestion
@@ -176,11 +201,11 @@ Randomization Seed: {current_time}
 News Story: {news_context}
 Learning Topic: {learning_topic}
 
-CRITICAL DIRECTIVES:
+CRITICAL DIRECTIVES FOR LONG & MASTERCLASS VIDEO DURATIONS:
 Generate THREE distinct video content packages:
 1. "short": Vertical 9:16 Short DERIVED DIRECTLY from the main AI news story (5 slides, ~40-50s spoken audio, total 90-120 words).
-2. "long": Widescreen 16:9 Main AI News Video explaining the latest news in detail (8 slides, ~1.5-2 mins spoken audio, total 250-300 words).
-3. "learning": SEPARATE Widescreen 16:9 Educational AI Masterclass Lesson explaining '{learning_topic}' step-by-step (11 slides, ~2.5-3 mins spoken audio, total 350-450 words focusing exclusively on this single AI topic).
+2. "long": Widescreen 16:9 Main AI News Deep Dive Video explaining the latest news in detail (10 slides, ~3.5-4 mins spoken audio, total 420-480 words, ~40-45 words per slide).
+3. "learning": SEPARATE Widescreen 16:9 Educational AI Masterclass Lesson explaining '{learning_topic}' step-by-step (12 slides, ~3.5-4.2 mins spoken audio, total 450-520 words, ~40-45 words per slide).
 
 IMPORTANT: Do NOT include any edition numbers, run IDs, or 'Ed. #' tags in titles or descriptions!
 
@@ -201,23 +226,25 @@ Return ONLY a valid JSON object with this exact structure:
   }},
   "long": {{
     "title": "{news_item['title'][:80]} | FutureTech Pulse",
-    "description": "Comprehensive deep dive into recent artificial intelligence developments: {news_item['summary']}",
+    "description": "Comprehensive 3.5-minute deep dive into recent artificial intelligence developments: {news_item['summary']}",
     "thumb_prompt": "supercomputer matrix glowing blue circuits cybernetic AI core 8k render",
     "tags": ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"],
-    "slides": [
-      {{"text": "Slide 1 sentence...", "prompt": "visual prompt 1", "badge": "AI DEEP DIVE"}},
-      {{"text": "Slide 2 sentence...", "prompt": "visual prompt 2", "badge": "NEURAL TECH"}},
-      {{"text": "Slide 3 sentence...", "prompt": "visual prompt 3", "badge": "INNOVATION"}},
-      {{"text": "Slide 4 sentence...", "prompt": "visual prompt 4", "badge": "BENCHMARKS"}},
-      {{"text": "Slide 5 sentence...", "prompt": "visual prompt 5", "badge": "INTEGRATION"}},
-      {{"text": "Slide 6 sentence...", "prompt": "visual prompt 6", "badge": "ALIGNMENT"}},
-      {{"text": "Slide 7 sentence...", "prompt": "visual prompt 7", "badge": "FUTURE HORIZON"}},
-      {{"text": "Make sure to subscribe to FutureTech Pulse for daily comprehensive AI coverage!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}}
+    slides: [
+      {{"text": "Detailed 40-word Slide 1 paragraph explaining the major headline and its core architectural implications for modern computing.", "prompt": "visual prompt 1", "badge": "AI DEEP DIVE"}},
+      {{"text": "Detailed 40-word Slide 2 paragraph analyzing underlying neural architecture and hardware optimization techniques.", "prompt": "visual prompt 2", "badge": "NEURAL TECH"}},
+      {{"text": "Detailed 40-word Slide 3 paragraph reviewing official benchmark evaluation results and reasoning tests.", "prompt": "visual prompt 3", "badge": "RECORD BENCHMARKS"}},
+      {{"text": "Detailed 40-word Slide 4 paragraph examining cloud hardware cluster scaling and GPU memory allocation efficiency.", "prompt": "visual prompt 4", "badge": "HARDWARE SCALING"}},
+      {{"text": "Detailed 40-word Slide 5 paragraph discussing software developer productivity gains and autonomous coding workflow integration.", "prompt": "visual prompt 5", "badge": "DEVELOPER IMPACT"}},
+      {{"text": "Detailed 40-word Slide 6 paragraph explaining security alignment frameworks, safety guardrails, and sandboxed execution environments.", "prompt": "visual prompt 6", "badge": "SAFETY & ALIGNMENT"}},
+      {{"text": "Detailed 40-word Slide 7 paragraph analyzing competitive enterprise adoption, enterprise tool migration, and cloud API integration.", "prompt": "visual prompt 7", "badge": "ENTERPRISE ADOPTION"}},
+      {{"text": "Detailed 40-word Slide 8 paragraph reviewing multi-modal capability evolution combining vision, speech, and autonomous execution loops.", "prompt": "visual prompt 8", "badge": "MULTIMODAL AGENTS"}},
+      {{"text": "Detailed 40-word Slide 9 paragraph summarizing strategic takeaways for tech leaders, software engineers, and digital builders.", "prompt": "visual prompt 9", "badge": "STRATEGIC TAKEAWAY"}},
+      {{"text": "Detailed 40-word Slide 10 subscribe call-to-action paragraph inviting viewers to join FutureTech Pulse for daily breaking tech news.", "prompt": "visual prompt 10", "badge": "SUBSCRIBE FOR MORE"}}
     ]
   }},
   "learning": {{
-    "title": "AI EXPLAINED: {learning_topic} (3-Min Masterclass) | FutureTech Pulse",
-    "description": "Master {learning_topic} step-by-step in this 2-3 minute educational AI slideshow lesson.",
+    "title": "AI EXPLAINED: {learning_topic} (Full Masterclass) | FutureTech Pulse",
+    "description": "Master {learning_topic} step-by-step in this 3.5-minute educational AI masterclass video.",
     "thumb_prompt": "glowing holographic neural network diagram learning class technical 8k render",
     "tags": ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"],
     "slides": [
@@ -304,72 +331,87 @@ Return ONLY a valid JSON object with this exact structure:
         except Exception as e:
             print(f"   ⚠️ OpenRouter API error: {e}")
 
-    # --- PROVIDER 4: Dynamic Scraped Procedural Script Generator ---
-    print("   ⚠️ Remote AI APIs busy. Generating Dynamic Scraped News Script Package...")
-    t_head = news_item.get('title', '')
-    t_sum = news_item.get('summary', '')
+        # --- PROVIDER 4: Enriched 3.5-Minute Procedural Script Generator ---
+    print("   ⚠️ Remote AI APIs busy. Generating Enriched 3.5-Minute Script Package...")
+    t_head = news_item.get("title", "")
+    t_sum = news_item.get("summary", "")
     clean_news = sanitize_text(t_head)
     news_summary_text = sanitize_text(t_sum)
     n_summary_text = news_summary_text
 
     return {
         "short": {
-            "title": f"BREAKING: {t_head[:55]} | #Shorts",
-            "description": f"Latest AI news update: {t_sum[:200]} #Shorts #AINews #Tech",
+            "title": f"BREAKING: {clean_news[:55]} | #Shorts",
+            "description": f"Latest AI news update: {news_summary_text[:200]} #Shorts #AINews #Tech",
             "thumb_prompt": "humanoid robot engineer glowing holographic cybernetics dark neon tech",
-            "tags": ["AI News", "Shorts", "Tech", "Artificial Intelligence"],
+            "tags": build_viral_tags(clean_news, ["AI News", "Shorts", "Tech", "Artificial Intelligence"]),
             "slides": [
-                {"text": f"Breaking AI news today: {t_head}.", "prompt": "glowing cybernetic AI brain dark cyan neon 8k", "badge": "BREAKING AI"},
-                {"text": f"Here are the details: {t_sum}", "prompt": "humanoid robot working at holographic terminal", "badge": "NEWS BREAKDOWN"},
-                {"text": "Tech industry analysts report this breakthrough will significantly accelerate enterprise automation.", "prompt": "quantum computing server room glowing blue data streams", "badge": "INDUSTRY IMPACT"},
-                {"text": "As deployment expands globally, researchers highlight key safety and benchmark performance metrics.", "prompt": "cybersecurity shield glowing neon circuit background", "badge": "SAFETY & CONTROL"},
+                {"text": f"Breaking artificial intelligence news today: {clean_news[:70]}.", "prompt": "glowing cybernetic AI brain dark cyan neon 8k", "badge": "BREAKING AI"},
+                {"text": f"Here are the primary details: {news_summary_text[:180]}", "prompt": "humanoid robot working at holographic terminal", "badge": "NEWS BREAKDOWN"},
+                {"text": "Tech industry analysts report this breakthrough will significantly accelerate enterprise automation and developer productivity.", "prompt": "quantum computing server room glowing blue data streams", "badge": "INDUSTRY IMPACT"},
+                {"text": "As deployment expands globally, researchers highlight key safety guardrails and benchmark performance metrics.", "prompt": "cybersecurity shield glowing neon circuit background", "badge": "SAFETY & CONTROL"},
                 {"text": "Subscribe to FutureTech Pulse right now for daily breaking AI news updates!", "prompt": "futuristic neon subscribe button circuit background", "badge": "SUBSCRIBE NOW"}
             ]
         },
         "long": {
-            "title": f"INSANE: {t_head[:75]} | FutureTech Pulse",
-            "description": f"Comprehensive deep dive into recent artificial intelligence developments: {t_sum}",
+            "title": f"INSANE: {clean_news[:75]} | FutureTech Pulse",
+            "description": f"Comprehensive 3.5-minute deep dive into recent artificial intelligence developments: {news_summary_text[:200]}",
             "thumb_prompt": "quantum supercomputing server matrix glowing cyan AI brain 8k render",
-            "tags": ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"],
+            "tags": build_viral_tags(clean_news, ["AI Breakthrough", "Artificial Intelligence", "Tech News", "FutureTech"]),
             "slides": [
-                {"text": f"Welcome to FutureTech Pulse. Today we are exploring milestone AI developments regarding {t_head}.", "prompt": "futuristic glowing cybernetic AI brain 8k", "badge": "AI DEEP DIVE"},
-                {"text": f"To understand this news story, let us look at the core summary: {t_sum}", "prompt": "high tech robotics laboratory dark aesthetic", "badge": "NEWS ANALYSIS"},
-                {"text": "Leading research laboratories demonstrate that this new architecture dramatically improves execution speed.", "prompt": "floating holographic code matrix glowing cyan", "badge": "SOFTWARE INNOVATION"},
-                {"text": "In rigorous benchmark evaluations, the neural system surpassed existing industry standards in reasoning.", "prompt": "supercomputer server room glowing neon circuit trails", "badge": "BENCHMARK PERFORMANCE"},
-                {"text": "Major cloud infrastructure providers are already preparing to integrate these models into enterprise software.", "prompt": "futuristic digital globe with connected data streams", "badge": "ENTERPRISE INTEGRATION"},
-                {"text": "At the same time, security researchers are introducing novel alignment frameworks to ensure reliable operations.", "prompt": "cybersecurity shield visual glowing neon lock code", "badge": "SAFETY & ALIGNMENT"},
-                {"text": "Industry experts project that these neural systems will become the primary engine for tech within the decade.", "prompt": "futuristic city skyline at night floating glowing network", "badge": "FUTURE HORIZON"},
-                {"text": "Make sure to subscribe to FutureTech Pulse for daily comprehensive coverage of artificial intelligence!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}
+                {"text": f"Welcome to FutureTech Pulse. Today we are conducting an in-depth analysis of a major artificial intelligence breakthrough: {clean_news[:65]}. This milestone development marks a fundamental shift in how advanced neural systems process complex data streams and automate enterprise workflows globally.", "prompt": "futuristic glowing cybernetic AI brain 8k", "badge": "AI DEEP DIVE"},
+                {"text": f"To understand this news story, let us examine the core summary: {news_summary_text[:180]}. Underlying architecture improvements allow these neural models to handle significantly higher context retention while reducing inference latency and memory overhead.", "prompt": "high tech robotics laboratory dark aesthetic", "badge": "NEWS ANALYSIS"},
+                {"text": "Leading research laboratories demonstrate that this new architecture dramatically improves execution speed. By optimizing memory allocation, attention caching, and tensor operations, developers can run sophisticated reasoning tasks faster and far more efficiently than previous generation benchmarks.", "prompt": "floating holographic code matrix glowing cyan", "badge": "SOFTWARE INNOVATION"},
+                {"text": "In rigorous benchmark evaluations across reasoning, coding, and mathematical logic, the neural system surpassed existing industry standards. Analysts note that these results demonstrate unprecedented reliability, making autonomous AI agents far more dependable for production-level software deployment.", "prompt": "supercomputer server room glowing neon circuit trails", "badge": "BENCHMARK PERFORMANCE"},
+                {"text": "Hardware acceleration clusters process high-bandwidth vector calculations using specialized matrix multiplication units. This strategic infrastructure scaling enables cloud providers to handle millions of simultaneous API queries without encountering hardware bottlenecks or severe performance degradation.", "prompt": "GPU server rack cluster glowing cyan trails", "badge": "HARDWARE SCALING"},
+                {"text": "Software development and engineering teams are rapidly integrating these autonomous models into continuous delivery pipelines. By delegating complex code refactoring, automated testing, and documentation tasks to AI agents, organizations report dramatic productivity improvements and faster release cycles.", "prompt": "software developer reviewing holographic code AI assistant", "badge": "DEVELOPER IMPACT"},
+                {"text": "At the same time, security researchers continue implementing strict alignment guardrails and sandboxed execution environments. Enforcing deterministic output validation, access controls, and safety filters prevents unauthorized tool access and ensures compliance with global data protection regulations.", "prompt": "digital security guardrails shield neural core 8k", "badge": "SAFETY & ALIGNMENT"},
+                {"text": "Looking at the enterprise landscape, major cloud infrastructure providers are preparing to integrate these models directly into enterprise software. This massive expansion signals that autonomous neural systems will soon serve as the foundational backbone for future software applications.", "prompt": "futuristic digital globe with connected data streams", "badge": "ENTERPRISE INTEGRATION"},
+                {"text": "In financial modeling and algorithmic decision making, real-time context retrieval allows neural models to evaluate risk parameters dynamically. Automated agents process streaming news and market data to adjust predictive algorithms with minimal latency.", "prompt": "financial data streams matrix 3d visualization glowing", "badge": "FINANCIAL AI AGENTS"},
+                {"text": "In healthcare and scientific research, multi-modal neural architectures accelerate drug discovery and genetic sequencing analysis. By processing vast biomedical literature alongside molecular data, AI models help researchers identify novel therapeutic targets faster than traditional laboratory methods.", "prompt": "dna strand holographic medical AI research dark 8k", "badge": "SCIENTIFIC DISCOVERY"},
+                {"text": "As multi-modal AI agents evolve, real-time synthesis of voice, computer vision, and program code will fundamentally transform modern software development. Engineers who master these agentic frameworks early will gain a massive strategic advantage in the rapidly changing tech industry.", "prompt": "futuristic multi modal AI agent synthesizing data streams", "badge": "FUTURE HORIZON"},
+                {"text": "Make sure to hit the subscribe button and turn on notifications for FutureTech Pulse right now! Join our growing community of AI engineers and tech enthusiasts for daily comprehensive coverage of breaking artificial intelligence developments!", "prompt": "futuristic neon subscribe banner cyan dark", "badge": "SUBSCRIBE FOR MORE"}
             ]
         },
         "learning": {
-            "title": f"AI EXPLAINED: {learning_topic} (3-Min Masterclass) | FutureTech Pulse",
-            "description": f"Master the mechanics of {learning_topic} in this 2-3 minute educational slideshow lesson.",
+            "title": f"AI EXPLAINED: {learning_topic} (Full Masterclass) | FutureTech Pulse",
+            "description": f"Master the mechanics of {learning_topic} in this comprehensive 3.5-minute educational masterclass lesson.",
             "thumb_prompt": "glowing holographic AI agent brain learning diagram masterclass cyan neon 8k",
-            "tags": ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"],
+            "tags": build_viral_tags(learning_topic, ["AI Learning", "AI Explained", "Machine Learning", "Tech Tutorial", "FutureTech"]),
             "slides": [
-                {"text": f"Welcome to FutureTech AI Academy. In this 3-minute lesson, we are breaking down {learning_topic} step-by-step.", "prompt": f"futuristic holographic academy classroom explaining {learning_topic} glowing neural diagram 8k", "badge": "LESSON OVERVIEW"},
-                {"text": "To master this concept, we first look at how traditional data algorithms differ from high-dimensional neural representations.", "prompt": f"data flow matrix comparison {learning_topic} glowing cyan data streams", "badge": "CORE FOUNDATION"},
-                {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into mathematical vector embeddings.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},
-                {"text": "These mathematical vectors allow the neural model to capture semantic relationships across thousands of dimensions simultaneously.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},
-                {"text": "Next, multi-head self-attention mechanisms calculate contextual importance weights for every token relative to the overall sequence.", "prompt": "multi head attention mechanism visualization glowing beams", "badge": "ATTENTION LAYERS"},
-                {"text": "By computing these attention scores in parallel, modern GPUs scale computation across billions of parameters seamlessly.", "prompt": "supercomputer parallel processing GPU cluster neon trails", "badge": "PARALLEL COMPUTATION"},
-                {"text": "During the training phase, mathematical loss functions evaluate model predictions and guide gradient descent optimization.", "prompt": "gradient descent mathematical surface optimization 3d graph", "badge": "GRADIENT DESCENT"},
-                {"text": "Backpropagation then calculates partial derivatives, updating synaptic weights across all neural network layers continuously.", "prompt": "backpropagation neural network weight updates glowing nodes", "badge": "WEIGHT UPDATES"},
-                {"text": "In production environments, this enables autonomous software agents to reason, plan, and execute complex workflows independently.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},
-                {"text": "Understanding these architectural foundations gives you a massive strategic edge as artificial intelligence transforms software engineering globally.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC IMPACT"},
-                {"text": "Subscribe to FutureTech Pulse for daily 3-minute educational AI masterclasses and breaking technology lessons!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}
+                {"text": f"Welcome to FutureTech AI Academy. In this comprehensive 4-minute masterclass lesson, we are breaking down {learning_topic} step-by-step to give you a deep architectural understanding of how modern artificial intelligence systems operate in real-world software engineering environments.", "prompt": f"futuristic holographic academy classroom explaining {learning_topic} glowing neural diagram 8k", "badge": "LESSON OVERVIEW"},
+                {"text": "To master this core concept, we first look at how traditional deterministic algorithms differ from high-dimensional neural representations. While classical software relies on explicit rule sets, neural networks map complex inputs into multi-dimensional mathematical vector spaces for flexible semantic reasoning.", "prompt": f"data flow matrix comparison {learning_topic} glowing cyan data streams", "badge": "CORE FOUNDATION"},
+                {"text": "At the heart of this system lies an encoder mechanism that transforms raw input tokens into mathematical vector embeddings. These high-dimensional vectors capture subtle semantic relationships, allowing the model to understand context, nuance, and intent across thousands of individual dimensions simultaneously.", "prompt": "vector embeddings space 3d spatial data nodes glowing blue", "badge": "VECTOR EMBEDDINGS"},
+                {"text": "These mathematical vectors allow the neural network to calculate semantic proximity across vast knowledge bases. When query vectors align closely with document embeddings in vector space, search algorithms can retrieve highly relevant reference context with extreme precision.", "prompt": "synaptic neural connections firing glowing nodes network", "badge": "SEMANTIC MATRIX"},
+                {"text": "Next, multi-head self-attention mechanisms calculate contextual importance weights for every token relative to the overall input sequence. By comparing positional embeddings in parallel, the network determines which specific words or code snippets require the highest attention during response generation.", "prompt": "multi head attention mechanism visualization glowing beams", "badge": "ATTENTION LAYERS"},
+                {"text": "By computing these complex attention matrices in parallel across specialized GPU clusters, modern hardware scales computation seamlessly across billions of parameters. This massive parallelization is what enables real-time inference speed even when processing extensive document context windows.", "prompt": "supercomputer parallel processing GPU cluster neon trails", "badge": "PARALLEL COMPUTATION"},
+                {"text": "During the training phase, mathematical loss functions evaluate model predictions against reference benchmarks and guide gradient descent optimization. This iterative mathematical process continuously adjusts millions of inner weight parameters to minimize error and maximize output accuracy.", "prompt": "gradient descent mathematical surface optimization 3d graph", "badge": "GRADIENT DESCENT"},
+                {"text": "Backpropagation then calculates partial derivatives using the chain rule, updating synaptic weights across all neural network layers systematically. Fine-tuning these parameters across diverse datasets helps the model generalize effectively when encountering entirely new, unseen test scenarios.", "prompt": "backpropagation neural network weight updates glowing nodes", "badge": "WEIGHT UPDATES"},
+                {"text": "In modern production environments, these architectural principles enable autonomous software agents to reason, plan, and execute multi-step workflows independently. Organizations deploy these agentic loops to automate code generation, API integration, and complex data analysis with minimal human intervention.", "prompt": "autonomous AI software agent working on holographic dashboard", "badge": "REAL WORLD AGENTS"},
+                {"text": "To ensure enterprise reliability, engineers implement strict evaluation benchmarks, guardrail filters, and retrieval-augmented verification steps. Validating output context against trusted source documents prevents hallucinations and ensures strict adherence to enterprise safety and compliance policies.", "prompt": "digital security guardrails shield neural core 8k", "badge": "SAFETY & EVALUATION"},
+                {"text": "Understanding these foundational AI mechanics gives software engineers, product managers, and technology leaders a decisive competitive edge. As generative artificial intelligence reshapes global industries, mastering these core principles allows you to design, build, and deploy far more resilient systems.", "prompt": "futuristic software developer collaborating with AI hologram", "badge": "STRATEGIC IMPACT"},
+                {"text": "Subscribe to FutureTech Pulse right now for daily 4-minute educational AI masterclasses, in-depth architectural breakdowns, and breaking technology tutorials! Make sure to like this video and drop your questions in the comments below!", "prompt": "futuristic neon academy subscribe button glowing circuit", "badge": "SUBSCRIBE FOR LESSONS"}
             ]
         }
     }
-
 # ==========================================
 # STEP 2: Voiceover Audio Generator
 # ==========================================
 async def synthesize_slide_audio(text, output_file):
     voice = "en-US-ChristopherNeural"
-    communicate = edge_tts.Communicate(text, voice)
-    await communicate.save(output_file)
+    if edge_tts:
+        try:
+            communicate = edge_tts.Communicate(text, voice)
+            await communicate.save(output_file)
+            return output_file
+        except Exception as e:
+            print(f"   ⚠️ edge-tts audio synthesis note: {e}")
+    try:
+        from gtts import gTTS
+        tts = gTTS(text=text, lang="en")
+        tts.save(output_file)
+    except Exception as e:
+        print(f"   ⚠️ gTTS audio synthesis note: {e}")
     return output_file
 
 def get_background_music(output_file="bg_music.mp3"):
