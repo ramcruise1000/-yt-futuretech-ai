@@ -158,5 +158,55 @@
     "long_youtube_id": "hTS7CA0bJhE",
     "short_youtube_id": "dQk1iSEejHQ",
     "created_at": "2026-12-11T10:01:33.647282+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_release_news_filter_2026",
+    "long_title": "Decoding the Latest AI Release: What Matters (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "New AI Release: What Actually Matters #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_id": "K6uzhBNaJd4",
+    "short_video_id": "vTGLd0f12eE",
+    "created_at": "2026-12-11T10:34:55.859084+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_latency_traps",
+    "long_title": "AI Latency Traps & Edge-Case Failures (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Latency Traps Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_id": "mtJDhzu_o_M",
+    "short_video_id": "NM3-sfDG_jc",
+    "created_at": "2026-12-11T10:34:55.859084+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "embeddings_semantic_search_basics",
+    "long_title": "How Embeddings Power Semantic Search (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "How Embeddings Power Semantic Search #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_id": "KZywMmv9ua8",
+    "short_video_id": "mr4BfnMBueY",
+    "created_at": "2026-12-11T10:34:55.859084+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "sixty_second_workflow_swap_api_codegen",
+    "long_title": "Sixty Second Workflow Swap: API Codegen (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Workflow Swap: API Codegen #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_id": "UYYmcneQ-uo",
+    "short_video_id": "uW2O5RnyRYI",
+    "created_at": "2026-12-11T10:34:55.859084+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "signal_vs_noise_framework",
+    "long_title": "Signal vs Noise: Evaluating AI Architecture (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Signal vs Noise in AI Architecture #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_id": "Xz2OjM30KpM",
+    "short_video_id": "rFU760e_ly8",
+    "created_at": "2026-12-11T10:34:55.859084+00:00"
   }
 ]
