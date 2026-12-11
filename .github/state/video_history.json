@@ -328,5 +328,65 @@
     "long_youtube_id": "NYwdsnnno4c",
     "short_youtube_id": "5zYHkuX9xzo",
     "created_at": "2026-12-11T12:41:22.294990+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "news_to_impact_ai_release_filter",
+    "long_title": "Filtering AI Updates Like an Engineer (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Don't Fall For AI Hype #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T14:00:46.098882+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "hallucination_cascade_engineering",
+    "long_title": "Debugging AI Hallucination Cascades (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stopping AI Hallucination Cascades #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T14:00:46.098882+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "rag_chunking_and_context_loss",
+    "long_title": "Why RAG Fails in Production (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "The Hidden Flaw in AI Search #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T14:00:46.098882+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "incident_rca_workflow_swap",
+    "long_title": "Automating Production RCA Workflows (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Fixing Production Bugs 10x Faster with AI #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T14:00:46.098882+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_agent_framework_hype_vs_reality",
+    "long_title": "AI Agents: Framework Hype vs Reality (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop Chasing AI Agent Hype #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_140046/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": null,
+    "short_youtube_id": null,
+    "created_at": "2026-12-11T14:00:46.098882+00:00"
   }
 ]
