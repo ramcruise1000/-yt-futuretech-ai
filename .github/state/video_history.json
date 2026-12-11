@@ -1,0 +1,52 @@
+[
+  {
+    "slot": 1,
+    "topic_key": "news_to_impact_filter_dec2026",
+    "long_title": "Decoding the Latest Model Architecture Shift | FutureTech AI Pulse",
+    "short_title": "Decoding the Latest Model Architecture Shift | FutureTe #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_youtube_id": "iY9JhMLA8c8",
+    "short_youtube_id": "kuXuurPsuwI",
+    "created_at": "2026-12-11T06:44:30.793858+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_launch_evaluation_checklist",
+    "long_title": "3 Checks Before Adopting a New AI Tool | FutureTech AI Pulse",
+    "short_title": "3 Checks Before Adopting a New AI Tool | FutureTech AI  #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_youtube_id": "IvYXUrIYskU",
+    "short_youtube_id": "HTVZd1dp1QE",
+    "created_at": "2026-12-11T06:44:30.793858+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "understanding_agentic_loops",
+    "long_title": "Understanding Agentic Loops in AI Systems | FutureTech AI Pulse",
+    "short_title": "Understanding Agentic Loops in AI Systems | FutureTech  #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_youtube_id": "hHhjRc-8sbY",
+    "short_youtube_id": "VMN8rZVQFnY",
+    "created_at": "2026-12-11T06:44:30.793858+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "api_contract_workflow_swap",
+    "long_title": "API Contract Migration Workflow Swap | FutureTech AI Pulse",
+    "short_title": "API Contract Migration Workflow Swap | FutureTech AI Pu #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_youtube_id": "zXQfTJdftX8",
+    "short_youtube_id": "fLtuqD5K-Hs",
+    "created_at": "2026-12-11T06:44:30.793858+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "eval_frameworks_vs_vibes",
+    "long_title": "Moving From Vibes to Rigorous AI Evaluation | FutureTech AI Pulse",
+    "short_title": "Moving From Vibes to Rigorous AI Evaluation | FutureTec #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_youtube_id": "JJXXAb4QJgY",
+    "short_youtube_id": "Dw54tscf0Wg",
+    "created_at": "2026-12-11T06:44:30.793858+00:00"
+  }
+]
