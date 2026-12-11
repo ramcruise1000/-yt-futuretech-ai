@@ -438,5 +438,55 @@
     "long_youtube_id": null,
     "short_youtube_id": null,
     "created_at": "2026-12-11T15:13:46.836973+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "frontier_model_update_filter",
+    "long_title": "Decoding Frontier Model Updates: What Changed (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Release Filter #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-11T16:37:38.682338+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_rate_limit_degradation_failures",
+    "long_title": "Handling AI Rate Limit Degradation Failures (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Beating AI Rate Limit Failures #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-11T16:37:38.682338+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "context_window_compression",
+    "long_title": "Context Window Compression in Production (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Slash Context Costs #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-11T16:37:38.682338+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "prompt_optimization_workflow_swap",
+    "long_title": "Prompt Optimization Workflow Swap (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Prompt Optimization Workflow Swap #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-11T16:37:38.682338+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_benchmark_goodhart_law",
+    "long_title": "Beating Goodhart Law in AI Benchmarks (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Benchmark Hype vs Real Utility #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-11T16:37:38.682338+00:00"
   }
 ]
