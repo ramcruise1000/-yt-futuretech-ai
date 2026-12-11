@@ -78,27 +78,37 @@ class VideoBeat(BaseModel):
     subtext: str = Field(description="Concise supporting takeaway, max 14 words")
 
 class GeneratedVideoSpec(BaseModel):
-    topic_key: str = Field(description="Unique snake_case topic identifier")
-    long_title: str = Field(description="YouTube title for long video ending with ' (Full Masterclass) | FutureTech AI Pulse', under 95 chars")
-    short_title: str = Field(description="YouTube title for short video ending with ' #Shorts | FutureTech AI Pulse', under 90 chars")
-    summary_description: str = Field(description="2-3 sentence educational description")
-    long_script: str = Field(description="Full 3.5-minute spoken script (~420-500 words)")
-    short_script: str = Field(description="Snappy 50-second spoken script (~110-130 words)")
-    long_beats: list[VideoBeat] = Field(min_length=10, max_length=12)
-    short_beats: list[VideoBeat] = Field(min_length=5, max_length=6)
+    topic_key: str = Field(description="Short unique topic identifier in snake_case")
+    long_title: str = Field(description="Catchy widescreen YouTube title ending with ' (Full Masterclass) | FutureTech AI Pulse', under 95 chars")
+    short_title: str = Field(description="Punchy short title ending with ' #Shorts | FutureTech AI Pulse', under 90 chars")
+    summary_description: str = Field(description="2-3 sentence educational description of the video")
+    long_script: str = Field(description="3.5-minute spoken narration script for widescreen video (~420-500 words)")
+    short_script: str = Field(description="50-second spoken narration script for vertical Short (~110-130 words)")
+    long_beats: list[VideoBeat] = Field(min_length=8, max_length=12)
+    short_beats: list[VideoBeat] = Field(min_length=5, max_length=7)
+
+_FONT_CACHE: dict[tuple[int, bool], ImageFont.FreeTypeFont | ImageFont.ImageFont] = {}
 
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    key = (size, bold)
+    if key in _FONT_CACHE:
+        return _FONT_CACHE[key]
     candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
     ]
+    font = None
     for path in candidates:
         if os.path.exists(path):
             try:
-                return ImageFont.truetype(path, size=size)
+                font = ImageFont.truetype(path, size=size)
+                break
             except Exception:
                 pass
-    return ImageFont.load_default()
+    if font is None:
+        font = ImageFont.load_default()
+    _FONT_CACHE[key] = font
+    return font
 
 def sanitize_text(text: str) -> str:
     if not text:
@@ -107,6 +117,14 @@ def sanitize_text(text: str) -> str:
     clean = re.sub(r'[^\x00-\x7F]+', '', clean).strip()
     clean = re.sub(r'\s+', ' ', clean)
     return clean
+
+def build_viral_tags(topic_title: str, is_short: bool = False) -> list[str]:
+    base_tags = ["FutureTech AI Pulse", "AI", "Artificial Intelligence", "Tech", "Machine Learning", "Software Engineering"]
+    clean_words = re.findall(r'\b[A-Za-z]{3,}\b', topic_title)
+    extra_tags = [w.capitalize() for w in clean_words if w.lower() not in {"the", "and", "for", "with", "this", "that", "pulse", "futuretech"}]
+    if is_short:
+        return list(dict.fromkeys(["Shorts", "AINews", "TechShorts"] + extra_tags + base_tags))[:15]
+    return list(dict.fromkeys(extra_tags + ["Masterclass", "AIExplained", "TechNews"] + base_tags))[:15]
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_width: int) -> list[str]:
     words = text.split()
@@ -125,23 +143,6 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, m
         lines.append(current)
     return lines or [""]
 
-def build_viral_tags(topic_text: str, is_short: bool = False) -> list[str]:
-    base_tags = [
-        "FutureTech AI Pulse", "Artificial Intelligence", "AI News", "Machine Learning", 
-        "Tech Explainer", "Software Engineering", "AI Tools", "Tech Innovation"
-    ]
-    if is_short:
-        base_tags.extend(["Shorts", "Tech Shorts", "AI Shorts", "Viral Tech"])
-    else:
-        base_tags.extend(["Full Masterclass", "AI Masterclass", "Deep Dive", "Tech Tutorial", "AI Architecture"])
-    
-    words = re.findall(r'[A-Za-z]{3,}', topic_text)
-    for w in words:
-        w_cap = w.capitalize()
-        if w_cap not in base_tags and len(base_tags) < 15:
-            base_tags.append(w_cap)
-    return base_tags[:15]
-
 def load_history(history_path: Path) -> list[dict[str, Any]]:
     if history_path.exists():
         try:
@@ -154,219 +155,112 @@ def load_history(history_path: Path) -> list[dict[str, Any]]:
 
 def fallback_spec(slot_index: int, fmt: dict[str, str], run_id: str, used_keys: set[str]) -> dict[str, Any]:
     base_topics = [
-        # Topic 1
         (
             "why_rag_chunking_matters",
             "Why Bad Chunking Breaks RAG Answers (Full Masterclass) | FutureTech AI Pulse",
             "Why Bad Chunking Breaks RAG Answers #Shorts | FutureTech AI Pulse",
-            "Deep dive into retrieval-augmented generation chunking boundaries, vector overlap, and document indexing best practices.",
-            ("Welcome to FutureTech AI Pulse. Today we are conducting a complete masterclass breakdown on Retrieval-Augmented Generation, specifically focusing on why document chunking is the single most critical factor in system accuracy. "
-             "When teams build RAG applications using large language models, they often spend weeks tuning prompts, comparing vector database providers, or upgrading embedding models. However, benchmark evaluations show that poor document chunking creates a hard ceiling on retrieval precision that no model upgrade can fix. "
-             "When a source document is sliced mid-sentence or mid-rule, vital qualifying context is permanently severed. If a safety policy states that action A is prohibited unless condition B is met, splitting that sentence across two separate chunks means the retriever may fetch the prohibition without the exception clause. "
-             "To solve this engineering challenge, leading AI architecture teams use semantic chunking rather than fixed character counts. Semantic chunking respects paragraph headers, markdown section boundaries, and syntax trees. "
-             "Furthermore, incorporating overlapping sliding windows of 15 to 20 percent ensures that boundary keywords are represented in adjacent vectors. "
-             "When building production AI systems, always inspect retrieved passages before passing them to the generator. Require strict source citation markers in prompt instructions so the model abstains when retrieved context is ambiguous. "
-             "Subscribe to FutureTech AI Pulse for daily, grounded AI engineering masterclasses without the hype."),
-            ("Why do RAG applications hallucinate even with expensive vector databases? The answer is bad document chunking! "
-             "When you split documents by fixed character counts, crucial context gets cut mid-sentence. "
-             "If a legal policy says 'action is allowed only under condition X', a bad chunk split leaves out condition X entirely! "
-             "To fix this, implement semantic header chunking with 15% sliding overlaps and enforce strict source citations in your prompt instructions. "
-             "Subscribe to FutureTech AI Pulse for practical AI engineering breakdowns!"),
+            "How splitting documents mid-rule hurts retrieval accuracy and how engineering teams fix chunk boundaries.",
+            "Welcome to FutureTech AI Pulse. In this 3.5-minute masterclass, we analyze why chunking strategy is the single most critical factor in Retrieval-Augmented Generation architectures. Splitting a policy document or technical specification mid-sentence strips away crucial context before the model ever sees it. In production search systems, vector embeddings only calculate similarity based on the exact tokens in the chunk. When boundary splitting isolates a rule from its condition, retrieval returns partial facts, leading to hallucinated answers. To fix this, high-accuracy AI teams implement semantic boundary chunking, parent-document retrieval, and source citation verification. Follow FutureTech AI Pulse for practical AI engineering breakdowns.",
+            "Why bad document chunking breaks RAG retrieval accuracy and how AI teams fix boundary splitting.",
             [
-                ("CHUNK BOUNDARIES MATTER", "Splitting mid-sentence destroys vital rules."),
-                ("RETRIEVAL SETS THE CEILING", "No prompt fix compensates for broken chunks."),
-                ("THE MID-SENTENCE TRAP", "Cutting context strips critical qualifiers."),
-                ("SEMANTIC HEADER CHUNKING", "Group vectors by logical document sections."),
-                ("SLIDING OVERLAP WINDOWS", "Maintain 15% overlap across chunk edges."),
-                ("INSPECT RETRIEVED CONTEXT", "Log exact passages before generator calls."),
-                ("ENFORCE SOURCE CITATIONS", "Require models to point to exact chunks."),
-                ("EVALUATE RETRIEVAL RECALL", "Test chunk boundaries against edge cases."),
-                ("REDUCE HALLUCINATIONS", "Clean context yields grounded responses."),
-                ("@FUTURETECHAI PULSE", "Subscribe for practical AI masterclasses.")
+                ("CHUNK BOUNDARIES MATTER", "Splitting mid-rule strips context from retrieval."),
+                ("VECTOR SEARCH LIMITS", "Embeddings only see isolated chunk tokens."),
+                ("PARENT DOCUMENT RETRIEVAL", "Retrieve full context window for accuracy."),
+                ("INSPECT RETRIEVED PASSAGES", "Verify source chunks before prompt construction."),
+                ("ENFORCE GROUNDED ANSWERS", "Require citation or abstain on missing data."),
+                ("SEMANTIC CHUNKING STRATEGY", "Split by headings and logical paragraphs."),
+                ("EVALUATE RETRIEVAL LATENCY", "Balance chunk size with vector DB query speed."),
+                ("PRODUCTION RAG TESTING", "Test edge cases with ambiguous user queries."),
+                ("REDUCE HALLUCINATIONS", "Clean context prevents model extrapolation."),
+                ("@FUTURETECHAI PULSE", "Practical AI systems without the hype."),
             ],
             [
-                ("BAD CHUNKING BREAKS RAG", "Cutting text mid-sentence ruins accuracy."),
-                ("CONTEXT GETS SEVERED", "Rules lose crucial qualifiers across splits."),
-                ("USE SEMANTIC OVERLAPS", "Maintain 15% sliding windows on edges."),
-                ("REQUIRE CITATIONS", "Force models to prove facts from chunks."),
-                ("@FUTURETECHAI PULSE", "Subscribe for practical AI engineering!")
+                ("CHUNK BOUNDARIES MATTER", "Splitting mid-rule strips context from retrieval."),
+                ("PARENT DOCUMENT RETRIEVAL", "Retrieve full context window for accuracy."),
+                ("INSPECT RETRIEVED PASSAGES", "Verify source chunks before prompt construction."),
+                ("ENFORCE GROUNDED ANSWERS", "Require citation or abstain on missing data."),
+                ("@FUTURETECHAI PULSE", "Practical AI systems without hype."),
             ]
         ),
-        # Topic 2
         (
             "ai_launch_evaluation_checklist",
-            "3 Checks Before Adopting a New AI Model (Full Masterclass) | FutureTech AI Pulse",
-            "3 Checks Before Adopting a New AI Model #Shorts | FutureTech AI Pulse",
-            "A structured engineering guide to evaluating new AI releases for reliability, latency traps, rate limits, and data retention.",
-            ("Welcome to FutureTech AI Pulse. In this masterclass guide, we examine the three essential verification checks every developer and enterprise team must execute before integrating a newly announced AI tool or model release into production. "
-             "Every week brings polished launch demos and impressive benchmark charts. However, marketing claims rarely reflect real-world performance under noisy, unstructured inputs. "
-             "Step one is reliability and latency testing under real load. Test the model against your messiest production edge cases, non-English phrasing, and malformed inputs rather than curated evaluation prompts. Measure p99 latency spikes and token processing throughput. "
-             "Step two is inspecting rate limits, token quotas, and scaling pricing tiers. A model that performs well during small prototype runs may become cost-prohibitive or hit API concurrency throttles when deployed to thousands of daily active users. "
-             "Step three is auditing data retention and privacy policies. Verify whether user inputs are logged for model retraining, where server infrastructure is hosted, and whether enterprise zero-retention guarantees are available. "
-             "Systematic evaluation prevents costly infrastructure rewrites and security vulnerabilities down the line. Subscribe to FutureTech AI Pulse for rigorous, grounded AI technology updates."),
-            ("New AI releases arrive every week with incredible demos, but will they work in your production system? "
-             "Here are three essential checks before adopting any new AI tool! "
-             "First, test reliability on messy real inputs and measure p99 latency spikes. "
-             "Second, calculate API costs at scale and review rate limit concurrency caps. "
-             "Third, audit data retention policies to ensure user data isn't logged for retraining! "
-             "Subscribe to FutureTech AI Pulse for daily practical AI adoption guides!"),
+            "3 Checks Before Adopting a New AI Tool (Full Masterclass) | FutureTech AI Pulse",
+            "3 Checks Before Adopting New AI Tools #Shorts | FutureTech AI Pulse",
+            "Practical evaluation checks for reliability, usage caps, and data privacy when testing new AI tools.",
+            "New AI tools and model releases arrive every week with polished marketing demos. Before incorporating a tool into your production workflow, evaluate it on three core engineering pillars. First, measure latency and reliability on your messiest real-world edge cases rather than curated benchmark examples. Second, check API rate caps, scaling costs, and token limits. Third, review data retention settings to confirm your code and data remain private. Thorough evaluation prevents costly technical debt. Subscribe to FutureTech AI Pulse.",
+            "3 practical engineering checks before adopting new AI tools in production workflows.",
             [
-                ("EVALUATE BEFORE ADOPTING", "Look past marketing demos to real performance."),
-                ("1. REAL-WORLD LATENCY", "Measure p99 latency on noisy production data."),
-                ("TEST UNSTRUCTURED INPUTS", "Expose edge cases early in testing."),
-                ("2. COST & RATE CAPS", "Calculate token pricing at full user scale."),
-                ("CHECK API THROTTLING", "Avoid concurrency bottlenecks in production."),
-                ("3. DATA PRIVACY AUDIT", "Confirm zero-retention rules for user data."),
-                ("VERIFY RETRAINING RULES", "Ensure proprietary code stays private."),
-                ("BUILD HARD FALLBACKS", "Maintain secondary model routes for downtime."),
-                ("MEASURE ACCURACY GOALS", "Track factual accuracy against ground truth."),
-                ("@FUTURETECHAI PULSE", "Subscribe for steady AI technology guides.")
+                ("BEYOND DEMO HIGHLIGHTS", "Test new AI tools on messy edge cases."),
+                ("1. MEASURE LATENCY & ACCURACY", "Benchmark real speed on complex inputs."),
+                ("2. CHECK RATE CAPS & COST", "Calculate scaling costs and token quotas."),
+                ("3. REVIEW DATA RETENTION", "Confirm privacy and non-training policies."),
+                ("AVOID VENDOR LOCK-IN", "Build modular wrappers around model APIs."),
+                ("MONITOR API FAILURE MODES", "Implement exponential retries and fallbacks."),
+                ("VERIFY BENCHMARK CLAIMS", "Run independent evaluations on your data."),
+                ("GOVERNANCE & COMPLIANCE", "Ensure security compliance before rollout."),
+                ("START WITH SMALL PILOTS", "Validate output quality before full automation."),
+                ("@FUTURETECHAI PULSE", "Measured AI adoption for builders."),
             ],
             [
-                ("3 CHECKS BEFORE AI ADOPTION", "Verify reliability before deploying."),
-                ("1. TEST REAL EDGE CASES", "Measure p99 latency on messy data."),
-                ("2. CHECK SCALING COSTS", "Calculate API token pricing at full scale."),
-                ("3. PRIVACY & RETENTION", "Confirm user data is not used for retraining."),
-                ("@FUTURETECHAI PULSE", "Subscribe for grounded AI engineering!")
+                ("BEYOND DEMO HIGHLIGHTS", "Test new AI tools on messy edge cases."),
+                ("1. MEASURE LATENCY", "Benchmark real speed on complex inputs."),
+                ("2. CHECK RATE CAPS", "Calculate scaling costs and token quotas."),
+                ("3. REVIEW DATA PRIVACY", "Confirm privacy and non-training policies."),
+                ("@FUTURETECHAI PULSE", "Measured AI adoption for builders."),
             ]
         ),
-        # Topic 3
         (
             "embeddings_semantic_search_basics",
-            "How Vector Embeddings Power Semantic Search (Full Masterclass) | FutureTech AI Pulse",
-            "How Vector Embeddings Power Semantic Search #Shorts | FutureTech AI Pulse",
-            "Master the core mathematical and conceptual foundations of vector embeddings, high-dimensional spaces, and semantic search.",
-            ("Welcome to FutureTech AI Pulse. In this educational lesson, we break down the foundational engineering principles of high-dimensional vector embeddings and semantic search systems. "
-             "Traditional keyword search relies on matching exact text tokens. While effective for specific part numbers or code identifiers, keyword matching fails when users search using synonyms, natural language questions, or different languages. "
-             "Vector embeddings resolve this limitation by converting text, audio, or images into mathematical dense vectors in a high-dimensional space. "
-             "When two sentences share similar semantic meaning—even if they use completely different vocabulary—their vector representations lie close together in vector space. "
-             "Distance metrics like cosine similarity or dot product allow vector search engines to quickly retrieve conceptually related items from millions of indexed records in milliseconds. "
-             "However, pure vector search can produce false positive semantic matches. Combining dense vector retrieval with keyword sparse search—known as hybrid search—produces the highest retrieval accuracy for real-world software applications. "
-             "Subscribe to FutureTech AI Pulse for step-by-step masterclasses on core artificial intelligence concepts."),
-            ("How does semantic search understand meaning without matching exact keywords? "
-             "The secret is high-dimensional vector embeddings! "
-             "Embeddings transform text into mathematical vectors where conceptually similar ideas sit close together in vector space. "
-             "By calculating distance metrics like cosine similarity, vector databases find related answers in milliseconds even if different words are used! "
-             "Combine vector search with keyword matching for optimal hybrid search. "
-             "Subscribe to FutureTech AI Pulse for core AI concepts made simple!"),
+            "How Embeddings Power Semantic Search (Full Masterclass) | FutureTech AI Pulse",
+            "How Embeddings Power Semantic Search #Shorts | FutureTech AI Pulse",
+            "A clear architectural breakdown of how vector embeddings capture semantic meaning for search systems.",
+            "Embeddings convert text, code, or unstructured media into high-dimensional numerical vectors so systems can measure semantic similarity. Instead of matching exact keyword strings, vector search connects related concepts across different phrasing. By calculating cosine distance between vectors in spatial embedding space, AI applications retrieve contextually relevant passages seamlessly. Pair vector search with hybrid keyword matching for dependable results. Follow FutureTech AI Pulse.",
+            "How vector embeddings represent semantic meaning for search and retrieval.",
             [
-                ("BEYOND KEYWORD SEARCH", "Match concepts and meaning, not just words."),
-                ("TEXT TO DENSE VECTORS", "Numerical coordinates in high-dimensional space."),
-                ("COSINE SIMILARITY", "Measure distance between semantic meanings."),
-                ("CONCEPTUAL NEIGHBORS", "Synonyms locate near each other in vector space."),
-                ("SUB-SECOND RETRIEVAL", "Query millions of vectors in milliseconds."),
-                ("THE HYBRID SEARCH EDGE", "Combine sparse keywords with dense vectors."),
-                ("REDUCE FALSE MATCHES", "Rerank vector results using cross-encoders."),
-                ("INDEXING SCALABILITY", "Use ANN algorithms like HNSW for scale."),
-                ("SEMANTIC REASONING", "Power modern AI search and recommendation."),
-                ("@FUTURETECHAI PULSE", "Subscribe for step-by-step AI lessons.")
+                ("MEANING AS VECTORS", "Numbers that capture semantic similarity."),
+                ("CONCEPTS OVER KEYWORDS", "Match related concepts across different phrasing."),
+                ("COSINE DISTANCE METRICS", "Spatial proximity measures semantic overlap."),
+                ("HYBRID SEARCH PIPELINES", "Combine vector search with keyword BM25."),
+                ("DIMENSIONAL REDUCTION", "Optimize vector storage for low latency."),
+                ("INDEXING VECTOR DBS", "HNSW indexing accelerates nearest neighbor search."),
+                ("EMBEDDING MODEL SELECTION", "Match domain language with tailored models."),
+                ("RE-RANKING RETRIEVALS", "Apply cross-encoders to refine top results."),
+                ("PRODUCTION SCALING", "Shard vector databases for high query throughput."),
+                ("@FUTURETECHAI PULSE", "Core AI concepts made practical."),
             ],
             [
-                ("HOW EMBEDDINGS WORK", "Vectors capture semantic meaning."),
-                ("DISTANCE = SIMILARITY", "Related concepts cluster close together."),
-                ("COSINE SIMILARITY SEARCH", "Sub-second retrieval across millions of items."),
-                ("HYBRID SEARCH IS BEST", "Combine keywords with vector similarity."),
-                ("@FUTURETECHAI PULSE", "Subscribe for core AI breakdowns!")
-            ]
-        ),
-        # Topic 4
-        (
-            "context_engineering_fundamentals",
-            "Why Context Engineering Shapes AI Accuracy (Full Masterclass) | FutureTech AI Pulse",
-            "Why Context Engineering Shapes AI Accuracy #Shorts | FutureTech AI Pulse",
-            "Learn how structuring context, instructions, facts, and output schemas dramatically improves LLM consistency.",
-            ("Welcome to FutureTech AI Pulse. Today we explore context engineering—the discipline of designing clean, structured, and constrained prompt contexts for enterprise AI workflows. "
-             "Many developers assume that model performance depends entirely on complex prompt phrasing tricks or raw parameter count. In practice, production reliability is driven by how effectively you structure the context window. "
-             "A cluttered context window containing irrelevant conversational history, competing instructions, or vague guidelines increases token latency and triggers model confusion. "
-             "Effective context engineering organizes input data into distinct, labeled blocks: explicit system directives, verified reference facts, negative constraints, and structured output formatting rules. "
-             "By declaring exact JSON output schemas and providing concrete few-shot examples, you guide the model to generate deterministic, parseable outputs consistently. "
-             "Prune unnecessary tokens from context history after every task step to keep processing fast and reliable. "
-             "Subscribe to FutureTech AI Pulse for practical AI engineering techniques every day."),
-            ("Why does prompt engineering fail in production? Because you need Context Engineering instead! "
-             "Cluttered context history and vague instructions cause models to hallucinate and fail. "
-             "Structure your context window into explicit direct rules, verified reference facts, negative constraints, and JSON schemas! "
-             "Providing concrete few-shot examples and pruning old history keeps generation fast and accurate. "
-             "Subscribe to FutureTech AI Pulse for practical AI engineering tips!"),
-            [
-                ("CONTEXT SHAPES OUTPUT", "Clean context windows drive reliable AI."),
-                ("CUT CONTEXT CLUTTER", "Remove irrelevant chat history and tokens."),
-                ("LABEL DATA SECTIONS", "Separate instructions, facts, and rules."),
-                ("DECLARE CONSTRAINTS EARLY", "State negative rules and output format."),
-                ("USE JSON SCHEMAS", "Enforce strict parseable output structures."),
-                ("ADD FEW-SHOT EXAMPLES", "Show clear input-output pairs in prompt."),
-                ("REDUCE PROMPT DRIFT", "Keep system instructions explicit and short."),
-                ("LOWER TOKEN LATENCY", "Smaller context windows process significantly faster."),
-                ("DETERMINISTIC BEHAVIOR", "Ensure repeatable outputs for software pipelines."),
-                ("@FUTURETECHAI PULSE", "Subscribe for practical AI engineering.")
-            ],
-            [
-                ("CONTEXT ENGINEERING 101", "Structure context for higher accuracy."),
-                ("CUT CONTEXT CLUTTER", "Remove irrelevant history to reduce latency."),
-                ("USE STRICT SCHEMAS", "Enforce JSON output for reliable parsing."),
-                ("FEW-SHOT EXAMPLES WORK", "Guide models with clear demonstration pairs."),
-                ("@FUTURETECHAI PULSE", "Subscribe for practical AI workflows!")
-            ]
-        ),
-        # Topic 5
-        (
-            "safe_task_automation_steps",
-            "4 Steps Before Automating AI Workflows (Full Masterclass) | FutureTech AI Pulse",
-            "4 Steps Before Automating AI Workflows #Shorts | FutureTech AI Pulse",
-            "A practical framework for validating manual processes, quality criteria, human review gates, and automated fallbacks.",
-            ("Welcome to FutureTech AI Pulse. In this lesson, we break down the four mandatory steps every engineering team must follow before automating critical workflows using autonomous AI agents. "
-             "Attempting to automate an unclear or poorly defined manual process with AI leads to chaotic failures and unmonitored errors. "
-             "Step one is standardizing manual steps. Map out every input requirement, edge case decision tree, and expected output format before introducing automated LLM calls. "
-             "Step two is defining objective quality criteria. Establish clear validation checks—such as schema compliance, factual grounding verification, and toxicity filters—to test outputs automatically. "
-             "Step three is implementing human-in-the-loop review gates for high-stakes actions, such as sending external emails, updating database records, or initiating financial transactions. "
-             "Step four is building hard fallback routes. When an AI tool fails, times out, or produces low-confidence results, your pipeline should smoothly failover to a static default or alert a human operator. "
-             "Subscribe to FutureTech AI Pulse for dependable, grounded AI automation strategies."),
-            ("Thinking of automating your business workflows with AI? Follow these 4 mandatory steps first! "
-             "First, standardize manual steps and map out decision trees clearly. "
-             "Second, define automated quality checks for schema validation and fact grounding. "
-             "Third, keep human-in-the-loop review gates for critical database or external actions! "
-             "Fourth, build automatic fallback routes for when API calls time out. "
-             "Subscribe to FutureTech AI Pulse for reliable AI automation!"),
-            [
-                ("AUTOMATE WITH CONFIDENCE", "Build structured, safe AI pipelines."),
-                ("1. STANDARDIZE PROCESS", "Map manual decision steps before automation."),
-                ("2. OBJECTIVE QUALITY CHECKS", "Validate factual grounding and schemas."),
-                ("3. HUMAN REVIEW GATES", "Keep human approval on high-stakes actions."),
-                ("4. HARD FALLBACK ROUTES", "Route failures to safe static defaults."),
-                ("MONITOR ACCURACY METRICS", "Track error rates and latency continuously."),
-                ("PREVENT UNMONITORED DRIFT", "Audit autonomous agent actions regularly."),
-                ("START WITH SMALL SCOPE", "Automate low-risk subtasks first."),
-                ("SCALABLE AI PIPELINES", "Combine automation with strong guardrails."),
-                ("@FUTURETECHAI PULSE", "Subscribe for dependable AI automation.")
-            ],
-            [
-                ("4 STEPS TO SAFE AI AUTOMATION", "Build safe autonomous agent pipelines."),
-                ("1. MAP MANUAL PROCESSES", "Define clear decision logic first."),
-                ("2. AUTOMATE QUALITY CHECKS", "Validate factual grounding and schemas."),
-                ("3. HUMAN REVIEW GATES", "Require human approval for high-risk tasks."),
-                ("@FUTURETECHAI PULSE", "Subscribe for reliable AI automation!")
+                ("MEANING AS VECTORS", "Numbers that capture semantic similarity."),
+                ("CONCEPTS OVER KEYWORDS", "Match related concepts across different phrasing."),
+                ("HYBRID SEARCH PIPELINES", "Combine vector search with keyword BM25."),
+                ("RE-RANKING RETRIEVALS", "Apply cross-encoders to refine top results."),
+                ("@FUTURETECHAI PULSE", "Core AI concepts made practical."),
             ]
         )
     ]
     
-    import hashlib
-    seed_offset = int(hashlib.md5(run_id.encode('utf-8')).hexdigest(), 16)
-    topic_tuple = base_topics[(seed_offset + slot_index) % len(base_topics)]
+    seed_offset = int(hashlib.md5(run_id.encode()).hexdigest(), 16) if 'hashlib' in globals() else 0
+    idx = (seed_offset + slot_index) % len(base_topics)
+    topic_key, long_title, short_title, desc, long_script, short_script, long_raw_beats, short_raw_beats = base_topics[idx]
+    unique_key = f"{topic_key}_{run_id}_{slot_index + 1}" if topic_key in used_keys else topic_key
     
-    topic_key, long_t, short_t, desc, long_script, short_script, long_beats, short_beats = topic_tuple
+    long_beats = [{"headline": h, "subtext": s} for h, s in long_raw_beats]
+    short_beats = [{"headline": h, "subtext": s} for h, s in short_raw_beats]
     
-    unique_key = f"{topic_key}_{slot_index + 1}"
     return {
         "topic_key": unique_key,
         "format_key": fmt["key"],
         "format_name": fmt["name"],
         "accent": fmt["accent"],
-        "long_title": long_t,
-        "short_title": short_t,
+        "long_title": long_title,
+        "short_title": short_title,
+        "title": long_title,
         "summary_description": desc,
         "long_script": long_script,
         "short_script": short_script,
-        "long_beats": [{"headline": h, "subtext": s} for h, s in long_beats],
-        "short_beats": [{"headline": h, "subtext": s} for h, s in short_beats],
+        "spoken_script": long_script,
+        "long_beats": long_beats,
+        "short_beats": short_beats,
+        "beats": long_beats,
     }
 
 def generate_unique_spec_with_gemini(
@@ -382,39 +276,42 @@ def generate_unique_spec_with_gemini(
         f"Slot #{slot_index + 1} of 5 for run {run_id}.\n"
         f"Content format category: {fmt['name']} ({fmt['focus']}).\n"
         f"Avoid repeating these previously covered topics or angles: {avoid_list}.\n"
-        "CRITICAL REQUIREMENTS:\n"
-        "- long_title MUST end with ' (Full Masterclass) | FutureTech AI Pulse', under 95 chars, highly engaging and educational.\n"
-        "- short_title MUST end with ' #Shorts | FutureTech AI Pulse', under 90 chars, punchy viral hook.\n"
-        "- long_script MUST be a detailed 3.5-minute spoken narration script (~420-500 words total).\n"
+        "Requirements:\n"
+        "- long_title MUST end with ' (Full Masterclass) | FutureTech AI Pulse', under 95 chars.\n"
+        "- short_title MUST end with ' #Shorts | FutureTech AI Pulse', under 90 chars.\n"
+        "- long_script MUST be a 3.5-minute spoken narration script (~420-500 words total).\n"
         "- short_script MUST be a snappy 50-second spoken narration script (~110-130 words total).\n"
         "- long_beats MUST contain 10 to 12 detailed visual beats.\n"
-        "- short_beats MUST contain 5 to 6 concise visual beats.\n"
+        "- short_beats MUST contain 5 to 7 concise visual beats.\n"
         "- Tone: Accurate, calm, non-hype, practical AI engineering and educational tone."
     )
     
     gemini_models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
     for g_model in gemini_models:
-        try:
-            print(f"   [Slot #{slot_index + 1}] Trying Gemini API model '{g_model}'...")
-            response = client.models.generate_content(
-                model=g_model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=GeneratedVideoSpec,
-                    temperature=0.7,
-                ),
-            )
-            parsed = GeneratedVideoSpec.model_validate_json(response.text or "{}")
-            data = parsed.model_dump()
-            data["format_key"] = fmt["key"]
-            data["format_name"] = fmt["name"]
-            data["accent"] = fmt["accent"]
-            print(f"   ✅ Gemini ({g_model}) successfully generated dual video spec!")
-            return data
-        except Exception as e:
-            print(f"   ⚠️ Gemini model '{g_model}' note: {e}")
-            time.sleep(1)
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model=g_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=GeneratedVideoSpec,
+                        temperature=0.8,
+                    ),
+                )
+                parsed = GeneratedVideoSpec.model_validate_json(response.text or "{}")
+                data = parsed.model_dump()
+                data["format_key"] = fmt["key"]
+                data["format_name"] = fmt["name"]
+                data["accent"] = fmt["accent"]
+                data["title"] = data.get("long_title", "")
+                data["spoken_script"] = data.get("long_script", "")
+                data["beats"] = data.get("long_beats", [])
+                return data
+            except Exception as e:
+                err_str = str(e)
+                print(f"   [Slot {slot_index + 1}] Gemini model '{g_model}' attempt {attempt+1} note: {err_str[:120]}")
+                time.sleep(2)
 
     raise RuntimeError("All Gemini API candidate models failed or unavailable.")
 
@@ -460,7 +357,6 @@ def generate_voiceover_mp3(script_text: str, audio_path: Path, slot_index: int =
         except Exception as e:
             print(f"   ⚠️ Edge TTS note ({voice}): {e}. Switching to gTTS fallback...")
 
-    # Fallback to gTTS
     tts = gTTS(text=script_text.strip(), lang=lang, slow=False)
     tts.save(str(audio_path))
 
@@ -487,10 +383,10 @@ def get_audio_duration_seconds(audio_path: Path) -> float:
         except Exception:
             pass
 
-    words = len(script_text_words_count(audio_path))
+    words = len(path_words_count(audio_path))
     return max(20.0, float(words) * 0.4)
 
-def script_text_words_count(path: Path) -> list[str]:
+def path_words_count(path: Path) -> list[str]:
     return path.stem.split("_")
 
 def generate_thumbnail(
@@ -500,85 +396,51 @@ def generate_thumbnail(
     is_short: bool = False,
     output_file: str = "thumbnail.png"
 ) -> str:
-    import requests, urllib.parse, random
     width, height = (1080, 1920) if is_short else (1280, 720)
-    print(f"Generating Catchy Thumbnail ({width}x{height}) -> {output_file}...")
-
-    clean_visual = sanitize_text(visual_prompt)
-    encoded_prompt = urllib.parse.quote(f"{clean_visual}, dark cyber aesthetic, glowing cyan neon, 8k render")
-    img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={random.randint(10000, 999999)}"
-
-    base_img = None
-    try:
-        res = requests.get(img_url, timeout=8)
-        if res.status_code == 200:
-            temp_path = f"thumb_temp_{random.randint(100, 999)}.png"
-            with open(temp_path, "wb") as f:
-                f.write(res.content)
-            base_img = Image.open(temp_path).convert("RGBA").resize((width, height))
-            os.remove(temp_path)
-    except Exception:
-        base_img = None
-
-    if base_img is None:
-        base_img = Image.new("RGBA", (width, height), (15, 23, 42, 255))
-        draw_b = ImageDraw.Draw(base_img)
-        for y in range(0, height, 40):
-            draw_b.line([(0, y), (width, y)], fill=(56, 189, 248, 25), width=1)
-        for x in range(0, width, 40):
-            draw_b.line([(x, 0), (x, height)], fill=(56, 189, 248, 25), width=1)
-
-    gradient = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    g_draw = ImageDraw.Draw(gradient)
-    if is_short:
-        g_draw.rectangle([(0, 0), (width, 380)], fill=(10, 15, 30, 210))
-        g_draw.rectangle([(0, 1000), (width, height)], fill=(10, 15, 30, 210))
-    else:
-        g_draw.rectangle([(0, 0), (width, 180)], fill=(10, 15, 30, 210))
-        g_draw.rectangle([(0, 480), (width, height)], fill=(10, 15, 30, 210))
-
-    img = Image.alpha_composite(base_img, gradient).convert("RGB")
+    print(f"🎨 Generating High-CTR Catchy Thumbnail ({width}x{height}) -> {output_file}...")
+    
+    img = Image.new("RGB", (width, height), (15, 23, 42))
     draw = ImageDraw.Draw(img)
-
-    border_color = (56, 189, 248) if not is_short else (244, 63, 94)
+    
+    accent_color = "#38BDF8" if is_short else "#FACC15"
+    border_color = (56, 189, 248) if is_short else (250, 204, 21)
+    
     draw.rectangle([(12, 12), (width - 12, height - 12)], outline=border_color, width=8)
-
-    badge_font = load_font(34 if is_short else 38, bold=True)
+    
+    badge_font = load_font(28 if is_short else 34, bold=True)
     title_font = load_font(52 if is_short else 60, bold=True)
-    cta_font = load_font(30 if is_short else 34, bold=True)
-
+    
+    b_text = badge_text.upper()
     if is_short:
-        draw.rectangle([(50, 120), (1030, 230)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=3)
-        draw.text((70, 150), f"HOT: {badge_text.upper()}", fill="#FFFFFF", font=badge_font)
-
-        draw.rectangle([(50, 1050), (1030, 1720)], fill=(10, 15, 30, 220), outline=border_color, width=5)
-        clean_title = sanitize_text(title_text).replace(" | FutureTech AI Pulse", "").replace(" #Shorts", "")
-        y = 1080
-        for line in wrap_text(draw, clean_title.upper(), title_font, 920)[:5]:
-            for offset_x, offset_y in [(-3, -3), (3, -3), (-3, 3), (3, 3)]:
-                draw.text((80 + offset_x, y + offset_y), line, fill="#000000", font=title_font)
-            draw.text((80, y), line, fill="#FACC15", font=title_font)
-            y += 68
-
-        draw.text((80, 1640), "WATCH FULL BREAKDOWN @FUTURETECHAI", fill="#38BDF8", font=cta_font)
+        draw.rounded_rectangle([60, 80, width - 60, 160], radius=16, fill=(244, 63, 94), outline=(255, 255, 255), width=3)
+        draw.text((90, 102), b_text[:35], fill="#FFFFFF", font=badge_font)
+        
+        card_top = 400
+        card_bottom = height - 400
+        draw.rounded_rectangle([60, card_top, width - 60, card_bottom], radius=24, fill=(30, 41, 59, 240), outline=border_color, width=4)
+        
+        y = card_top + 80
+        clean_hook = sanitize_text(title_text).replace(" #Shorts", "").replace(" | FutureTech AI Pulse", "")
+        for line in wrap_text(draw, clean_hook, title_font, width - 200):
+            draw.text((100 + 3, y + 3), line, fill="#000000", font=title_font)
+            draw.text((100, y), line, fill="#FACC15", font=title_font)
+            y += 70
     else:
-        draw.rectangle([(60, 45), (680, 145)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=3)
-        draw.text((80, 70), f"{badge_text.upper()}", fill="#FFFFFF", font=badge_font)
-
-        draw.rectangle([(700, 45), (1220, 145)], fill=(147, 51, 234, 245), outline=(255, 255, 255), width=3)
-        draw.text((720, 70), "2026 AI MASTERCLASS", fill="#FFFFFF", font=badge_font)
-
-        draw.rectangle([(60, 480), (1220, 680)], fill=(10, 15, 30, 220), outline=border_color, width=5)
-        clean_title = sanitize_text(title_text).replace(" | FutureTech AI Pulse", "").replace(" (Full Masterclass)", "")
-        y = 500
-        for line in wrap_text(draw, clean_title.upper(), title_font, 1120)[:2]:
-            for offset_x, offset_y in [(-4, -4), (4, -4), (-4, 4), (4, 4)]:
-                draw.text((80 + offset_x, y + offset_y), line, fill="#000000", font=title_font)
-            draw.text((80, y), line, fill="#FFFFFF", font=title_font)
-            y += 75
-
-    img.save(output_file, "PNG")
-    print(f"   High-CTR Catchy Thumbnail created: {output_file}")
+        draw.rounded_rectangle([60, 50, 600, 115], radius=12, fill=(250, 204, 21), outline=(255, 255, 255), width=3)
+        draw.text((80, 68), b_text[:32], fill="#0F172A", font=badge_font)
+        
+        draw.rounded_rectangle([60, 140, width - 60, height - 80], radius=24, fill=(15, 23, 42, 230), outline=border_color, width=4)
+        
+        y = 200
+        clean_hook = sanitize_text(title_text).replace(" (Full Masterclass)", "").replace(" | FutureTech AI Pulse", "")
+        for line in wrap_text(draw, clean_hook, title_font, width - 200):
+            draw.text((100 + 3, y + 3), line, fill="#000000", font=title_font)
+            draw.text((100, y), line, fill="#FFFFFF", font=title_font)
+            y += 76
+            
+    os.makedirs(os.path.dirname(output_file), exist_ok=True)
+    img.save(output_file)
+    print(f"   ✅ High-CTR Catchy Thumbnail created: {output_file}")
     return output_file
 
 def render_frame(
@@ -599,34 +461,56 @@ def render_frame(
     img = Image.new("RGB", (width, height), bg_color)
     draw = ImageDraw.Draw(img)
 
-    title_font = load_font(56, bold=True)
-    body_font = load_font(36, bold=False)
-    tag_font = load_font(25, bold=True)
-    small_font = load_font(22, bold=False)
+    title_font = load_font(48 if is_short else 52, bold=True)
+    body_font = load_font(32 if is_short else 36, bold=False)
+    tag_font = load_font(24, bold=True)
+    small_font = load_font(20, bold=False)
 
-    draw.rounded_rectangle([80, 140, width - 80, 220], radius=16, fill=card_bg, outline=accent_hex, width=3)
-    draw.text((110, 164), f"FUTURETECH AI PULSE  •  {format_name.upper()}", fill="#F8FAFC", font=tag_font)
-    step_label = f"{step_num}/{total_steps}"
-    s_bbox = draw.textbbox((0, 0), step_label, font=tag_font)
-    draw.text((width - 110 - (s_bbox[2] - s_bbox[0]), 164), step_label, fill=accent_hex, font=tag_font)
+    if is_short:
+        draw.rounded_rectangle([60, 120, width - 60, 190], radius=14, fill=card_bg, outline=accent_hex, width=3)
+        draw.text((90, 142), f"FUTURETECH AI PULSE  •  {format_name.upper()}", fill="#F8FAFC", font=tag_font)
+        step_label = f"{step_num}/{total_steps}"
+        s_bbox = draw.textbbox((0, 0), step_label, font=tag_font)
+        draw.text((width - 90 - (s_bbox[2] - s_bbox[0]), 142), step_label, fill=accent_hex, font=tag_font)
 
-    card_top = 420
-    card_bottom = height - 460
-    draw.rounded_rectangle([80, card_top, width - 80, card_bottom], radius=28, fill=card_bg, outline=accent_hex, width=4)
-    draw.rectangle([130, card_top + 60, 230, card_top + 74], fill=accent_hex)
+        card_top = 380
+        card_bottom = height - 400
+        draw.rounded_rectangle([60, card_top, width - 60, card_bottom], radius=24, fill=card_bg, outline=accent_hex, width=4)
+        draw.rectangle([100, card_top + 50, 180, card_top + 62], fill=accent_hex)
 
-    y = card_top + 115
-    for line in wrap_text(draw, headline, title_font, width - 260):
-        draw.text((130, y), line, fill="#FFFFFF", font=title_font)
-        y += 72
+        y = card_top + 100
+        for line in wrap_text(draw, headline, title_font, width - 200):
+            draw.text((100, y), line, fill="#FFFFFF", font=title_font)
+            y += 62
 
-    y += 35
-    for line in wrap_text(draw, subtext, body_font, width - 260):
-        draw.text((130, y), line, fill="#CBD5E1", font=body_font)
-        y += 50
+        y += 30
+        for line in wrap_text(draw, subtext, body_font, width - 200):
+            draw.text((100, y), line, fill="#CBD5E1", font=body_font)
+            y += 46
+    else:
+        draw.rounded_rectangle([80, 80, width - 80, 150], radius=14, fill=card_bg, outline=accent_hex, width=3)
+        draw.text((110, 102), f"FUTURETECH AI PULSE MASTERCLASS  •  {format_name.upper()}", fill="#F8FAFC", font=tag_font)
+        step_label = f"STEP {step_num}/{total_steps}"
+        s_bbox = draw.textbbox((0, 0), step_label, font=tag_font)
+        draw.text((width - 110 - (s_bbox[2] - s_bbox[0]), 102), step_label, fill=accent_hex, font=tag_font)
 
-    bar_x0, bar_x1 = 130, width - 130
-    bar_y = card_bottom - 70
+        card_top = 220
+        card_bottom = height - 200
+        draw.rounded_rectangle([80, card_top, width - 80, card_bottom], radius=24, fill=card_bg, outline=accent_hex, width=4)
+        draw.rectangle([130, card_top + 50, 250, card_top + 64], fill=accent_hex)
+
+        y = card_top + 100
+        for line in wrap_text(draw, headline, title_font, width - 260):
+            draw.text((130, y), line, fill="#FFFFFF", font=title_font)
+            y += 66
+
+        y += 35
+        for line in wrap_text(draw, subtext, body_font, width - 260):
+            draw.text((130, y), line, fill="#CBD5E1", font=body_font)
+            y += 48
+
+    bar_x0, bar_x1 = (100, width - 100) if is_short else (130, width - 130)
+    bar_y = (height - 350) if is_short else (height - 250)
     draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 14], radius=7, fill="#334155")
     clamped = max(0.05, min(1.0, progress))
     draw.rounded_rectangle(
@@ -635,38 +519,58 @@ def render_frame(
         fill=accent_hex,
     )
 
-    d_y = height - 320
+    d_y = height - 120 if is_short else height - 120
     for line in wrap_text(draw, disclosure, small_font, width - 160):
         draw.text((80, d_y), line, fill="#94A3B8", font=small_font)
-        d_y += 30
+        d_y += 26
 
     return img
 
-def render_silent_video(spec: dict[str, Any], silent_video_path: Path, disclosure: str, total_duration: float, is_short: bool = False) -> None:
+def render_silent_video(
+    spec: dict[str, Any],
+    silent_video_path: Path,
+    disclosure: str,
+    total_duration: float,
+    is_short: bool = False,
+) -> None:
     width, height = (1080, 1920) if is_short else (1920, 1080)
     fps = 15
-    beats = spec["beats"]
+    
+    beats = spec.get("short_beats" if is_short else "long_beats") or spec.get("beats") or []
+    if not beats:
+        beats = [
+            {"headline": "PRACTICAL AI SYSTEMS", "subtext": "Grounded engineering without hype."},
+            {"headline": "KEY ARCHITECTURE LESSONS", "subtext": "Core concepts and actionable insights."},
+            {"headline": "SUBSCRIBE FOR MORE", "subtext": "Daily AI engineering masterclasses."}
+        ]
+        
     frames_per_beat = max(fps * 2, math.ceil((total_duration * fps) / len(beats)))
 
     writer = imageio.get_writer(str(silent_video_path), fps=fps, codec="libx264", quality=8)
     try:
         for b_idx, beat in enumerate(beats):
+            h_text = beat.get("headline", "AI ENGINEERING")
+            s_text = beat.get("subtext", "Practical takeaways for digital builders.")
+            
+            sample_frames = 5
+            steps = max(1, frames_per_beat // sample_frames)
             for f_idx in range(frames_per_beat):
-                frame = render_frame(
-                    width=width,
-                    height=height,
-                    format_name=spec.get("format_name", "AI MASTERCLASS"),
-                    headline=beat.get("headline", ""),
-                    subtext=beat.get("subtext", ""),
-                    accent_hex=spec.get("accent", "#38BDF8"),
-                    step_num=b_idx + 1,
-                    total_steps=len(beats),
-                    disclosure=disclosure,
-                    progress=(f_idx + 1) / frames_per_beat,
-                    is_short=is_short,
-                )
-                # ✅ FIX 1: Convert PIL Image to NumPy array for imageio
-                writer.append_data(np.array(frame.convert("RGB")))
+                if f_idx % steps == 0 or f_idx == frames_per_beat - 1:
+                    frame = render_frame(
+                        width=width,
+                        height=height,
+                        format_name=spec.get("format_name", "AI MASTERCLASS"),
+                        headline=h_text,
+                        subtext=s_text,
+                        accent_hex=spec.get("accent", "#38BDF8"),
+                        step_num=b_idx + 1,
+                        total_steps=len(beats),
+                        disclosure=disclosure,
+                        progress=(f_idx + 1) / frames_per_beat,
+                        is_short=is_short,
+                    )
+                    cached_arr = np.array(frame.convert("RGB"))
+                writer.append_data(cached_arr)
     finally:
         writer.close()
 
@@ -677,9 +581,7 @@ def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_
             import imageio_ffmpeg
             ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
         except Exception:
-            ffmpeg_bin = None
-    if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg binary not found. Please install imageio-ffmpeg or ffmpeg.")
+            ffmpeg_bin = "ffmpeg"
 
     cmd = [
         ffmpeg_bin,
@@ -700,10 +602,9 @@ def mux_voiceover_into_mp4(silent_video_path: Path, audio_path: Path, final_mp4_
     subprocess.run(cmd, check=True)
 
 def get_youtube_client() -> Any | None:
-    # Check for direct client credentials
-    client_id = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip("<>\"' \t\r\n")
-    client_secret = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip("<>\"' \t\r\n")
-    refresh_token = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip("<>\"' \t\r\n")
+    client_id = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
     
     if client_id and client_secret and refresh_token:
         try:
@@ -716,63 +617,91 @@ def get_youtube_client() -> Any | None:
                 scopes=[YOUTUBE_UPLOAD_SCOPE],
             )
             creds.refresh(Request())
+            print("   ✅ YouTube OAuth client authenticated successfully via Client ID & Refresh Token!")
             return build("youtube", "v3", credentials=creds)
         except Exception as e:
-            print(f"⚠️ YouTube OAuth initialization failed ({e})")
+            print(f"   ⚠️ YouTube OAuth initialization failed ({e})")
 
-    # Fallback to JSON secret strings
     client_secrets_raw = os.environ.get("YT_CLIENT_SECRETS_JSON", "").strip()
     token_raw = os.environ.get("YT_TOKEN_JSON", "").strip()
-    if not client_secrets_raw or not token_raw:
-        return None
+    if client_secrets_raw and token_raw:
+        try:
+            client_secrets = json.loads(client_secrets_raw)
+            token_data = json.loads(token_raw)
+            installed = client_secrets.get("installed") or client_secrets.get("web") or {}
 
-    try:
-        client_secrets = json.loads(client_secrets_raw)
-        token_data = json.loads(token_raw)
-        installed = client_secrets.get("installed") or client_secrets.get("web") or {}
+            creds = Credentials(
+                token=token_data.get("token"),
+                refresh_token=token_data.get("refresh_token"),
+                token_uri=token_data.get("token_uri") or installed.get("token_uri") or "https://oauth2.googleapis.com/token",
+                client_id=token_data.get("client_id") or installed.get("client_id"),
+                client_secret=token_data.get("client_secret") or installed.get("client_secret"),
+                scopes=[YOUTUBE_UPLOAD_SCOPE],
+            )
+            return build("youtube", "v3", credentials=creds)
+        except Exception as e:
+            print(f"   ⚠️ YouTube JSON credentials initialization failed ({e})")
 
-        creds = Credentials(
-            token=token_data.get("token"),
-            refresh_token=token_data.get("refresh_token"),
-            token_uri=token_data.get("token_uri") or installed.get("token_uri") or "https://oauth2.googleapis.com/token",
-            client_id=token_data.get("client_id") or installed.get("client_id"),
-            client_secret=token_data.get("client_secret") or installed.get("client_secret"),
-            scopes=[YOUTUBE_UPLOAD_SCOPE],
-        )
-        return build("youtube", "v3", credentials=creds)
-    except Exception as e:
-        print(f"⚠️ YouTube JSON credentials initialization failed ({e})")
-        return None
+    print("   ⚠️ YouTube OAuth credentials missing or invalid in environment. Skipping live upload.")
+    return None
 
-def upload_to_youtube(youtube: Any, video_path: Path, title: str, description: str, privacy_status: str, is_short: bool = False, thumbnail_path: Path | None = None) -> str:
+def upload_to_youtube(
+    youtube: Any,
+    video_path: Path,
+    title: str,
+    description: str,
+    privacy_status: str,
+    is_short: bool = False,
+    thumbnail_path: Path | None = None
+) -> str:
     affiliate_footer = (
-        "\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n"
-        "🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
-        "📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n"
+        "\n\n🎁 RECOMMENDED AI & CREATOR TOOLS:\n"
+        "🎙️ ElevenLabs AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
+        "📈 VidIQ YouTube Growth Tool: https://vidiq.com/FuturetechAI\n\n"
         "--------------------------------------------------\n"
         "⚖️ AFFILIATE & LEGAL DISCLOSURE:\n"
-        "Some links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
+        "Some links above are affiliate links. This channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
     )
     
-    full_description = f"{description[:3800]}{affiliate_footer}"
+    clean_desc = sanitize_text(description)
+    full_description = f"{clean_desc[:3800]}{affiliate_footer}\n\n🤖 AI CONTENT DISCLAIMER: Synthetic narration and visual graphics generated for automated tech news reporting and education."
+    tags = build_viral_tags(title, is_short=is_short)
 
     body = {
         "snippet": {
-            "title": title[:100],
+            "title": title[:95],
             "description": full_description,
-            "tags": build_viral_tags(title, is_short=is_short),
-            "categoryId": "28",  # Science & Technology
+            "tags": tags,
+            "categoryId": "28",
         },
         "status": {
             "privacyStatus": privacy_status,
             "selfDeclaredMadeForKids": False,
         },
     }
+    
+    import socket
+    socket.setdefaulttimeout(30)
+    
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True)
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    
     response = None
+    max_retries = 5
+    retries = 0
     while response is None:
-        _, response = request.next_chunk()
+        try:
+            status, response = request.next_chunk()
+            if status:
+                print(f"   Upload Progress: {int(status.progress() * 100)}%")
+            retries = 0
+        except Exception as exc:
+            retries += 1
+            print(f"   ⚠️ Upload chunk retry {retries}/{max_retries} ({exc})...")
+            if retries >= max_retries:
+                raise RuntimeError(f"YouTube upload failed after {max_retries} retries: {exc}")
+            time.sleep(5)
+
     video_id = response.get("id", "")
     if not video_id:
         raise RuntimeError(f"YouTube upload returned no video id: {response}")
@@ -818,13 +747,13 @@ def main() -> None:
     manifest: list[dict[str, Any]] = []
 
     print("======================================================================")
-    print("STARTING DAILY 5-SLOT DUAL VIDEO AUTOMATION (5 LONGS + 5 SHORTS)")
+    print("🚀 STARTING DAILY 5-SLOT DUAL VIDEO AUTOMATION (5 LONGS + 5 SHORTS)")
     print("======================================================================")
 
     for idx, fmt in enumerate(CONTENT_FORMATS):
         print(f"\n----------------------------------------------------------------------")
-        print(f"SLOT #{idx + 1}/5: {fmt['name']} ({fmt['focus']})")
-        print("----------------------------------------------------------------------")
+        print(f"🎬 SLOT #{idx + 1}/5: {fmt['name']} ({fmt['focus']})")
+        print(f"----------------------------------------------------------------------")
 
         if gemini_client is not None:
             try:
@@ -836,7 +765,7 @@ def main() -> None:
                     run_id=run_id,
                 )
             except Exception as exc:
-                print(f"   [Slot #{idx + 1}] Gemini generation fallback ({exc})")
+                print(f"   [Slot {idx + 1}] Gemini generation fallback ({exc})")
                 spec = fallback_spec(idx, fmt, run_id, used_keys)
         else:
             spec = fallback_spec(idx, fmt, run_id, used_keys)
@@ -850,7 +779,7 @@ def main() -> None:
         long_dir.mkdir(parents=True, exist_ok=True)
 
         long_script_text = spec.get("long_script", spec.get("spoken_script", ""))
-        long_title_text = spec.get("long_title", spec.get("title", ""))
+        long_title_text = spec.get("long_title", spec.get("title", f"AI Masterclass Slot #{idx+1} | FutureTech AI Pulse"))
         long_audio_path = long_dir / "voiceover.mp3"
         generate_voiceover_mp3(long_script_text, long_audio_path, slot_index=idx)
         long_duration = get_audio_duration_seconds(long_audio_path)
@@ -873,19 +802,19 @@ def main() -> None:
         long_video_id = None
         if youtube_client is not None:
             try:
-                print(f"[Slot #{idx + 1}/5 LONG] Uploading '{long_title_text}' to YouTube ({privacy_status})...")
+                print(f"🚀 [Slot {idx + 1}/5 LONG] Uploading '{long_title_text}' to YouTube ({privacy_status})...")
                 long_video_id = upload_to_youtube(
                     youtube=youtube_client,
                     video_path=long_final_mp4,
                     title=long_title_text,
-                    description=spec["summary_description"],
+                    description=spec.get("summary_description", "Educational AI engineering masterclass."),
                     privacy_status=privacy_status,
                     is_short=False,
                     thumbnail_path=thumb_long_path
                 )
-                print(f"[Slot #{idx + 1}/5 LONG] SUCCESS! Live at https://youtu.be/{long_video_id}")
+                print(f"🎉 [Slot {idx + 1}/5 LONG] SUCCESS! Live at https://youtu.be/{long_video_id}")
             except Exception as exc:
-                print(f"[Slot #{idx + 1}/5 LONG] YouTube upload failed: {exc}")
+                print(f"⚠️ [Slot {idx + 1}/5 LONG] YouTube upload failed: {exc}")
 
         # 2. RENDER & UPLOAD YOUTUBE SHORT (9:16 VERTICAL, <= 58s)
         print(f"\n--- 2. Generating YouTube Short (9:16 Vertical, <= 58s) ---")
@@ -893,7 +822,7 @@ def main() -> None:
         short_dir.mkdir(parents=True, exist_ok=True)
 
         short_script_text = spec.get("short_script", spec.get("spoken_script", ""))
-        short_title_text = spec.get("short_title", spec.get("title", ""))
+        short_title_text = spec.get("short_title", f"{long_title_text[:60]} #Shorts | FutureTech AI Pulse")
         short_audio_path = short_dir / "voiceover.mp3"
         generate_voiceover_mp3(short_script_text, short_audio_path, slot_index=idx)
         short_duration = min(58.0, get_audio_duration_seconds(short_audio_path))
@@ -916,19 +845,19 @@ def main() -> None:
         short_video_id = None
         if youtube_client is not None:
             try:
-                print(f"[Slot #{idx + 1}/5 SHORT] Uploading '{short_title_text}' to YouTube ({privacy_status})...")
+                print(f"🚀 [Slot {idx + 1}/5 SHORT] Uploading '{short_title_text}' to YouTube ({privacy_status})...")
                 short_video_id = upload_to_youtube(
                     youtube=youtube_client,
                     video_path=short_final_mp4,
                     title=short_title_text,
-                    description=f"{spec['summary_description']}\n\n#Shorts #AINews #Tech #FutureTech",
+                    description=spec.get("summary_description", "Quick AI engineering update."),
                     privacy_status=privacy_status,
                     is_short=True,
                     thumbnail_path=thumb_short_path
                 )
-                print(f"[Slot #{idx + 1}/5 SHORT] SUCCESS! Live at https://youtu.be/{short_video_id}")
+                print(f"🎉 [Slot {idx + 1}/5 SHORT] SUCCESS! Live at https://youtu.be/{short_video_id}")
             except Exception as exc:
-                print(f"[Slot #{idx + 1}/5 SHORT] YouTube upload failed: {exc}")
+                print(f"⚠️ [Slot {idx + 1}/5 SHORT] YouTube upload failed: {exc}")
 
         entry = {
             "slot": idx + 1,
@@ -936,10 +865,8 @@ def main() -> None:
             "long_title": long_title_text,
             "short_title": short_title_text,
             "format_key": fmt["key"],
-            "long_video_path": str(long_final_mp4),
-            "short_video_path": str(short_final_mp4),
-            "youtube_long_id": long_video_id,
-            "youtube_short_id": short_video_id,
+            "long_video_id": long_video_id,
+            "short_video_id": short_video_id,
             "created_at": now_utc.isoformat(),
         }
         manifest.append(entry)
@@ -951,12 +878,11 @@ def main() -> None:
     try:
         history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
     except Exception as exc:
-        print(f"Could not save video history: {exc}")
+        print(f"⚠️ Could not save video history: {exc}")
 
     manifest_path = batch_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"\nALL 10 DAILY VIDEOS (5 LONGS + 5 SHORTS) PROCESSED SUCCESSFULLY! Manifest saved to {manifest_path}")
-
+    print(f"\n🎉 ALL 10 DAILY VIDEOS (5 LONGS + 5 SHORTS) PROCESSED SUCCESSFULLY! Manifest saved to {manifest_path}")
 
 if __name__ == "__main__":
     main()
