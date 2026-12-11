@@ -208,5 +208,65 @@
     "long_video_id": "Xz2OjM30KpM",
     "short_video_id": "rFU760e_ly8",
     "created_at": "2026-12-11T10:34:55.859084+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "news_to_impact_ai_release",
+    "long_title": "Understanding the Latest AI Engine Release (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "New AI Engine Update #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "25P_hdgO9rE",
+    "short_youtube_id": "5d2PWfNrh90",
+    "created_at": "2026-12-11T12:02:25.600485+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "agent_tool_calling_failures",
+    "long_title": "Fixing LLM Tool-Calling Cascades (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why Production AI Agents Fail Silently #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "owZHcNJ2V6M",
+    "short_youtube_id": "m-CeN2moMJo",
+    "created_at": "2026-12-11T12:02:25.600485+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "embeddings_to_search_relevance",
+    "long_title": "Bridging Embeddings and Search Relevance (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Mastering Embeddings for Search #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "mt6ZCLA03kA",
+    "short_youtube_id": "2RM6_r_YNt4",
+    "created_at": "2026-12-11T12:02:25.600485+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "ai_assisted_code_refactoring_workflow",
+    "long_title": "AI-Assisted Code Refactoring Workflow (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Code Refactoring Workflow #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "0z7AzvNrzO0",
+    "short_youtube_id": "wZ4KTrr84RQ",
+    "created_at": "2026-12-11T12:02:25.600485+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "rag_hype_vs_graphrag",
+    "long_title": "RAG Hype vs GraphRAG Realities (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "GraphRAG vs Basic RAG #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_120225/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "auNRfaSL6N8",
+    "short_youtube_id": "FhkWmpdbqiE",
+    "created_at": "2026-12-11T12:02:25.600485+00:00"
   }
 ]
