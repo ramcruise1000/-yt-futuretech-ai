@@ -268,5 +268,65 @@
     "long_youtube_id": "auNRfaSL6N8",
     "short_youtube_id": "FhkWmpdbqiE",
     "created_at": "2026-12-11T12:02:25.600485+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "speculative_decoding_breakthrough",
+    "long_title": "Demystifying Speculative Decoding (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Speculative Decoding Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "GLWWzrKG7oM",
+    "short_youtube_id": "GzmkQnrYuVM",
+    "created_at": "2026-12-11T12:41:22.294990+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "multimodal_prompt_injection",
+    "long_title": "Defending Against Multimodal Prompt Injection (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop Multimodal Prompt Injection #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "gojkm9AtnJ0",
+    "short_youtube_id": "PTFQxcWUPp8",
+    "created_at": "2026-12-11T12:41:22.294990+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "understanding_kv_cache_optimization",
+    "long_title": "Understanding KV Cache Optimization (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "KV Cache Optimization Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "Cjj7hS58rRU",
+    "short_youtube_id": "vGTQT82k0gQ",
+    "created_at": "2026-12-11T12:41:22.294990+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "data_cleaning_workflow_swap",
+    "long_title": "Dataset Cleaning Workflow Swap (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Data Cleaning AI Workflow #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "hG2oBpLuJ4s",
+    "short_youtube_id": "O10uozEIoAQ",
+    "created_at": "2026-12-11T12:41:22.294990+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "evaluating_ai_benchmarks",
+    "long_title": "Evaluating AI Benchmarks: Signal vs Noise (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Benchmarks: Signal vs Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-11_124122/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "NYwdsnnno4c",
+    "short_youtube_id": "5zYHkuX9xzo",
+    "created_at": "2026-12-11T12:41:22.294990+00:00"
   }
 ]
