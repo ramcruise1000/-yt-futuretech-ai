@@ -703,5 +703,65 @@
     "long_youtube_id": "fw1krHMwNhE",
     "short_youtube_id": "IbgH-D3yYhg",
     "created_at": "2026-12-12T12:19:43.043807+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_agent_framework_update",
+    "long_title": "Navigating The New Multi-Agent Framework Update (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "New Multi-Agent AI Update #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "OrW-Fco8iCM",
+    "short_youtube_id": "_T2AbyO-NAo",
+    "created_at": "2026-12-12T13:05:25.723454+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "hallucination_guardrails_edge_cases",
+    "long_title": "AI Hallucination Guardrails & Latency Traps (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Latency Traps #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "eRfmBkBlBY8",
+    "short_youtube_id": "VHEgtK9VfuM",
+    "created_at": "2026-12-12T13:05:25.723454+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "rag_retrieval_architecture",
+    "long_title": "Mastering RAG Retrieval Architecture (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "RAG Architecture Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "giu6tUevGho",
+    "short_youtube_id": "qsK35OaeWyw",
+    "created_at": "2026-12-12T13:05:25.723454+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "workflow_swap_api_docs",
+    "long_title": "Swapping Manual API Docs for AI Pipelines (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Manual Docs vs AI Pipeline #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "cUF-6Fg62bQ",
+    "short_youtube_id": "Ia672nX_qwA",
+    "created_at": "2026-12-12T13:05:25.723454+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "context_windows_vs_vector_retrieval",
+    "long_title": "Infinite Context vs Vector DBs: What Truly Scales (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Context Windows Won't Kill Vector DBs #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-12_130525/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "w0spvUEkxRM",
+    "short_youtube_id": "OxI_ftHBtk0",
+    "created_at": "2026-12-12T13:05:25.723454+00:00"
   }
 ]
