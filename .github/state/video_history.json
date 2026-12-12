@@ -488,5 +488,55 @@
     "long_video_id": null,
     "short_video_id": null,
     "created_at": "2026-12-11T16:37:38.682338+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "frontier_agent_protocol_update",
+    "long_title": "Filtering Frontier Agent Protocol Updates (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Agent Protocol Update Filter #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-12T05:07:10.323274+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_context_drift_failures",
+    "long_title": "Debugging AI Context Drift Failures (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Context Drift #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-12T05:07:10.323274+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "demystifying_attention_mechanisms",
+    "long_title": "Demystifying Attention Mechanisms (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why Attention Powers LLMs #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-12T05:07:10.323274+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "sql_query_optimization_workflow_swap",
+    "long_title": "SQL Query Optimization Workflow Swap (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "SQL Optimization: Manual vs AI #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-12T05:07:10.323274+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_finetuning_vs_prompt_engineering",
+    "long_title": "Fine-Tuning vs Prompt Engineering (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Fine-Tuning vs Prompts #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_id": null,
+    "short_video_id": null,
+    "created_at": "2026-12-12T05:07:10.323274+00:00"
   }
 ]
