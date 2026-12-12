@@ -538,5 +538,55 @@
     "long_video_id": null,
     "short_video_id": null,
     "created_at": "2026-12-12T05:07:10.323274+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "frontier_model_rate_limits_filter",
+    "long_title": "Navigating Frontier Model Rate Limits (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Beating Model Rate Limits #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_id": "II_B57nf7wk",
+    "short_video_id": "MRNAh0vBzsk",
+    "created_at": "2026-12-12T11:15:32.251438+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "latency_traps_streaming_llm",
+    "long_title": "Surviving Latency Traps in Streaming LLMs (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Streaming LLM Latency Traps #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_id": "xsvpwC3l4f8",
+    "short_video_id": "UAjMgPReEBE",
+    "created_at": "2026-12-12T11:15:32.251438+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "demystifying_agent_reflection_loops",
+    "long_title": "Demystifying Agent Reflection Loops (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Agent Reflection Loops Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_id": "LgDFX9Mm_Mw",
+    "short_video_id": "JpBZqS-6CMU",
+    "created_at": "2026-12-12T11:15:32.251438+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "api_documentation_workflow_swap",
+    "long_title": "API Documentation Workflow Swap (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "API Docs Workflow Swap #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_id": "o0mbDV24eBk",
+    "short_video_id": "hOSYug6_YyQ",
+    "created_at": "2026-12-12T11:15:32.251438+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_coding_assistant_hype_vs_durability",
+    "long_title": "AI Coding Assistants: Hype vs Durable Engineering (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Coding Hype vs Engineering #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_id": "_6y6Lx0RNoc",
+    "short_video_id": "Wso9Tft1S7A",
+    "created_at": "2026-12-12T11:15:32.251438+00:00"
   }
 ]
