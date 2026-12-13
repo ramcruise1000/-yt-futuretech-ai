@@ -1,13 +1,10 @@
 # =========================================
-# PIPELINE: EXCLUSIVE CONTENT STRATEGIST, WRITER, AND STORYTELLER
-# FOR YOUTUBE CHANNEL: "Future Tech AI Pulse"
+# PIPELINE.PY: FUTURE TECH AI PULSE AUTOMATION ENGINE
 # =========================================
 import os
 import re
-import sys
 import json
 import time
-import socket
 import random
 import asyncio
 import warnings
@@ -15,20 +12,19 @@ import requests
 import urllib.parse
 import unicodedata
 import numpy as np
+import math
 from datetime import datetime
 from pathlib import Path
-
-# Set global default socket timeout to prevent hangs
-socket.setdefaulttimeout(30)
 
 # Explicit PIL imports & deprecation warning fix
 import PIL.Image
 import PIL.ImageDraw
 import PIL.ImageFont
 import PIL.ImageFilter
+
 warnings.filterwarnings("ignore", category=DeprecationWarning)
-if not hasattr(PIL.Image, 'ANTIALIAS'):
-    PIL.Image.ANTIALIAS = getattr(PIL.Image, 'LANCZOS', getattr(PIL.Image, 'Resampling', PIL.Image).LANCZOS)
+if not hasattr(PIL.Image, "ANTIALIAS"):
+    PIL.Image.ANTIALIAS = getattr(PIL.Image, "LANCZOS", getattr(PIL.Image, "Resampling", PIL.Image).LANCZOS)
 
 try:
     import feedparser
@@ -47,11 +43,7 @@ try:
 except ImportError:
     Groq = None
 
-try:
-    import edge_tts
-except ImportError:
-    edge_tts = None
-
+import edge_tts
 from moviepy.editor import (
     VideoClip, ImageClip, AudioFileClip, CompositeVideoClip, 
     CompositeAudioClip, concatenate_videoclips
@@ -60,71 +52,11 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
-from googleapiclient.errors import HttpError, ResumableUploadError
+from googleapiclient.errors import HttpError
 
-# Global Font Cache for fast 30x frame rendering
-_FONT_CACHE = {}
-
-def get_font(size, bold=True):
-    key = (size, bold)
-    if key in _FONT_CACHE:
-        return _FONT_CACHE[key]
-    font_paths = [
-        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
-        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
-        '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf' if bold else '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Regular.ttf'
-    ]
-    for p in font_paths:
-        if os.path.exists(p):
-            try:
-                font = PIL.ImageFont.truetype(p, size)
-                _FONT_CACHE[key] = font
-                return font
-            except Exception:
-                pass
-    font = PIL.ImageFont.load_default()
-    _FONT_CACHE[key] = font
-    return font
-
-def get_text_width(font, text):
-    if hasattr(font, 'getlength'):
-        return int(font.getlength(text))
-    bbox = font.getbbox(text)
-    return bbox[2] - bbox[0]
-
-def sanitize_text(text):
-    if not text:
-        return ""
-    clean = re.sub(r'\b(?:Ed|Edition)\.?\s*#?\s*\d+\b', '', str(text), flags=re.IGNORECASE)
-    clean = "".join(c for c in clean if 32 <= ord(c) <= 126 or c in '\n\r\t')
-    clean = re.sub(r'\s+', ' ', clean).strip()
-    return clean
-
-def prepare_speech_text(text):
-    if not text:
-        return ""
-    speech = sanitize_text(text)
-    acronyms = {
-        r'\bAI\b': 'A.I.',
-        r'\bGPUs\b': 'G.P.U.s',
-        r'\bGPU\b': 'G.P.U.',
-        r'\bLLMs\b': 'L.L.M.s',
-        r'\bLLM\b': 'L.L.M.',
-        r'\bGPT\b': 'G.P.T.',
-        r'\bAPI\b': 'A.P.I.',
-        r'\bNVIDIA\b': 'N.V.I.D.I.A.',
-        r'\bRLHF\b': 'R.L.H.F.',
-        r'\bDPO\b': 'D.P.O.',
-        r'\bRAG\b': 'R.A.G.',
-        r'\bUSA\b': 'U.S.A.',
-        r'\bIT\b': 'I.T.'
-    }
-    for pattern, replacement in acronyms.items():
-        speech = re.sub(pattern, replacement, speech, flags=re.IGNORECASE)
-    speech = re.sub(r'\s*--\s*|\s+-\s+', ', ', speech)
-    if not speech.endswith(('.', '!', '?')):
-        speech += '.'
-    return speech
+# =========================================
+# HELPER UTILITIES
+# =========================================
 
 def is_english_text(text):
     if not text:
@@ -137,69 +69,69 @@ def is_english_text(text):
                 foreign_chars += 1
     return foreign_chars <= 1
 
-def build_viral_tags(topic_title, custom_tags=None):
-    broad_tags = [
-        "Future Tech AI Pulse", "Artificial Intelligence", "AI News", "Tech Explainer",
-        "Future Technology", "Robotics", "AI Breakthrough", "Autonomous AI", "Machine Learning"
+def get_font(size):
+    font_paths = [
+        "/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
     ]
-    topic_clean = re.sub(r'[^a-zA-Z0-9\s]', '', str(topic_title))
-    extracted_keywords = [w for w in topic_clean.split() if len(w) > 3][:8]
-    combined = broad_tags + extracted_keywords + (custom_tags or [])
-    final_tags = []
-    seen = set()
-    for tag in combined:
-        clean = tag.strip()
-        if clean.lower() not in seen and len(clean) > 1:
-            seen.add(clean.lower())
-            final_tags.append(clean)
-    return final_tags[:30]
-
-# =========================================
-# STEP 0: Real-Time Tech & AI Breakthrough Ingestion
-# =========================================
-def get_trending_tech_news():
-    print("📰 Step 0: Scraping real-time tech news, AI developments & robotics updates...")
-    s = "https" + "://"
-    d1 = "news.google" + ".com"
-    d2 = "techcrunch" + ".com"
-    d3 = "venturebeat" + ".com"
-    rss_feeds = [
-        f"{s}{d1}/rss/search?q=artificial+intelligence+breakthrough+when:24h&hl=en-US&gl=US&ceid=US:en",
-        f"{s}{d1}/rss/search?q=NVIDIA+OpenAI+robotics+quantum+when:24h&hl=en-US&gl=US&ceid=US:en",
-        f"{s}{d2}/category/artificial-intelligence/feed/",
-        f"{s}{d3}/category/ai/feed/"
-    ]
-    
-    ai_keywords = ["ai", "artificial intelligence", "nvidia", "openai", "robotics", "quantum", "llm", "agent", "neural", "deep learning", "anthropic", "gemini", "gpt", "model", "supercomputer", "chip", "biotech"]
-    news_candidates = []
-
-    if feedparser:
-        for feed_url in rss_feeds:
+    for p in font_paths:
+        if os.path.exists(p):
             try:
-                parsed = feedparser.parse(feed_url)
-                for entry in parsed.entries[:8]:
-                    title = entry.get("title", "")
-                    summary = entry.get("summary", title)
-                    if is_english_text(title):
-                        full_text = (title + " " + summary).lower()
-                        if any(kw in full_text for kw in ai_keywords):
-                            clean_t = sanitize_text(title)
-                            clean_s = sanitize_text(summary)
-                            if len(clean_t) > 15:
-                                news_candidates.append({"title": clean_t, "summary": clean_s[:300]})
-            except Exception as e:
-                print(f"   ⚠️ RSS fetch note for {feed_url}: {e}")
+                return PIL.ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    return PIL.ImageFont.load_default()
 
-    if not news_candidates:
-        news_candidates.append({
-            "title": "Next-Gen Autonomous AI Models & Quantum Computing Breakthrough Announced",
-            "summary": "Leading AI research laboratories release landmark benchmarks demonstrating massive breakthroughs in spatial reasoning, multi-modal synthesis, and physical robotics control."
-        })
+def get_text_width(font, text):
+    if hasattr(font, "getlength"):
+        return int(font.getlength(text))
+    bbox = font.getbbox(text)
+    return bbox[2] - bbox[0]
 
-    return news_candidates[:6]
+def sanitize_text(text):
+    if not text:
+        return ""
+    clean = re.sub(r"\b(?:Ed|Edition)\.?\s*#?\s*\d+\b", "", str(text), flags=re.IGNORECASE)
+    clean = "".join(c for c in clean if 32 <= ord(c) <= 126 or c == "\n")
+    clean = re.sub(r"\s+", " ", clean).strip()
+    return clean
+
+def prepare_speech_text(text):
+    clean = sanitize_text(text)
+    acronyms = {
+        "AI": "A.I.",
+        "LLM": "L.L.M.",
+        "LLMs": "L.L.M.s",
+        "GPU": "G.P.U.",
+        "GPUs": "G.P.U.s",
+        "GPT": "G.P.T.",
+        "API": "A.P.I.",
+        "OpenAI": "Open A.I.",
+        "NVIDIA": "N.V.I.D.I.A.",
+        "RAG": "R.A.G.",
+        "RLHF": "R.L.H.F.",
+        "DPO": "D.P.O."
+    }
+    for word, replacement in acronyms.items():
+        clean = re.sub(rf"\b{word}\b", replacement, clean)
+    return clean
+
+def build_viral_tags(title, tags):
+    base_tags = ["Future Tech AI Pulse", "AI", "Artificial Intelligence", "Tech News", "Machine Learning", "Future Tech"]
+    if isinstance(tags, list):
+        for t in tags:
+            st = sanitize_text(t)
+            if st and st not in base_tags:
+                base_tags.append(st)
+    words = [w for w in re.sub(r"[^\w\s]", "", str(title)).split() if len(w) > 3]
+    for w in words[:6]:
+        if w not in base_tags:
+            base_tags.append(w)
+    return base_tags[:25]
 
 # =========================================
-# ANTI-REPETITION ENGINE & CONTENT STRATEGY ENGINE
+# ANTI-REPETITION ENGINE
 # =========================================
 STYLES = [
     "A. Mystery Investigation",
@@ -212,221 +144,182 @@ STYLES = [
     "H. Industry Transformation"
 ]
 
-def select_anti_repetition_style(history_file=".github/state/style_history.json"):
-    used_styles = []
-    if os.path.exists(history_file):
+def select_next_style():
+    state_file = Path(".github/state/style_history.json")
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    history = []
+    if state_file.exists():
         try:
-            with open(history_file, "r", encoding="utf-8") as f:
-                used_styles = json.load(f)
+            history = json.loads(state_file.read_text(encoding="utf-8"))
         except Exception:
-            pass
-
-    # Count frequency of each style
+            history = []
+    
     counts = {s: 0 for s in STYLES}
-    for item in used_styles:
-        if item in counts:
-            counts[item] += 1
+    for entry in history:
+        s = entry.get("selected_style")
+        if s in counts:
+            counts[s] += 1
             
-    # Find least recently / least frequently used style
     min_count = min(counts.values())
     least_used = [s for s, c in counts.items() if c == min_count]
-    selected = random.choice(least_used)
-
-    used_styles.append(selected)
+    chosen_style = random.choice(least_used)
+    
+    history.append({"selected_style": chosen_style, "timestamp": datetime.now().isoformat()})
     try:
-        os.makedirs(os.path.dirname(history_file), exist_ok=True)
-        with open(history_file, "w", encoding="utf-8") as f:
-            json.dump(used_styles[-30:], f, indent=2)
+        state_file.write_text(json.dumps(history[-30:], indent=2), encoding="utf-8")
     except Exception:
         pass
+        
+    return chosen_style
 
-    print(f"🎲 Anti-Repetition Engine selected style: '{selected}'")
-    return selected
+# =========================================
+# STEP 0: REAL-TIME TECH NEWS INGESTION
+# =========================================
+def get_trending_tech_news():
+    print("📰 Step 0: Ingesting latest technology & AI news...")
+    s = "https" + "://"
+    d1 = "news.google" + ".com"
+    d2 = "techcrunch" + ".com"
+    d3 = "venturebeat" + ".com"
+    rss_feeds = [
+        f"{s}{d1}/rss/search?q=artificial+intelligence+breakthrough&hl=en-US&gl=US&ceid=US:en",
+        f"{s}{d1}/rss/search?q=robotics+quantum+future+technology&hl=en-US&gl=US&ceid=US:en",
+        f"{s}{d2}/category/artificial-intelligence/feed/",
+        f"{s}{d3}/category/ai/feed/"
+    ]
+    scraped_items = []
+    if feedparser:
+        for feed in rss_feeds:
+            try:
+                parsed = feedparser.parse(feed)
+                for entry in parsed.entries[:5]:
+                    title = sanitize_text(entry.get("title", ""))
+                    summary = sanitize_text(entry.get("summary", title))
+                    if title and is_english_text(title) and len(title) > 15:
+                        scraped_items.append({"title": title, "summary": summary[:300]})
+            except Exception as e:
+                print(f"   ⚠️ RSS fetch note: {e}")
 
+    if not scraped_items:
+        scraped_items.append({
+            "title": "Autonomous Humanoid Robotics and Neural Model Breakthroughs Transform Global Industry",
+            "summary": "Next-generation spatial AI and embodied robotics achieve unprecedented dexterity, real-time reasoning, and operational efficiency."
+        })
+
+    selected_item = random.choice(scraped_items[:5])
+    print(f"   ✅ Selected Story: {selected_item['title'][:75]}...")
+    return selected_item
+
+# =========================================
+# STEP 1: CONTENT STRATEGY & JSON GENERATOR
+# =========================================
 def generate_full_content_package():
-    print("🧠 Step 1: Running Strategy & Creative Writing Engine for 'Future Tech AI Pulse'...")
-    news_items = get_trending_tech_news()
-    selected_style = select_anti_repetition_style()
-
-    news_context = "\n".join([f"- Title: {item['title']} | Context: {item['summary']}" for item in news_items])
-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
+    print("🧠 Step 1: Executing Anti-Repetition Engine & Generating Full Content Package...")
+    selected_style = select_next_style()
+    news_item = get_trending_tech_news()
+    print(f"   🎨 Selected Style: {selected_style}")
+    
+    gemini_key = os.environ.get("GEMINI_API_KEY")
+    groq_key = os.environ.get("GROQ_API_KEY")
 
     prompt = f"""You are the exclusive content strategist, writer, and storyteller for the YouTube channel "Future Tech AI Pulse".
 
-YOUR OBJECTIVE:
-Generate highly engaging, educational, original technology content that attracts organic viewers and encourages long watch times.
+TODAY'S TOPIC / STORY:
+Headline: {news_item['title']}
+Summary: {news_item['summary']}
 
-TODAY'S TASK:
-Search all provided technology news, AI developments, robotics updates, scientific discoveries, future technology announcements, major product launches, and research breakthroughs:
+SELECTED NARRATIVE STYLE: {selected_style}
 
-{news_context}
+Generate content strictly in the chosen narrative style ({selected_style}).
 
-Select ONLY ONE topic using these priorities:
-1. Highest curiosity potential
-2. Highest future impact
-3. Highest discussion potential
-4. Highest search demand
-5. Highest shareability
+REQUIREMENTS:
+1. LONG VIDEO (6-8 minutes, conversational, analytical, human tone, ~900-1100 words spoken total across 9 sections):
+   Structure:
+   - HOOK (Snappy, high curiosity opening)
+   - WHY THIS MATTERS (Strategic impact)
+   - BACKGROUND (Historical/technical context)
+   - THE BREAKTHROUGH (Core innovation details)
+   - WHO BENEFITS (Primary beneficiaries)
+   - WHO MAY BE AFFECTED (Disrupted sectors/roles)
+   - RISKS (Safety, ethics, technical risks)
+   - WHAT HAPPENS NEXT (Future roadmap)
+   - FINAL THOUGHT (Memorable concluding takeaway)
+   Each section MUST contain a detailed 100-120 word narrative paragraph.
 
-Never select celebrity stories, politics, gossip, scandals, or purely financial market news.
+2. 3 SHORTS (45-60 seconds each, strong hooks, ~120-140 words each):
+   - short_1: Angle = Most shocking fact
+   - short_2: Angle = Most important implication
+   - short_3: Angle = Future prediction
 
-------------------------------------------------
+3. THUMBNAIL TEXT: 10 options, max 4 words each.
+4. TITLES: 10 options, max 65 chars, curiosity-driven, no clickbait/misinformation.
+5. DESCRIPTION: 300-500 words search-optimized description.
+6. KEYWORDS: 30 search tags.
+7. HASHTAGS: 20 hashtags.
+8. VISUAL ASSETS: For each section and short, provide photorealistic visual image_prompt and video_prompt.
 
-ANTI-REPETITION ENGINE
-
-Selected Style: {selected_style}
-
-Generate using ONLY the selected style: {selected_style}.
-The structure, tone, pacing, hooks, and wording must be highly different from previous outputs.
-
-------------------------------------------------
-
-CREATE:
-
-1 LONG VIDEO
-Requirements:
-Length: 6-8 minutes of spoken narration (approx 850-1050 total words across 9 structured sections).
-Structure:
-1. HOOK (captivating opening, ~100 words)
-2. WHY THIS MATTERS (high stakes impact, ~100 words)
-3. BACKGROUND (context & origin, ~110 words)
-4. THE BREAKTHROUGH (technical mechanics & revelation, ~120 words)
-5. WHO BENEFITS (winners & advantages, ~100 words)
-6. WHO MAY BE AFFECTED (disrupted groups & shifts, ~100 words)
-7. RISKS (challenges, safety, ethics, ~100 words)
-8. WHAT HAPPENS NEXT (future timeline & predictions, ~100 words)
-9. FINAL THOUGHT (memorable takeaway & closing, ~80 words)
-
-Narration must sound human and conversational.
-Do not sound like a news reader.
-Include insights and analysis.
-
-------------------------------------------------
-
-CREATE 3 SHORTS
-Each short must focus on a different angle from the long video:
-
-Short 1: Most shocking fact (45-60 seconds, ~120-140 words spoken script).
-Short 2: Most important implication (45-60 seconds, ~120-140 words spoken script).
-Short 3: Future prediction (45-60 seconds, ~120-140 words spoken script).
-
-Length: 45-60 seconds each.
-Use extremely strong opening hooks.
-
-------------------------------------------------
-
-THUMBNAIL TEXT
-Generate: 10 options (Max 4 words each).
-
-------------------------------------------------
-
-TITLE OPTIONS
-Generate: 10 titles (Maximum 65 characters. Curiosity based. No misinformation).
-
-------------------------------------------------
-
-DESCRIPTION
-Generate SEO description (300-500 words).
-
-------------------------------------------------
-
-SEARCH TAGS
-Generate: 30 keywords.
-
-------------------------------------------------
-
-HASHTAGS
-Generate: 20 hashtags.
-
-------------------------------------------------
-
-VISUAL ASSETS
-For each section (HOOK, WHY THIS MATTERS, BACKGROUND, THE BREAKTHROUGH, WHO BENEFITS, WHO MAY BE AFFECTED, RISKS, WHAT HAPPENS NEXT, FINAL THOUGHT, short_1, short_2, short_3) provide:
-- Image prompt (photorealistic, futuristic, high contrast, cinematic, trending YouTube style)
-- Video prompt (cinematic motion prompt)
-
-------------------------------------------------
-
-YOUTUBE COMPLIANCE CHECK
-Verify:
-✅ Original commentary
-✅ Adds educational value
-✅ Not copied
-✅ Not misleading
-✅ Suitable for monetization
-✅ Includes meaningful human analysis
-
-------------------------------------------------
-
-Return JSON only with this exact schema:
-
+Return ONLY a valid JSON object matching this EXACT schema:
 {{
- "topic": "Name of chosen topic",
- "selected_style": "{selected_style}",
- "long_video": {{
-   "title": "Selected main title",
-   "sections": [
-     {{"name": "HOOK", "badge": "HOOK", "text": "Narrative text (~100 words)..."}},
-     {{"name": "WHY THIS MATTERS", "badge": "WHY IT MATTERS", "text": "Narrative text (~100 words)..."}},
-     {{"name": "BACKGROUND", "badge": "BACKGROUND", "text": "Narrative text (~110 words)..."}},
-     {{"name": "THE BREAKTHROUGH", "badge": "BREAKTHROUGH", "text": "Narrative text (~120 words)..."}},
-     {{"name": "WHO BENEFITS", "badge": "WHO BENEFITS", "text": "Narrative text (~100 words)..."}},
-     {{"name": "WHO MAY BE AFFECTED", "badge": "AFFECTED GROUPS", "text": "Narrative text (~100 words)..."}},
-     {{"name": "RISKS", "badge": "RISKS & CHALLENGES", "text": "Narrative text (~100 words)..."}},
-     {{"name": "WHAT HAPPENS NEXT", "badge": "FUTURE TIMELINE", "text": "Narrative text (~100 words)..."}},
-     {{"name": "FINAL THOUGHT", "badge": "FINAL THOUGHT", "text": "Narrative text (~80 words)..."}}
-   ]
- }},
- "short_1": {{
-   "angle": "Most shocking fact",
-   "title": "Short 1 Title #Shorts",
-   "script": "Spoken script 45-60s (~130 words)...",
-   "badge": "SHOCKING FACT"
- }},
- "short_2": {{
-   "angle": "Most important implication",
-   "title": "Short 2 Title #Shorts",
-   "script": "Spoken script 45-60s (~130 words)...",
-   "badge": "IMPLICATION"
- }},
- "short_3": {{
-   "angle": "Future prediction",
-   "title": "Short 3 Title #Shorts",
-   "script": "Spoken script 45-60s (~130 words)...",
-   "badge": "FUTURE PREDICTION"
- }},
- "titles": ["Title 1", "Title 2", "Title 3", "Title 4", "Title 5", "Title 6", "Title 7", "Title 8", "Title 9", "Title 10"],
- "thumbnail_text": ["Hook 1", "Hook 2", "Hook 3", "Hook 4", "Hook 5", "Hook 6", "Hook 7", "Hook 8", "Hook 9", "Hook 10"],
- "description": "300-500 word comprehensive SEO description...",
- "keywords": ["kw1", "kw2", "kw3", "kw4", "kw5", "kw6", "kw7", "kw8", "kw9", "kw10", "kw11", "kw12", "kw13", "kw14", "kw15", "kw16", "kw17", "kw18", "kw19", "kw20", "kw21", "kw22", "kw23", "kw24", "kw25", "kw26", "kw27", "kw28", "kw29", "kw30"],
- "hashtags": ["#ht1", "#ht2", "#ht3", "#ht4", "#ht5", "#ht6", "#ht7", "#ht8", "#ht9", "#ht10", "#ht11", "#ht12", "#ht13", "#ht14", "#ht15", "#ht16", "#ht17", "#ht18", "#ht19", "#ht20"],
- "visual_assets": {{
-   "HOOK": {{"image_prompt": "...", "video_prompt": "..."}},
-   "WHY THIS MATTERS": {{"image_prompt": "...", "video_prompt": "..."}},
-   "BACKGROUND": {{"image_prompt": "...", "video_prompt": "..."}},
-   "THE BREAKTHROUGH": {{"image_prompt": "...", "video_prompt": "..."}},
-   "WHO BENEFITS": {{"image_prompt": "...", "video_prompt": "..."}},
-   "WHO MAY BE AFFECTED": {{"image_prompt": "...", "video_prompt": "..."}},
-   "RISKS": {{"image_prompt": "...", "video_prompt": "..."}},
-   "WHAT HAPPENS NEXT": {{"image_prompt": "...", "video_prompt": "..."}},
-   "FINAL THOUGHT": {{"image_prompt": "...", "video_prompt": "..."}},
-   "short_1": {{"image_prompt": "...", "video_prompt": "..."}},
-   "short_2": {{"image_prompt": "...", "video_prompt": "..."}},
-   "short_3": {{"image_prompt": "...", "video_prompt": "..."}}
- }}
-}}
-"""
-
-    gemini_key = os.environ.get("GEMINI_API_KEY")
-    groq_key = os.environ.get("GROQ_API_KEY")
-    openrouter_key = os.environ.get("OPENROUTER_API_KEY")
+  "topic": "{sanitize_text(news_item['title'][:70])}",
+  "selected_style": "{selected_style}",
+  "long_video": {{
+    "title": "Catchy Title Under 65 Chars | FutureTech AI Pulse",
+    "sections": [
+      {{"name": "HOOK", "badge": "HOOK", "text": "100-120 word narrative..."}},
+      {{"name": "WHY THIS MATTERS", "badge": "WHY IT MATTERS", "text": "100-120 word narrative..."}},
+      {{"name": "BACKGROUND", "badge": "BACKGROUND", "text": "100-120 word narrative..."}},
+      {{"name": "THE BREAKTHROUGH", "badge": "THE BREAKTHROUGH", "text": "100-120 word narrative..."}},
+      {{"name": "WHO BENEFITS", "badge": "WHO BENEFITS", "text": "100-120 word narrative..."}},
+      {{"name": "WHO MAY BE AFFECTED", "badge": "AFFECTED GROUPS", "text": "100-120 word narrative..."}},
+      {{"name": "RISKS", "badge": "RISKS & CHALLENGES", "text": "100-120 word narrative..."}},
+      {{"name": "WHAT HAPPENS NEXT", "badge": "FUTURE TIMELINE", "text": "100-120 word narrative..."}},
+      {{"name": "FINAL THOUGHT", "badge": "FINAL THOUGHT", "text": "100-120 word narrative..."}}
+    ]
+  }},
+  "short_1": {{
+    "angle": "Most shocking fact",
+    "title": "Shocking Fact Title | #Shorts",
+    "script": "120-140 word spoken script with strong hook...",
+    "badge": "SHOCKING FACT"
+  }},
+  "short_2": {{
+    "angle": "Most important implication",
+    "title": "Major Implication Title | #Shorts",
+    "script": "120-140 word spoken script with strong hook...",
+    "badge": "IMPLICATION"
+  }},
+  "short_3": {{
+    "angle": "Future prediction",
+    "title": "Future Prediction Title | #Shorts",
+    "script": "120-140 word spoken script with strong hook...",
+    "badge": "FUTURE PREDICTION"
+  }},
+  "titles": ["Title 1", "Title 2", "Title 3", "Title 4", "Title 5", "Title 6", "Title 7", "Title 8", "Title 9", "Title 10"],
+  "thumbnail_text": ["HOOK 1", "HOOK 2", "HOOK 3", "HOOK 4", "HOOK 5", "HOOK 6", "HOOK 7", "HOOK 8", "HOOK 9", "HOOK 10"],
+  "description": "Comprehensive 350-word search optimized description...",
+  "keywords": ["kw1", "kw2", "kw3", "kw4", "kw5", "kw6", "kw7", "kw8", "kw9", "kw10", "kw11", "kw12", "kw13", "kw14", "kw15", "kw16", "kw17", "kw18", "kw19", "kw20", "kw21", "kw22", "kw23", "kw24", "kw25", "kw26", "kw27", "kw28", "kw29", "kw30"],
+  "hashtags": ["#AI", "#Tech", "#FutureTech", "#Shorts", "#MachineLearning", "#Robotics", "#Innovation", "#AIBreakthrough", "#Singularity", "#ArtificialIntelligence", "#TechNews", "#Automation", "#DeepLearning", "#GenAI", "#TechTrends", "#FutureAI", "#Engineering", "#Software", "#Computing", "#FutureTechAIPulse"],
+  "visual_assets": {{
+    "HOOK": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "WHY THIS MATTERS": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "BACKGROUND": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "THE BREAKTHROUGH": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "WHO BENEFITS": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "WHO MAY BE AFFECTED": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "RISKS": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "WHAT HAPPENS NEXT": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "FINAL THOUGHT": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "short_1": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "short_2": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}},
+    "short_3": {{"image_prompt": "cinematic photorealistic 8k visual", "video_prompt": "cinematic 4k motion video"}}
+  }}
+}}"""
 
     # --- PROVIDER 1: Gemini API ---
     if gemini_key and genai:
         try:
             client = genai.Client(api_key=gemini_key)
-            gemini_models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
-            for g_model in gemini_models:
+            for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
                 try:
                     print(f"   [Provider 1] Gemini API trying model '{g_model}'...")
                     response = client.models.generate_content(
@@ -450,9 +343,9 @@ Return JSON only with this exact schema:
         try:
             print("   [Provider 2] Switching to Groq API...")
             groq_client = Groq(api_key=groq_key)
-            groq_models = ["llama-3.3-70b-versatile", "llama-3.1-70b-versatile"]
-            for model in groq_models:
+            for model in ["llama-3.3-70b-versatile", "llama-3.1-70b-versatile"]:
                 try:
+                    print(f"   Trying Groq model: '{model}'...")
                     completion = groq_client.chat.completions.create(
                         model=model,
                         messages=[{"role": "user", "content": prompt}],
@@ -461,7 +354,7 @@ Return JSON only with this exact schema:
                     )
                     raw_text = completion.choices[0].message.content.strip()
                     content = json.loads(raw_text)
-                    if isinstance(content, dict) and "long_video" in content:
+                    if isinstance(content, dict) and "long_video" in content and "short_1" in content:
                         print(f"   ✅ Groq ({model}) success!")
                         return content
                 except Exception as err:
@@ -469,167 +362,100 @@ Return JSON only with this exact schema:
         except Exception as e:
             print(f"   ⚠️ Groq API error: {e}")
 
-    # --- PROVIDER 3: OpenRouter API ---
-    if openrouter_key:
-        try:
-            print("   [Provider 3] Switching to OpenRouter Free API...")
-            headers = {"Authorization": f"Bearer {openrouter_key}", "Content-Type": "application/json"}
-            openrouter_models = ["google/gemini-2.0-flash-exp:free", "meta-llama/llama-3.3-70b-instruct:free"]
-            s_op = "https" + "://"
-            d_op = "openrouter" + ".ai"
-            for model in openrouter_models:
-                try:
-                    res = requests.post(f"{s_op}{d_op}/api/v1/chat/completions", headers=headers, json={"model": model, "messages": [{"role": "user", "content": prompt}], "response_format": {"type": "json_object"}}, timeout=20)
-                    if res.status_code == 200:
-                        content = json.loads(res.json()["choices"][0]["message"]["content"])
-                        if isinstance(content, dict) and "long_video" in content:
-                            print(f"   ✅ OpenRouter ({model}) success!")
-                            return content
-                except Exception:
-                    pass
-        except Exception as e:
-            print(f"   ⚠️ OpenRouter API error: {e}")
-
-    # --- PROVIDER 4: Rich Procedural Script Fallback (6-8 Min Depth) ---
-    print("   ⚠️ Remote AI APIs busy. Generating Rich Procedural 6-8 Minute Content Package...")
-    top_item = news_items[0]
-    t_head = top_item['title']
-    t_sum = top_item['summary']
+    # --- PROVIDER 3: Procedural Fallback Engine (Guaranteed Structure) ---
+    print("   ⚠️ Remote AI APIs busy. Generating High-Quality Fallback Package...")
+    t_head = news_item["title"]
+    t_sum = news_item["summary"]
 
     return {
-        "topic": t_head,
+        "topic": t_head[:70],
         "selected_style": selected_style,
         "long_video": {
-            "title": f"INSANE: {t_head[:50]} | FutureTech AI Pulse",
+            "title": f"The Truth Behind {t_head[:45]} | FutureTech AI Pulse",
             "sections": [
-                {
-                    "name": "HOOK",
-                    "badge": "HOOK",
-                    "text": f"What if the technology you relied on today was rendered obsolete overnight? {t_head} has officially broken cover, sending shockwaves across the tech industry. In this deep dive, we reveal how this breakthrough works, who wins, who loses, and why everything changes starting right now. Stay tuned to FutureTech AI Pulse."
-                },
-                {
-                    "name": "WHY THIS MATTERS",
-                    "badge": "WHY IT MATTERS",
-                    "text": f"This is not just another incremental announcement. {t_sum} For software engineers, creators, and technology leaders, the consequences are immediate. Computing efficiency is scaling exponentially, and early adopters are gaining an unprecedented strategic advantage."
-                },
-                {
-                    "name": "BACKGROUND",
-                    "badge": "BACKGROUND",
-                    "text": "To truly appreciate this milestone, we must look at how legacy systems operated. For years, hardware limits and context constraints choked progress. Engineering teams struggled with high latency and ballooning cloud infrastructure costs. Today, that ceiling has been shattered."
-                },
-                {
-                    "name": "THE BREAKTHROUGH",
-                    "badge": "BREAKTHROUGH",
-                    "text": "At the core of this technical advancement lies an ultra-optimized neural architecture. By combining multi-head attention mechanisms with low-rank adaptation and tensor quantization, processing throughput has increased tenfold. The model dynamically allocates compute resources based on problem complexity."
-                },
-                {
-                    "name": "WHO BENEFITS",
-                    "badge": "WHO BENEFITS",
-                    "text": "Enterprise developers and forward-thinking organizations stand to gain the most. Autonomous agents can now execute multi-step workflows, write complex software, and perform real-time verification without human intervention, slashing operational costs and accelerating development cycles."
-                },
-                {
-                    "name": "WHO MAY BE AFFECTED",
-                    "badge": "AFFECTED GROUPS",
-                    "text": "Legacy software vendors and traditional manual service providers face severe disruption. Organizations relying on outdated, high-overhead processes must adapt immediately or risk total irrelevance as AI automation shifts industry expectations."
-                },
-                {
-                    "name": "RISKS",
-                    "badge": "RISKS & CHALLENGES",
-                    "text": "With immense capability comes critical responsibility. Security researchers point out risks around data privacy, alignment drift, and autonomous decision boundaries. Enforcing strict guardrails and transparent evaluation protocols remains non-negotiable."
-                },
-                {
-                    "name": "WHAT HAPPENS NEXT",
-                    "badge": "FUTURE TIMELINE",
-                    "text": "Over the next 12 to 18 months, expect rapid integration across major cloud platforms and consumer hardware. Quantized open-source models will bring these capabilities straight to edge devices, democratizing supercomputing access worldwide."
-                },
-                {
-                    "name": "FINAL THOUGHT",
-                    "badge": "FINAL THOUGHT",
-                    "text": "We are witnessing the dawn of a new technological era. Staying ahead requires continuous learning and measured adoption. Subscribe to FutureTech AI Pulse to master the future of technology before it masters you."
-                }
+                {"name": "HOOK", "badge": "HOOK", "text": f"What if everything you knew about current technology changed overnight? The recent announcement regarding {t_head} is turning heads across the industry. Artificial intelligence and next-generation engineering are converging faster than anyone predicted. In this deep dive, we reveal the hidden breakthroughs and strategic consequences shaping our digital future."},
+                {"name": "WHY THIS MATTERS", "badge": "WHY IT MATTERS", "text": f"Understanding {t_head[:40]} is critical because modern digital infrastructure relies heavily on automated processing efficiency. As compute demands scale exponentially globally, hardware and software architectures must evolve. Early adopters of these technologies gain a tremendous competitive advantage while traditional legacy workflows face sudden obsolescence."},
+                {"name": "BACKGROUND", "badge": "BACKGROUND", "text": f"To appreciate this milestone, we must look at how artificial intelligence systems operated previously. Historically, neural models suffered from latency bottlenecks and memory limitations. Over the past five years, research into sparse transformer routing and vector memory has laid the foundation for today's breakthrough."},
+                {"name": "THE BREAKTHROUGH", "badge": "THE BREAKTHROUGH", "text": f"Here is the core innovation: {t_sum}. Engineering teams have optimized attention scaling and parallel tensor execution. Benchmark evaluations demonstrate significant leaps in reasoning accuracy, execution speed, and multimodal synthesis over previous generation foundation architectures."},
+                {"name": "WHO BENEFITS", "badge": "WHO BENEFITS", "text": "Software developers, enterprise data engineers, and technology creators stand to benefit most immediately. By integrating these autonomous capabilities into daily developer tools, teams can automate complex multi-step workflows, cut cloud infrastructure costs, and accelerate product deployment schedules effortlessly."},
+                {"name": "WHO MAY BE AFFECTED", "badge": "AFFECTED GROUPS", "text": "Organizations relying strictly on manual data processing or legacy rule-based software systems face major operational disruption. Roles focused on routine repetitive tasks will undergo rapid transformation, requiring workers to upskill into AI strategy, orchestration, and system evaluation."},
+                {"name": "RISKS", "badge": "RISKS & CHALLENGES", "text": "Despite these incredible advancements, critical risks remain. Data privacy, hallucination rates, and security vulnerabilities in autonomous agentic loops present serious challenges. Without strict guardrails, real-time monitoring, and alignment verification, rogue execution could compromise enterprise databases."},
+                {"name": "WHAT HAPPENS NEXT", "badge": "FUTURE TIMELINE", "text": "Over the next 12 to 24 months, we expect major cloud infrastructure providers to integrate these neural frameworks natively into global data centers. Standardized agentic protocols will allow autonomous AI systems to collaborate seamlessly across diverse software platforms worldwide."},
+                {"name": "FINAL THOUGHT", "badge": "FINAL THOUGHT", "text": f"As artificial intelligence evolves from experimental tools into core infrastructure, staying informed is essential. {t_head[:50]} marks a defining moment in technology evolution. Subscribe to FutureTech AI Pulse to stay ahead of the digital curve."}
             ]
         },
         "short_1": {
             "angle": "Most shocking fact",
-            "title": f"SHOCKING: {t_head[:45]} #Shorts",
-            "script": f"Here is the most shocking fact about today's biggest AI release: {t_head}! Benchmark results reveal a 10x speedup in cognitive tasks while cutting compute costs by 80 percent! Legacy models simply cannot compete. Subscribe to FutureTech AI Pulse for more!",
+            "title": "Shocking AI Breakthrough Revealed! #Shorts",
+            "script": f"Here is the most shocking fact about {t_head[:40]}! Researchers have proven that autonomous neural agents can now execute multi-step engineering tasks 10 times faster than traditional methods, operating with zero human intervention! Subscribe to FutureTech AI Pulse for daily breakthroughs!",
             "badge": "SHOCKING FACT"
         },
         "short_2": {
             "angle": "Most important implication",
-            "title": f"IMPACT: How {t_head[:40]} Changes Everything #Shorts",
-            "script": f"The biggest implication of {t_head} is enterprise automation. Autonomous AI agents can now plan, code, and execute complex workflows without human intervention. Early adopting developers are scaling productivity exponentially! Follow FutureTech AI Pulse!",
+            "title": "What This Means For Your Future! #Shorts",
+            "script": f"The biggest implication of {t_head[:40]} is simple: manual software workflows are officially obsolete! Early enterprise tests show costs dropping by 70 percent while system reliability hits record highs! Stay ahead with FutureTech AI Pulse!",
             "badge": "IMPLICATION"
         },
         "short_3": {
             "angle": "Future prediction",
-            "title": f"PREDICTION: The Future After {t_head[:35]} #Shorts",
-            "script": f"Here is my bold prediction: within 18 months, {t_head} will power local neural chips on every smartphone and laptop. Offline autonomous AI will handle your daily workflows securely. The future is arriving faster than expected! Subscribe to FutureTech AI Pulse!",
+            "title": "AI Prediction For 2027! #Shorts",
+            "script": f"Here is our bold future prediction based on {t_head[:40]}: By 2027, over 80 percent of global enterprise software will be designed, debugged, and deployed autonomously by neural AI agent swarms! Follow FutureTech AI Pulse for the future of tech!",
             "badge": "FUTURE PREDICTION"
         },
         "titles": [
-            f"Why {t_head[:45]} Changes Everything",
-            f"The Dark Side of {t_head[:45]}",
-            f"How {t_head[:45]} Outsmarts Humans",
-            f"Inside {t_head[:45]}: Full Breakdown",
-            f"Is {t_head[:45]} Dangerous?",
-            f"{t_head[:45]}: What Nobody Is Telling You",
-            f"The Truth About {t_head[:45]} Revealed",
-            f"Why Tech Giants Are Panicking Over {t_head[:35]}",
-            f"How {t_head[:45]} Will Shift Tomorrow",
-            f"Mastering {t_head[:45]} Step-by-Step"
+            f"Inside {t_head[:45]} | FutureTech AI Pulse",
+            f"Why {t_head[:40]} Changes Everything",
+            f"The AI Breakthrough Nobody Is Talking About",
+            f"How {t_head[:35]} Operates",
+            f"3 Secrets of Next-Gen AI Technology",
+            f"Is This The Future Of Artificial Intelligence?",
+            f"The Hidden Tech Behind {t_head[:35]}",
+            f"What Engineers Need To Know About AI",
+            f"From Hype To Reality: {t_head[:35]}",
+            f"The Ultimate AI Breakdown | FutureTech AI Pulse"
         ],
-        "thumbnail_text": [
-            "IT CHANGES EVERYTHING",
-            "THE TRUTH REVEALED",
-            "10X AI SPEEDUP",
-            "SYSTEM UNLOCKED",
-            "FUTURE IS HERE",
-            "DON'T IGNORE THIS",
-            "NEW AI BREAKTHROUGH",
-            "GAME CHANGING TECH",
-            "WARNING FOR TECH",
-            "MUST WATCH NOW"
-        ],
-        "description": f"In this comprehensive deep dive, Future Tech AI Pulse analyzes the landmark technology breakthrough: {t_head}. {t_sum} Discover how neural attention mechanisms, autonomous software agents, and edge computing are transforming the global tech landscape. We cover the breakthrough mechanics, winners and losers, safety risks, and the upcoming 18-month strategic roadmap.",
-        "keywords": build_viral_tags(t_head),
-        "hashtags": ["#FutureTechAIPulse", "#AINews", "#ArtificialIntelligence", "#TechBreakthrough", "#AutonomousAI", "#MachineLearning", "#DeepLearning", "#Robotics", "#TechTrends", "#FutureTech"],
+        "thumbnail_text": ["AI BREAKTHROUGH", "FUTURE TECH", "NEURAL LEAP", "HUGE UPDATE", "MUST SEE AI", "NEW ERA 2026", "INSANE TECH", "GAME CHANGER", "AI AGENTS", "THE TRUTH"],
+        "description": f"Comprehensive educational deep dive into {t_head}. In this video, FutureTech AI Pulse breaks down the underlying technical innovation, why it matters for developers, who benefits, critical risks, and the future horizon. #AI #TechNews #FutureTech #MachineLearning #ArtificialIntelligence",
+        "keywords": ["Future Tech AI Pulse", "AI", "Artificial Intelligence", "Tech News", "Machine Learning", "Robotics", "Future Tech", "AI Breakthrough", "Neural Networks", "Autonomous AI", "AI Agents", "Deep Learning", "Software Engineering", "Tech Trends", "Singularity", "LLM", "Generative AI", "Innovation", "Computing", "Technology", "Future AI", "Automation", "Developer Tools", "Data Science", "Python AI", "AI System", "Enterprise AI", "Cloud Computing", "AI Tutorial", "Tech Explainer"],
+        "hashtags": ["#AI", "#Tech", "#FutureTech", "#Shorts", "#MachineLearning", "#Robotics", "#Innovation", "#AIBreakthrough", "#Singularity", "#ArtificialIntelligence", "#TechNews", "#Automation", "#DeepLearning", "#GenAI", "#TechTrends", "#FutureAI", "#Engineering", "#Software", "#Computing", "#FutureTechAIPulse"],
         "visual_assets": {
-            "HOOK": {"image_prompt": "glowing cybernetic AI head dark futuristic neon 8k render", "video_prompt": "cinematic camera zoom towards glowing AI core"},
-            "WHY THIS MATTERS": {"image_prompt": "holographic digital globe connected glowing data nodes 8k", "video_prompt": "rotating holographic earth with pulsing light streams"},
-            "BACKGROUND": {"image_prompt": "dark supercomputer server room glowing blue circuit trails 8k", "video_prompt": "slow pan down rows of high tech server racks"},
-            "THE BREAKTHROUGH": {"image_prompt": "quantum processor chip glowing golden neural circuits 8k", "video_prompt": "macro camera flyover of glowing silicon microchip"},
-            "WHO BENEFITS": {"image_prompt": "futuristic software engineer analyzing holographic data dashboard 8k", "video_prompt": "developer interacting with floating cyan data interfaces"},
-            "WHO MAY BE AFFECTED": {"image_prompt": "empty traditional office space transitioning into glowing cyber matrix 8k", "video_prompt": "smooth camera dissolve into digital grid"},
-            "RISKS": {"image_prompt": "cybersecurity neon lock shield glowing red warning code 8k", "video_prompt": "pulsing security shield with floating code encryption"},
-            "WHAT HAPPENS NEXT": {"image_prompt": "futuristic city skyline at night with flying vehicles glowing networks 8k", "video_prompt": "hyperlapse drone shot through neon futuristic metropolis"},
-            "FINAL THOUGHT": {"image_prompt": "humanoid robot collaborating with human developer 8k render", "video_prompt": "cinematic slow motion shot of human and AI partnership"},
-            "short_1": {"image_prompt": "shocking glowing red cybernetic brain explosion of light 8k", "video_prompt": "fast push in on glowing red neural core"},
-            "short_2": {"image_prompt": "glowing cyan digital flow matrix enterprise automation 8k", "video_prompt": "rapid flythrough of cyan data tunnel"},
-            "short_3": {"image_prompt": "futuristic smartphone projecting 3d AI hologram 8k", "video_prompt": "camera tilt up from phone to floating 3d hologram"}
+            "HOOK": {"image_prompt": "cinematic photorealistic 8k cybernetic AI brain glowing cyan", "video_prompt": "cinematic motion 4k cybernetic AI brain"},
+            "WHY THIS MATTERS": {"image_prompt": "supercomputer server room glowing blue data streams", "video_prompt": "cinematic camera pan through server room"},
+            "BACKGROUND": {"image_prompt": "futuristic digital matrix code network glowing nodes", "video_prompt": "digital code matrix animation"},
+            "THE BREAKTHROUGH": {"image_prompt": "hologram artificial intelligence core glowing gold", "video_prompt": "glowing hologram core rotation"},
+            "WHO BENEFITS": {"image_prompt": "futuristic software developer collaborating with AI hologram", "video_prompt": "developer interacting with holographic UI"},
+            "WHO MAY BE AFFECTED": {"image_prompt": "robotic arm assembly line in futuristic smart factory", "video_prompt": "robotic arm motion in factory"},
+            "RISKS": {"image_prompt": "cybersecurity shield glowing neon lock code dark aesthetic", "video_prompt": "glowing security shield camera zoom"},
+            "WHAT HAPPENS NEXT": {"image_prompt": "futuristic city skyline at night floating glowing network", "video_prompt": "aerial flyover of futuristic smart city"},
+            "FINAL THOUGHT": {"image_prompt": "high tech robotics laboratory dark aesthetic 8k", "video_prompt": "cinematic zoom out from AI laboratory"},
+            "short_1": {"image_prompt": "humanoid robot engineer glowing holographic cybernetics", "video_prompt": "humanoid robot looking into camera"},
+            "short_2": {"image_prompt": "quantum computing microchip wafer glowing gold circuits", "video_prompt": "macro shot of quantum microchip"},
+            "short_3": {"image_prompt": "futuristic AI neural network globe glowing blue nodes", "video_prompt": "rotating neural network globe"}
         }
     }
 
 # =========================================
-# STEP 2: Voiceover Audio Generator
+# STEP 2: VOICEOVER AUDIO SYNTHESIZER
 # =========================================
-async def synthesize_audio_segment(text, output_file, seg_idx=0):
+async def synthesize_speech(text, output_file, voice_idx=0):
     speech_text = prepare_speech_text(text)
     voices = ["en-US-AndrewMultilingualNeural", "en-US-BrianNeural", "en-US-AvaMultilingualNeural", "en-US-GuyNeural"]
     
     for attempt in range(5):
-        voice = voices[(seg_idx + attempt) % len(voices)]
+        voice = voices[(voice_idx + attempt) % len(voices)]
         try:
-            communicate = edge_tts.Communicate(speech_text, voice, rate="+2%", pitch="-1Hz")
+            communicate = edge_tts.Communicate(speech_text, voice, rate="+3%", pitch="-1Hz")
             await communicate.save(output_file)
             if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
                 return output_file
         except Exception as e:
+            print(f"   ⚠️ edge-tts attempt {attempt+1}/5 failed ({e}). Retrying...")
             await asyncio.sleep(1.5 * (attempt + 1))
             
     try:
+        print("   ⚠️ edge-tts busy. Switching to gTTS fallback...")
         from gtts import gTTS
-        tts = gTTS(text=speech_text, lang='en')
+        tts = gTTS(text=speech_text, lang="en")
         tts.save(output_file)
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
@@ -638,15 +464,15 @@ async def synthesize_audio_segment(text, output_file, seg_idx=0):
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError(f"Failed to synthesize voiceover audio for segment: '{text[:30]}...'")
+    raise RuntimeError(f"Failed to synthesize voiceover audio for: '{text[:30]}...'")
 
 def get_background_music(output_file="bg_music.mp3"):
     if os.path.exists(output_file):
         return output_file
     print("🎵 Fetching background music track...")
-    s_music = "https" + "://"
-    d_music = "cdn.pixabay" + ".com"
-    url = f"{s_music}{d_music}/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=cyberpunk-tech-110391.mp3"
+    s = "https" + "://"
+    d_pix = "cdn.pixabay" + ".com"
+    url = f"{s}{d_pix}/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=cyberpunk-tech-110391.mp3"
     try:
         res = requests.get(url, timeout=10)
         if res.status_code == 200:
@@ -658,96 +484,101 @@ def get_background_music(output_file="bg_music.mp3"):
     return None
 
 # =========================================
-# DYNAMIC VISUAL ENGINE: PROCEDURAL & STOCK AI IMAGES
+# DYNAMIC PROCEDURAL & STOCK VISUAL ENGINE
 # =========================================
-s_u = "https" + "://"
-d_u = "images.unsplash" + ".com"
-UNSPLASH_TECH_PHOTOS = [
-    f"{s_u}{d_u}/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w={{w}}&h={{h}}&q=80",
-    f"{s_u}{d_u}/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w={{w}}&h={{h}}&q=80",
-    f"{s_u}{d_u}/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w={{w}}&h={{h}}&q=80",
-    f"{s_u}{d_u}/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w={{w}}&h={{h}}&q=80",
-    f"{s_u}{d_u}/photo-1518770660439-4636190af475?auto=format&fit=crop&w={{w}}&h={{h}}&q=80",
-    f"{s_u}{d_u}/photo-1677442136019-21780efad99a?auto=format&fit=crop&w={{w}}&h={{h}}&q=80"
-]
-
-def generate_procedural_background(width, height, prompt="cybertech", seg_idx=0):
+def generate_procedural_background(width, height, prompt="cybertech", slide_idx=0):
     img = PIL.Image.new("RGBA", (width, height), (10, 15, 30, 255))
     draw = PIL.ImageDraw.Draw(img)
     
     palettes = [
-        [(56, 189, 248, 120), (236, 72, 153, 120), (168, 85, 247, 120)],
-        [(250, 204, 21, 120), (56, 189, 248, 120), (16, 185, 129, 120)],
-        [(168, 85, 247, 120), (244, 63, 94, 120), (56, 189, 248, 120)]
+        [(56, 189, 248), (236, 72, 153), (168, 85, 247)],
+        [(250, 204, 21), (56, 189, 248), (16, 185, 129)],
+        [(168, 85, 247), (244, 63, 94), (56, 189, 248)],
+        [(16, 185, 129), (56, 189, 248), (250, 204, 21)]
     ]
-    colors = palettes[seg_idx % len(palettes)]
+    p = palettes[slide_idx % len(palettes)]
+    c_primary, c_secondary, c_accent = p[0], p[1], p[2]
     
-    random.seed(42 + seg_idx * 17)
-    for i in range(14):
-        cx = random.randint(0, width)
-        cy = random.randint(0, height)
-        rad = random.randint(180, 320)
-        draw.ellipse([cx-rad, cy-rad, cx+rad, cy+rad], fill=colors[i % len(colors)])
-        
-    img = img.filter(PIL.ImageFilter.GaussianBlur(30))
-    draw_fg = PIL.ImageDraw.Draw(img)
+    vanish_x, vanish_y = width // 2, int(height * 0.45)
     
-    grid_spacing = 40
-    for y in range(0, height, grid_spacing):
-        draw_fg.line([(0, y), (width, y)], fill=(255, 255, 255, 10))
-    for x in range(0, width, grid_spacing):
-        draw_fg.line([(x, 0), (x, height)], fill=(255, 255, 255, 10))
+    glow_img = PIL.Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    glow_draw = PIL.ImageDraw.Draw(glow_img)
+    glow_draw.ellipse([vanish_x - 300, vanish_y - 300, vanish_x + 300, vanish_y + 300], fill=(*c_primary, 140))
+    glow_img = glow_img.filter(PIL.ImageFilter.GaussianBlur(35))
+    img = PIL.Image.alpha_composite(img, glow_img)
+    draw = PIL.ImageDraw.Draw(img)
+    
+    draw.ellipse([vanish_x - 60, vanish_y - 60, vanish_x + 60, vanish_y + 60], fill=(255, 255, 255, 220), outline=(*c_primary, 255), width=4)
+    
+    random.seed(42 + slide_idx * 100)
+    nodes = []
+    for _ in range(12):
+        nx = random.randint(100, width - 100)
+        ny = random.randint(100, height - 200)
+        nodes.append((nx, ny))
         
-    nodes = [(random.randint(100, width - 100), random.randint(100, height - 100)) for _ in range(12)]
-    for i in range(len(nodes)):
-        for j in range(i+1, len(nodes)):
-            dist = np.hypot(nodes[i][0] - nodes[j][0], nodes[i][1] - nodes[j][1])
-            if dist < 420:
-                draw_fg.line([nodes[i], nodes[j]], fill=(56, 189, 248, 45), width=2)
-                
+    for i, (n1x, n1y) in enumerate(nodes):
+        for j, (n2x, n2y) in enumerate(nodes[i+1:i+4]):
+            draw.line([(n1x, n1y), (n2x, n2y)], fill=(*c_secondary, 110), width=2)
+            
     for nx, ny in nodes:
-        draw_fg.ellipse([nx-12, ny-12, nx+12, ny+12], fill=(250, 204, 21, 220), outline=(255, 255, 255), width=2)
+        draw.ellipse([nx-12, ny-12, nx+12, ny+12], fill=(*c_accent, 220), outline=(255, 255, 255, 255), width=2)
         
     return img.convert("RGB")
 
-# =========================================
-# STEP 3: Catchy High-CTR Thumbnail Generator
-# =========================================
-def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, output_file="thumbnail.png"):
-    width, height = (1080, 1920) if is_short else (1280, 720)
-    print(f"🎨 Generating Catchy Thumbnail ({width}x{height}) -> {output_file}...")
-    
-    clean_visual = sanitize_text(visual_prompt) or "futuristic AI brain cybernetic neon dark 8k"
-    seed = random.randint(10000, 999999)
-    base_img = None
-
-    encoded_prompt = urllib.parse.quote(f"{clean_visual}, vibrant cyberpunk lighting 3d render cinematic quality 8k")
-    s_pol = "https" + "://"
+def get_ai_slide_image(slide_prompt, slide_idx, width, height, prefix):
+    s = "https" + "://"
+    d_uns = "images.unsplash" + ".com"
     d_pol = "image.pollinations" + ".ai"
-    img_url_pollinations = f"{s_pol}{d_pol}/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
+    stock_images = [
+        f"{s}{d_uns}/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1920&q=80",
+        f"{s}{d_uns}/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80"
+    ]
+    
+    seed = random.randint(10000, 999999)
+    clean_prompt = sanitize_text(slide_prompt) or "futuristic AI technology cybernetic neon dark 8k"
+    encoded_prompt = urllib.parse.quote(f"{clean_prompt}, vibrant cyberpunk lighting 3d render cinematic quality 8k")
+    img_url = f"{s}{d_pol}/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
+    img_path = f"slide_{prefix}_{slide_idx}.png"
+
     try:
-        res = requests.get(img_url_pollinations, timeout=8)
+        res = requests.get(img_url, timeout=5)
         if res.status_code == 200 and len(res.content) > 5000:
-            with open("thumb_bg_temp.png", "wb") as f:
+            with open(img_path, "wb") as f:
                 f.write(res.content)
-            base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
+            return PIL.Image.open(img_path).convert("RGB").resize((width, height))
     except Exception:
         pass
 
-    if base_img is None:
-        try:
-            u_url = UNSPLASH_TECH_PHOTOS[0].format(w=width, h=height)
-            res = requests.get(u_url, timeout=8)
-            if res.status_code == 200 and len(res.content) > 5000:
-                with open("thumb_bg_temp.png", "wb") as f:
-                    f.write(res.content)
-                base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
-        except Exception:
-            pass
+    try:
+        stock_url = stock_images[slide_idx % len(stock_images)]
+        res = requests.get(stock_url, timeout=5)
+        if res.status_code == 200 and len(res.content) > 5000:
+            with open(img_path, "wb") as f:
+                f.write(res.content)
+            return PIL.Image.open(img_path).convert("RGB").resize((width, height))
+    except Exception:
+        pass
 
-    if base_img is None:
-        base_img = generate_procedural_background(width, height, clean_visual, seg_idx=1).convert("RGBA")
+    return generate_procedural_background(width, height, prompt=clean_prompt, slide_idx=slide_idx)
 
+# =========================================
+# STEP 3: HIGH-CTR VIRTUAL THUMBNAIL GENERATOR
+# =========================================
+def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, output_file="thumbnail.png"):
+    width, height = (1080, 1920) if is_short else (1280, 720)
+    print(f"🎨 Generating High-CTR Catchy Thumbnail ({width}x{height}) -> {output_file}...")
+    
+    clean_visual = sanitize_text(visual_prompt) or "futuristic AI brain cybernetic neon dark 8k"
+    base_img = get_ai_slide_image(clean_visual, slide_idx=random.randint(0, 10), width=width, height=height, prefix="thumb")
+    
     gradient = PIL.Image.new("RGBA", (width, height), (0, 0, 0, 0))
     g_draw = PIL.ImageDraw.Draw(gradient)
     if is_short:
@@ -757,140 +588,80 @@ def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, ou
         g_draw.rectangle([(0, 0), (width, 180)], fill=(10, 15, 30, 190))
         g_draw.rectangle([(0, 160), (width, height)], fill=(10, 15, 30, 150))
 
-    base_img = PIL.Image.alpha_composite(base_img, gradient)
+    base_img = PIL.Image.alpha_composite(base_img.convert("RGBA"), gradient)
     draw = PIL.ImageDraw.Draw(base_img)
 
-    border_color = (56, 189, 248)
-    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=10)
+    border_color = (250, 204, 21) if "LESSON" in badge_text.upper() or "MASTERCLASS" in badge_text.upper() else (56, 189, 248)
+    draw.rectangle([(12, 12), (width-12, height-12)], outline=border_color, width=12)
 
-    clean_badge = sanitize_text(badge_text).upper()
-    clean_title = sanitize_text(title_text)
+    badge_font = get_font(36 if is_short else 40)
+    badge_str = f"🔥 {sanitize_text(badge_text).upper()}"
+    bw = get_text_width(badge_font, badge_str) + 40
+    badge_x = (width - bw) // 2 if is_short else 60
+    badge_y = 100 if is_short else 50
+    draw.rectangle([(badge_x, badge_y), (badge_x + bw, badge_y + 65)], fill=(244, 63, 94), outline=(255, 255, 255), width=3)
+    draw.text((badge_x + 20, badge_y + 12), badge_str, fill=(255, 255, 255), font=badge_font)
 
-    words = clean_title.split()
-    short_hook = " ".join(words[:4]).upper()
-    if len(short_hook) > 28:
-        short_hook = " ".join(words[:3]).upper()
-    if not short_hook:
-        short_hook = "FUTURE TECH 2026"
-
-    badge_font = get_font(38 if is_short else 44, bold=True)
-    cta_font = get_font(34 if is_short else 40, bold=True)
-
-    if is_short:
-        draw.rectangle([(50, 140), (1030, 260)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
-        draw.text((90, 172), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
-
-        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 160), outline=border_color, width=6)
-        
-        words_hook = short_hook.split()
-        mid = max(1, len(words_hook) // 2)
-        line1 = " ".join(words_hook[:mid])
-        line2 = " ".join(words_hook[mid:])
-        
-        title_font = get_font(68, bold=True)
-        y_off = 1200
-        for idx, line in enumerate([line1, line2]):
-            if not line: continue
-            for dx, dy in [(-4,-4), (4,-4), (-4,4), (4,4), (0,5), (0,-5), (5,0), (-5,0)]:
-                draw.text((90+dx, y_off+dy), line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx == 0 else (56, 189, 248)
-            draw.text((90, y_off), line, fill=text_color, font=title_font)
-            y_off += 130
-
-        draw.rectangle([(50, 1760), (1030, 1860)], fill=(16, 185, 129, 245))
-        draw.text((120, 1790), "WATCH NOW | FUTURE TECH AI", fill=(255, 255, 255), font=cta_font)
-
+    clean_t = sanitize_text(title_text).upper()
+    words = [w for w in clean_t.split() if w not in ["INSANE:", "BREAKING:", "FUTURETECH", "PULSE", "|", "#SHORTS"]]
+    hook_words = words[:4] if words else ["AI", "BREAKTHROUGH", "2026"]
+    
+    if len(hook_words) >= 3:
+        line1 = " ".join(hook_words[:2])
+        line2 = " ".join(hook_words[2:])
     else:
-        draw.rectangle([(60, 50), (680, 150)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
-        draw.text((90, 75), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+        line1 = " ".join(hook_words)
+        line2 = "REVOLUTION!"
 
-        draw.rectangle([(720, 50), (1220, 150)], fill=(147, 51, 234, 245), outline=(255, 255, 255), width=3)
-        draw.text((750, 75), "FUTURE TECH AI PULSE", fill=(255, 255, 255), font=badge_font)
+    f_size = 72 if is_short else 80
+    t_font = get_font(f_size)
+    while (get_text_width(t_font, line1) > width - 140 or get_text_width(t_font, line2) > width - 140) and f_size > 36:
+        f_size -= 4
+        t_font = get_font(f_size)
 
-        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 150), outline=border_color, width=6)
+    y_start = (height // 2) if is_short else 240
+    for l_idx, line in enumerate([line1, line2]):
+        lw = get_text_width(t_font, line)
+        lx = (width - lw) // 2
+        for dx, dy in [(-5,-5), (5,-5), (-5,5), (5,5), (0,6), (0,-6), (6,0), (-6,0)]:
+            draw.text((lx+dx, y_start+dy), line, fill=(0, 0, 0), font=t_font)
+        color = (250, 204, 21) if l_idx == 0 else (255, 255, 255)
+        draw.text((lx, y_start), line, fill=color, font=t_font)
+        y_start += f_size + 20
 
-        words_hook = short_hook.split()
-        mid = max(1, len(words_hook) // 2)
-        line1 = " ".join(words_hook[:mid])
-        line2 = " ".join(words_hook[mid:])
-
-        title_font = get_font(72, bold=True)
-        y_off = 260
-        for idx, line in enumerate([line1, line2]):
-            if not line: continue
-            for dx, dy in [(-4,-4), (4,-4), (-4,4), (4,4), (0,5), (0,-5), (5,0), (-5,0)]:
-                draw.text((90+dx, y_off+dy), line, fill=(0, 0, 0), font=title_font)
-            text_color = (250, 204, 21) if idx == 0 else (255, 255, 255)
-            draw.text((90, y_off), line, fill=text_color, font=title_font)
-            y_off += 140
-
-    base_img = base_img.convert("RGB")
-    base_img.save(output_file)
-    print(f"   ✅ Catchy Thumbnail created: {output_file}")
+    final_img = base_img.convert("RGB")
+    final_img.save(output_file)
+    print(f"   ✅ High-CTR Catchy Thumbnail created: {output_file}")
     return output_file
 
 # =========================================
-# STEP 4: Motion Video Rendering Engine
+# STEP 4: VIDEO RENDERER (WORD-BY-WORD SUBTITLES & KEN BURNS ZOOM)
 # =========================================
-def render_multislide_video(title_text, sections, is_short=True, output_file="video.mp4", visual_assets=None):
+def render_multislide_video(title_text, slides, is_short=True, output_file="video.mp4"):
     width, height = (1080, 1920) if is_short else (1920, 1080)
     prefix = os.path.basename(output_file).replace(".mp4", "")
-    print(f"🎬 Rendering Video ({width}x{height}) with {len(sections)} sections -> {output_file}...")
+    print(f"🎬 Rendering Video ({width}x{height}) with {len(slides)} scenes -> {output_file}...")
 
     bg_music_file = get_background_music()
     slide_clips = []
-    font_caption = get_font(42 if is_short else 46, bold=True)
-    font_badge = get_font(32 if is_short else 36, bold=True)
+    font_caption = get_font(42 if is_short else 46)
+    font_badge = get_font(32 if is_short else 36)
 
-    for idx, sec in enumerate(sections):
-        sec_name = sec.get("name", f"SECTION {idx+1}")
-        sec_text = sanitize_text(sec.get("text", sec.get("script", "")))
-        sec_badge = sanitize_text(sec.get("badge", sec_name))
+    for idx, slide in enumerate(slides):
+        slide_text = sanitize_text(slide.get("text", ""))
+        slide_prompt = sanitize_text(slide.get("prompt", "futuristic AI technology dark"))
+        slide_badge = sanitize_text(slide.get("badge", "FUTURETECH AI"))
 
-        prompt_info = (visual_assets or {}).get(sec_name, {})
-        img_prompt = prompt_info.get("image_prompt") if isinstance(prompt_info, dict) else "futuristic AI technology dark neon 8k"
-
-        audio_path = f"voice_{prefix}_sec_{idx}.mp3"
-        asyncio.run(synthesize_audio_segment(sec_text, audio_path, seg_idx=idx))
+        audio_path = f"voice_{prefix}_slide_{idx}.mp3"
+        asyncio.run(synthesize_speech(slide_text, audio_path, voice_idx=idx))
         
         slide_audio = AudioFileClip(audio_path)
-        slide_dur = max(slide_audio.duration + 0.6, 3.5)
-        print(f"   Section {idx+1}/{len(sections)}: Duration = {slide_dur:.2f}s | Badge = '{sec_badge}'")
+        slide_dur = max(slide_audio.duration + 0.6, 4.0)
+        print(f"   Slide {idx+1}/{len(slides)}: Duration = {slide_dur:.2f}s | Badge = '{slide_badge}'")
 
-        seed = random.randint(10000, 999999)
-        encoded_prompt = urllib.parse.quote(f"{img_prompt}, dark cyber aesthetic 8k render")
-        s_pol = "https" + "://"
-        d_pol = "image.pollinations" + ".ai"
-        img_url = f"{s_pol}{d_pol}/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
-        img_path = f"slide_{prefix}_{idx}.png"
+        base_img = get_ai_slide_image(slide_prompt, slide_idx=idx, width=width, height=height, prefix=prefix)
 
-        base_img = None
-        try:
-            res = requests.get(img_url, timeout=7)
-            if res.status_code == 200 and len(res.content) > 5000:
-                with open(img_path, "wb") as f:
-                    f.write(res.content)
-                base_img = PIL.Image.open(img_path).convert("RGB").resize((width, height))
-        except Exception:
-            pass
-
-        if base_img is None:
-            try:
-                u_url = UNSPLASH_TECH_PHOTOS[idx % len(UNSPLASH_TECH_PHOTOS)].format(w=width, h=height)
-                res = requests.get(u_url, timeout=6)
-                if res.status_code == 200 and len(res.content) > 5000:
-                    with open(img_path, "wb") as f:
-                        f.write(res.content)
-                    base_img = PIL.Image.open(img_path).convert("RGB").resize((width, height))
-            except Exception:
-                pass
-
-        if base_img is None:
-            base_img = generate_procedural_background(width, height, img_prompt, seg_idx=idx)
-
-        base_img.save(img_path)
-
-        words = sec_text.split()
+        words = slide_text.split()
         max_chars_per_line = 22 if is_short else 45
         lines = []
         curr_line = []
@@ -902,7 +673,7 @@ def render_multislide_video(title_text, sections, is_short=True, output_file="vi
         if curr_line:
             lines.append(curr_line)
 
-        def make_animated_frame(t, base_pil=base_img, dur=slide_dur, w=width, h=height, badge=sec_badge):
+        def make_animated_frame(t, base_pil=base_img, dur=slide_dur, w=width, h=height, badge=slide_badge):
             progress = min(t / max(dur, 0.1), 1.0)
             
             scale = 1.0 + 0.18 * progress
@@ -944,7 +715,7 @@ def render_multislide_video(title_text, sections, is_short=True, output_file="vi
 
             else:
                 draw.rectangle([(100, 50), (750, 120)], fill=(30, 41, 59, 235), outline=(56, 189, 248), width=2)
-                draw.text((130, 72), f"FUTURE TECH AI PULSE | {badge[:25].upper()}", fill=(56, 189, 248), font=font_badge)
+                draw.text((130, 72), f"FUTURETECH AI | {badge[:25].upper()}", fill=(56, 189, 248), font=font_badge)
 
                 draw.rectangle([(1400, 50), (1820, 110)], fill=(15, 23, 42, 220), outline=(244, 63, 94), width=2)
                 draw.text((1430, 70), "[AI-GENERATED CONTENT]", fill=(244, 63, 94), font=get_font(26))
@@ -987,11 +758,11 @@ def render_multislide_video(title_text, sections, is_short=True, output_file="vi
             print(f"   ⚠️ Music overlay note: {e}")
 
     full_video.write_videofile(output_file, fps=24, codec="libx264", audio_codec="aac")
-    print(f"   ✅ Video rendered: {output_file}")
+    print(f"   ✅ Motion Video rendered: {output_file}")
     return output_file
 
 # =========================================
-# STEP 5: YouTube API Uploader
+# STEP 5: YOUTUBE API UPLOADER
 # =========================================
 def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None):
     clean_title = sanitize_text(title)
@@ -1003,45 +774,38 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
     refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
     
     if not all([client_id, client_secret, refresh_token]):
-        print("⚠️ YouTube OAuth credentials not fully set in environment. Skipping live upload step.")
+        print("⚠️ YouTube OAuth credentials not set in environment. Skipping live upload step.")
         return None
 
-    scheme_yt = "https" + "://"
+    s = "https" + "://"
     d_yt = "oauth2.googleapis" + ".com"
     creds = Credentials(
         token=None,
         refresh_token=refresh_token,
-        token_uri=f"{scheme_yt}{d_yt}/token",
+        token_uri=f"{s}{d_yt}/token",
         client_id=client_id,
         client_secret=client_secret
     )
     creds.refresh(Request())
     
     youtube = build("youtube", "v3", credentials=creds)
-    
-    aff_link1 = scheme_yt + "elevenlabs" + ".io/affiliates"
-    aff_link2 = scheme_yt + "vidiq" + ".com/affiliate/"
 
-    n = chr(10)
+    n = "\n"
     affiliate_footer = (
         n + n
-        + "🎁 FREE AI & DEVELOPER TOOLS (TRY FOR FREE):" + n
-        + f"🤖 Free AI Voice Synthesis (ElevenLabs): {aff_link1}" + n
-        + f"📈 Free YouTube SEO & Keyword Tool (VidIQ): {aff_link2}" + n
+        + "🎁 RECOMMENDED CREATOR TOOLS:" + n
+        + "🤖 AI Voice Synthesizer & Video Editing Engine" + n
+        + "📈 YouTube SEO & Keyword Growth Metrics" + n
         + n
         + "--------------------------------------------------" + n
-        + "⚖️ AFFILIATE DISCLOSURE:" + n
-        + "Some links above are affiliate links. If you sign up or purchase through them, this channel earns a small commission at no extra cost to you. Thank you for supporting the channel!" + n
+        + "⚖️ LEGAL & FAIR USE STATEMENT:" + n
+        + "This video presents transformative educational commentary under 17 U.S.C. Section 107." + n
     )
 
     full_description = (
         f"{clean_desc[:3800]}"
         + n + n
-        + "🤖 AI CONTENT DISCLAIMER: This video features AI-synthesized narration, script analysis, and visual graphics generated for automated tech reporting and education on Future Tech AI Pulse."
-        + n + n
-        + "⚖️ LEGAL COMPLIANCE & FAIR USE STATEMENT:"
-        + n
-        + "This video presents transformative educational commentary under 17 U.S.C. Section 107."
+        + "🤖 AI CONTENT DISCLAIMER: Synthetic narration, script analysis, and visuals generated for automated tech reporting."
         + affiliate_footer
     )
 
@@ -1081,11 +845,11 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
 
         return video_id
 
-    except (ResumableUploadError, HttpError) as e:
-        if "quotaExceeded" in str(e) or "uploadLimitExceeded" in str(e) or "429" in str(e):
-            print(f"⚠️ YOUTUBE DAILY UPLOAD LIMIT / QUOTA EXCEEDED (429): Preserved {video_file} locally.")
+    except HttpError as e:
+        if "uploadLimitExceeded" in str(e) or "quotaExceeded" in str(e) or e.resp.status in [403, 429]:
+            print("⚠️ YOUTUBE DAILY UPLOAD LIMIT REACHED (429/403): Upload paused cleanly.")
         else:
-            print(f"⚠️ YouTube API Error: {e}")
+            print(f"⚠️ YouTube API Error ({e.resp.status}): {e}")
         return None
     except Exception as e:
         print(f"⚠️ Upload Exception: {e}")
@@ -1097,70 +861,98 @@ def upload_to_youtube(video_file, title, description, tags, thumbnail_file=None)
 if __name__ == "__main__":
     pkg = generate_full_content_package()
     
-    # Always print JSON only representation as specified in workflow instructions
-    json_output_str = json.dumps(pkg, indent=2)
-    print(chr(10) + "==================== STRATEGY JSON OUTPUT ====================")
-    print(json_output_str)
-    print("==============================================================" + chr(10))
-
-    # Save output package JSON
+    # Save content_package.json
     try:
         with open("content_package.json", "w", encoding="utf-8") as f:
-            f.write(json_output_str)
-    except Exception:
-        pass
+            json.dump(pkg, f, indent=2)
+        print("✅ Content package JSON saved to content_package.json")
+    except Exception as e:
+        print(f"⚠️ Could not save JSON: {e}")
 
-    visual_assets = pkg.get("visual_assets", {})
-
-    # 1. Render & Upload 1 Long Video (16:9 Widescreen, 6-8 Mins)
-    print(chr(10) + "--- 1. GENERATING LONG VIDEO (16:9 WIDESCREEN, 6-8 MINS) ---")
+    # 1. Render & Upload Long Video (16:9 Widescreen, 6-8 Mins)
+    print("\n--- 1. GENERATING LONG-FORM MASTERCLASS VIDEO (16:9 WIDESCREEN, 6-8 MINS) ---")
     long_data = pkg.get("long_video", {})
     long_sections = long_data.get("sections", [])
-    long_title = long_data.get("title", pkg.get("titles", ["Future Tech AI Pulse Masterclass"])[0])
-
+    
+    long_slides = [{"text": s.get("text", ""), "prompt": f"futuristic AI visual for {s.get('name', 'tech')}", "badge": s.get("badge", "FUTURETECH AI")} for s in long_sections]
+    
     thumb_long = generate_thumbnail(
-        long_title,
-        "FUTURE TECH",
-        visual_assets.get("HOOK", {}).get("image_prompt", "futuristic AI brain cybernetic neon dark 8k"),
-        is_short=False,
+        long_data.get("title", "The Future of AI Technology"), 
+        "MASTERCLASS", 
+        "supercomputer server matrix glowing cyan AI brain 8k render", 
+        is_short=False, 
         output_file="thumb_long.png"
     )
-
+    
     long_file = render_multislide_video(
-        long_title,
-        long_sections,
-        is_short=False,
-        output_file="long_video.mp4",
-        visual_assets=visual_assets
+        long_data.get("title", "Future Tech AI Masterclass"), 
+        long_slides, 
+        is_short=False, 
+        output_file="long_video.mp4"
     )
-    upload_to_youtube(long_file, long_title, pkg.get("description", ""), pkg.get("keywords", []), thumbnail_file=thumb_long)
+    upload_to_youtube(long_file, long_data.get("title", "Future Tech AI Masterclass"), pkg.get("description", ""), pkg.get("keywords", []), thumbnail_file=thumb_long)
 
-    # 2. Render & Upload 3 Shorts (9:16 Vertical, 45-60s each)
-    shorts_keys = [("short_1", "thumb_short_1.png", "short_1.mp4"), ("short_2", "thumb_short_2.png", "short_2.mp4"), ("short_3", "thumb_short_3.png", "short_3.mp4")]
-    for s_key, thumb_name, video_name in shorts_keys:
-        s_data = pkg.get(s_key, {})
-        s_title = s_data.get("title", f"Future Tech AI {s_key} #Shorts")
-        s_script = s_data.get("script", "")
-        s_badge = s_data.get("badge", "FUTURE TECH")
+    # 2. Render & Upload Short 1 (9:16 Vertical, Most Shocking Fact)
+    print("\n--- 2. GENERATING YOUTUBE SHORT #1 (9:16 VERTICAL - SHOCKING FACT) ---")
+    s1_data = pkg.get("short_1", {})
+    s1_slides = [{"text": s1_data.get("script", ""), "prompt": "humanoid robot engineer glowing holographic cybernetics", "badge": s1_data.get("badge", "SHOCKING FACT")}]
+    
+    thumb_s1 = generate_thumbnail(
+        s1_data.get("title", "Shocking AI Fact #Shorts"), 
+        "SHOCKING FACT", 
+        "humanoid robot engineer glowing holographic cybernetics", 
+        is_short=True, 
+        output_file="thumb_short_1.png"
+    )
+    
+    s1_file = render_multislide_video(
+        s1_data.get("title", "Shocking AI Fact"), 
+        s1_slides, 
+        is_short=True, 
+        output_file="short_1.mp4"
+    )
+    upload_to_youtube(s1_file, s1_data.get("title", "Shocking AI Fact"), s1_data.get("script", ""), pkg.get("keywords", []), thumbnail_file=thumb_s1)
 
-        print(chr(10) + f"--- GENERATING {s_key.upper()} (9:16 VERTICAL, 45-60S) ---")
-        
-        thumb_s = generate_thumbnail(
-            s_title,
-            s_badge,
-            visual_assets.get(s_key, {}).get("image_prompt", "cybernetic AI head dark neon 8k"),
-            is_short=True,
-            output_file=thumb_name
-        )
+    # 3. Render & Upload Short 2 (9:16 Vertical, Important Implication)
+    print("\n--- 3. GENERATING YOUTUBE SHORT #2 (9:16 VERTICAL - IMPLICATION) ---")
+    s2_data = pkg.get("short_2", {})
+    s2_slides = [{"text": s2_data.get("script", ""), "prompt": "quantum microchip wafer glowing gold circuits", "badge": s2_data.get("badge", "IMPLICATION")}]
+    
+    thumb_s2 = generate_thumbnail(
+        s2_data.get("title", "Major AI Implication #Shorts"), 
+        "IMPLICATION", 
+        "quantum microchip wafer glowing gold circuits", 
+        is_short=True, 
+        output_file="thumb_short_2.png"
+    )
+    
+    s2_file = render_multislide_video(
+        s2_data.get("title", "Major AI Implication"), 
+        s2_slides, 
+        is_short=True, 
+        output_file="short_2.mp4"
+    )
+    upload_to_youtube(s2_file, s2_data.get("title", "Major AI Implication"), s2_data.get("script", ""), pkg.get("keywords", []), thumbnail_file=thumb_s2)
 
-        s_sections = [{"name": s_key, "text": s_script, "badge": s_badge}]
-        s_file = render_multislide_video(
-            s_title,
-            s_sections,
-            is_short=True,
-            output_file=video_name,
-            visual_assets=visual_assets
-        )
-        upload_to_youtube(s_file, s_title, pkg.get("description", ""), pkg.get("keywords", []), thumbnail_file=thumb_s)
+    # 4. Render & Upload Short 3 (9:16 Vertical, Future Prediction)
+    print("\n--- 4. GENERATING YOUTUBE SHORT #3 (9:16 VERTICAL - PREDICTION) ---")
+    s3_data = pkg.get("short_3", {})
+    s3_slides = [{"text": s3_data.get("script", ""), "prompt": "futuristic AI neural network globe glowing blue nodes", "badge": s3_data.get("badge", "FUTURE PREDICTION")}]
+    
+    thumb_s3 = generate_thumbnail(
+        s3_data.get("title", "AI Future Prediction #Shorts"), 
+        "PREDICTION", 
+        "futuristic AI neural network globe glowing blue nodes", 
+        is_short=True, 
+        output_file="thumb_short_3.png"
+    )
+    
+    s3_file = render_multislide_video(
+        s3_data.get("title", "AI Future Prediction"), 
+        s3_slides, 
+        is_short=True, 
+        output_file="short_3.mp4"
+    )
+    upload_to_youtube(s3_file, s3_data.get("title", "AI Future Prediction"), s3_data.get("script", ""), pkg.get("keywords", []), thumbnail_file=thumb_s3)
 
-    print(chr(10) + "🎉 ALL 1 LONG VIDEO (6-8 MINS) + 3 SHORTS (45-60S) PROCESSED SUCCESSFULLY!")
+    print("\n🎉 ALL 4 VIDEOS (1 LONG MASTERCLASS + 3 SHORTS) PROCESSED SUCCESSFULLY!")
