@@ -823,5 +823,65 @@
     "long_youtube_id": "ruyEvyq4qqA",
     "short_youtube_id": "hvwrEvGpMzs",
     "created_at": "2026-12-12T17:40:46.024245+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "news_to_impact_ai_release_filter",
+    "long_title": "Navigating Major AI Release Updates (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Release Filter #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "eHAkO3e0XYM",
+    "short_youtube_id": "1_2-ayIieKs",
+    "created_at": "2026-12-13T05:33:42.048937+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_hallucination_failure_modes",
+    "long_title": "AI Hallucination Failure Modes & Edge-Case Guards (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop AI Hallucination Traps #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "fbWyauRwM0Y",
+    "short_youtube_id": "qWYBBGuh1Ss",
+    "created_at": "2026-12-13T05:33:42.048937+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "rag_architecture_grounding",
+    "long_title": "Mastering RAG Architecture & Context Grounding (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Fixing RAG Hallucinations #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "JV8mdl2kClU",
+    "short_youtube_id": "vZGGqK0ySFM",
+    "created_at": "2026-12-13T05:33:42.048937+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "ai_code_refactoring_workflow",
+    "long_title": "AI Code Refactoring Workflow (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Code Refactoring #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "1nRTBGygKyE",
+    "short_youtube_id": "jl9VuBkv_9Y",
+    "created_at": "2026-12-13T05:33:42.048937+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "signal_vs_noise_frameworks",
+    "long_title": "Filtering AI Hype from Architecture (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop Chasing Every AI Launch #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_053342/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "VwE0Cj96mHM",
+    "short_youtube_id": "I9xqI8rwpvM",
+    "created_at": "2026-12-13T05:33:42.048937+00:00"
   }
 ]
