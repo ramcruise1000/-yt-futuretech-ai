@@ -943,5 +943,65 @@
     "long_youtube_id": "AVIF5x-UzyU",
     "short_youtube_id": "SrH0CFdcolI",
     "created_at": "2026-12-13T14:21:27.781581+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "news_impact_filter_ai_release",
+    "long_title": "Decoding the Latest AI Update: News to Impact (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Release Decoded #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "uz9_bmgvar0",
+    "short_youtube_id": "5t2cleyz2Wg",
+    "created_at": "2026-12-13T23:50:23.561441+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_latency_and_edge_case_failures",
+    "long_title": "Navigating AI Latency Traps & Edge-Case Failures (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Latency Traps Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "VpoMDj_Gvp0",
+    "short_youtube_id": "xAHlJL63cD8",
+    "created_at": "2026-12-13T23:50:23.561441+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "context_windows_vs_rag_architecture",
+    "long_title": "Why Huge Context Windows Won't Kill RAG (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why Million-Token Context Fails Production #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "Wuaf60H9yuI",
+    "short_youtube_id": "eqRom-6pXWA",
+    "created_at": "2026-12-13T23:50:23.561441+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "workflow_swap_rag_debugging",
+    "long_title": "Ditching Manual Debugging for Structured AI Workflows (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop Manual RAG Debugging #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "ax9unS_zynA",
+    "short_youtube_id": "8iDoCWEsSzc",
+    "created_at": "2026-12-13T23:50:23.561441+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_hype_vs_engineering_signal",
+    "long_title": "Separating AI Launch Hype From Durable Engineering (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Hype vs. Real Engineering #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-13_235023/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "o0VxfwbNhV8",
+    "short_youtube_id": "O5TNUxboDCE",
+    "created_at": "2026-12-13T23:50:23.561441+00:00"
   }
 ]
