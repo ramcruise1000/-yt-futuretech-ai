@@ -1063,5 +1063,65 @@
     "long_youtube_id": "5yJL6YZOjTU",
     "short_youtube_id": "J0s5ypKEg0o",
     "created_at": "2026-12-14T12:32:42.063425+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "fp4_moe_serving_impact",
+    "long_title": "FP4 MoE Inference: What Actually Changed (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "FP4 MoE Inference: Truth Behind the Hype #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "LVlsK6TNrrY",
+    "short_youtube_id": "4cjQGhPxmWo",
+    "created_at": "2026-12-15T05:28:30.337641+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "rag_hallucination_boundary_edge_cases",
+    "long_title": "RAG Hallucination Boundaries & Edge Cases (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop RAG Failures #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "rOG598G1J34",
+    "short_youtube_id": "w2vxDjzS7UI",
+    "created_at": "2026-12-15T05:28:30.337641+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "context_window_attention_economics",
+    "long_title": "Context Window Attention Economics (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Context Windows Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "0DBeFD1_bIs",
+    "short_youtube_id": "mDv_r8K6Pgg",
+    "created_at": "2026-12-15T05:28:30.337641+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "structured_prompt_chaining_workflow",
+    "long_title": "Structured Prompt Chaining vs Ad-Hoc Prompts (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Prompt Chaining Workflow #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "hz4_v04mhGE",
+    "short_youtube_id": "AZsbG5dPIOM",
+    "created_at": "2026-12-15T05:28:30.337641+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_agents_frameworks_vs_pure_code",
+    "long_title": "AI Agent Frameworks vs Pure Code: Signal vs Noise (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Frameworks vs Pure Code #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-15_052830/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "jIebw3cWcnM",
+    "short_youtube_id": "JpKm8ljPTUo",
+    "created_at": "2026-12-15T05:28:30.337641+00:00"
   }
 ]
