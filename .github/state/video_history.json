@@ -1243,5 +1243,65 @@
     "long_youtube_id": "cumHcjW4Zws",
     "short_youtube_id": "LCZQM51Xlw0",
     "created_at": "2026-12-16T03:51:22.813337+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "native_multi_token_prediction_inference",
+    "long_title": "Native Multi-Token Prediction Explained (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why Multi-Token Prediction Changes AI #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "HwSn3ed6jTc",
+    "short_youtube_id": "3F5n8TGZES4",
+    "created_at": "2026-12-16T19:03:49.513869+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_hallucination_failure_modes",
+    "long_title": "AI Hallucination Failure Modes (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Hallucination Traps #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "kbZ2jn2slLw",
+    "short_youtube_id": "jAsfml93jSE",
+    "created_at": "2026-12-16T19:03:49.513869+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "rag_architecture_real_outcomes",
+    "long_title": "RAG System Architecture Explained (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Fix Your RAG System #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "ZCNI3IaNp_M",
+    "short_youtube_id": "KjM7LmHEpo0",
+    "created_at": "2026-12-16T19:03:49.513869+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "ai_assisted_code_refactoring_workflow",
+    "long_title": "AI Code Refactoring Workflow (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Faster Code Refactoring #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "dv3iBVfCXrE",
+    "short_youtube_id": "6wyGxLsnzw8",
+    "created_at": "2026-12-16T19:03:49.513869+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_agent_framework_signal_vs_noise",
+    "long_title": "AI Agent Framework Signal vs Noise (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Agent Frameworks: Signal vs Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_190349/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "PzPkgrYxUwo",
+    "short_youtube_id": "eXirrdcz0mo",
+    "created_at": "2026-12-16T19:03:49.513869+00:00"
   }
 ]
