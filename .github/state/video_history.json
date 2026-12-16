@@ -1183,5 +1183,65 @@
     "long_youtube_id": "h2yZWv8TDck",
     "short_youtube_id": "ZLlY52BTZLM",
     "created_at": "2026-12-16T03:37:31.055203+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "news_to_impact_ai_release_filter",
+    "long_title": "Decoding the Latest AI Release: What Really Matters (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "New AI Release Decoded #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "zWYpA1fyZws",
+    "short_youtube_id": "NvqR4z640-s",
+    "created_at": "2026-12-16T03:51:22.813337+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_hallucination_edge_cases_guardrails",
+    "long_title": "AI Hallucination Failures in Production (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Stop AI Hallucinations Now #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "jhdbuK8JXOQ",
+    "short_youtube_id": "HlDSkdpbyQ8",
+    "created_at": "2026-12-16T03:51:22.813337+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "rag_architecture_deep_dive",
+    "long_title": "Mastering RAG Architecture for Production (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Why RAG Fails in Production #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "yeipZcaktDs",
+    "short_youtube_id": "8BWxFHd3rQ0",
+    "created_at": "2026-12-16T03:51:22.813337+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "workflow_swap_code_refactoring",
+    "long_title": "Legacy Code Refactoring Workflow Swap (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Code Refactor Workflow Swap #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "rQ0CPkDG5T4",
+    "short_youtube_id": "Btd0dyc8sSs",
+    "created_at": "2026-12-16T03:51:22.813337+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "hype_vs_reality_ai_frameworks",
+    "long_title": "AI Framework Hype vs Reality Check (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Framework Hype vs Reality #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-16_035122/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "cumHcjW4Zws",
+    "short_youtube_id": "LCZQM51Xlw0",
+    "created_at": "2026-12-16T03:51:22.813337+00:00"
   }
 ]
