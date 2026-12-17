@@ -1303,5 +1303,65 @@
     "long_youtube_id": "PzPkgrYxUwo",
     "short_youtube_id": "eXirrdcz0mo",
     "created_at": "2026-12-16T19:03:49.513869+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "gemini_1_5_pro_update",
+    "long_title": "Gemini 1.5 Pro Technical Breakdown (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Gemini 1.5 Pro Update #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/01_news_impact_filter/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/01_news_impact_filter/short_video/video.mp4",
+    "long_youtube_id": "aIvY31v8LlY",
+    "short_youtube_id": "I8qympC_sLM",
+    "created_at": "2026-12-17T02:17:28.308300+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_latency_traps_and_guardrails",
+    "long_title": "Navigating AI Latency Traps & Edge Cases (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "AI Latency Traps Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/02_failure_edge_cases/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/02_failure_edge_cases/short_video/video.mp4",
+    "long_youtube_id": "TppykBKSVQs",
+    "short_youtube_id": "W6iaFOdQRbA",
+    "created_at": "2026-12-17T02:17:28.308300+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "rag_retrieval_architecture",
+    "long_title": "Mastering RAG Retrieval Architectures (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "RAG Architecture Secrets #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/03_architecture_bridge/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/03_architecture_bridge/short_video/video.mp4",
+    "long_youtube_id": "Ti3uFqaJa-k",
+    "short_youtube_id": "uaxX2vZuAj8",
+    "created_at": "2026-12-17T02:17:28.308300+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "ai_assisted_code_refactoring_workflow",
+    "long_title": "AI-Assisted Code Refactoring Workflow (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "Smart Code Refactoring #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/04_workflow_swap/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/04_workflow_swap/short_video/video.mp4",
+    "long_youtube_id": "-pHM9Mmogek",
+    "short_youtube_id": "93uebx-354I",
+    "created_at": "2026-12-17T02:17:28.308300+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "signal_vs_noise_evals",
+    "long_title": "Evaluating LLM Evals: Signal vs. Noise (Full Masterclass) | FutureTech AI Pulse",
+    "short_title": "LLM Evals: Signal vs Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/05_signal_vs_noise/long_video/video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-17_021728/05_signal_vs_noise/short_video/video.mp4",
+    "long_youtube_id": "kYp1STJcpBo",
+    "short_youtube_id": "88W6GP4DWuM",
+    "created_at": "2026-12-17T02:17:28.308300+00:00"
   }
 ]
