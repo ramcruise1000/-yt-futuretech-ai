@@ -1423,5 +1423,41 @@
     "long_youtube_id": "pYqZuCYVeYA",
     "short_youtube_id": "xaub03R2yvQ",
     "created_at": "2026-12-17T08:50:36.358518+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "rag_architecture_real_outcomes",
+    "title": "How RAG Architecture Transforms Enterprise Knowledge Retrieval | FutureTech AI Pulse",
+    "short_title": "Mastering RAG Architecture #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_032756/01_architecture_bridge/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_032756/01_architecture_bridge/video_short.mp4",
+    "long_youtube_id": "uPfScJl6E34",
+    "short_youtube_id": "z0gKrl3xtp0",
+    "created_at": "2026-12-18T03:27:56.769823+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "workflow_swap_verification_ai",
+    "title": "Workflow Swap: Upgrading Manual Data Extraction to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "AI Workflow Swap & Verification #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_032756/02_workflow_swap/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_032756/02_workflow_swap/video_short.mp4",
+    "long_youtube_id": "QmqFqnCnyn0",
+    "short_youtube_id": "-765AVPj4Oo",
+    "created_at": "2026-12-18T03:27:56.769823+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "ai_agent_frameworks_signal_noise",
+    "title": "AI Agent Frameworks: Signal vs. Noise in Autonomous Architecture | FutureTech AI Pulse",
+    "short_title": "AI Agent Frameworks: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_032756/03_signal_vs_noise/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_032756/03_signal_vs_noise/video_short.mp4",
+    "long_youtube_id": "x34nr9sog-Y",
+    "short_youtube_id": "UHPCGuvoK-Q",
+    "created_at": "2026-12-18T03:27:56.769823+00:00"
   }
 ]
