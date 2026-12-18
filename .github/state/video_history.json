@@ -1459,5 +1459,41 @@
     "long_youtube_id": "x34nr9sog-Y",
     "short_youtube_id": "UHPCGuvoK-Q",
     "created_at": "2026-12-18T03:27:56.769823+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "context_windows_and_needle_retrieval",
+    "title": "How Large Context Windows Actually Process Information | FutureTech AI Pulse",
+    "short_title": "Inside AI Context Windows #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_151229/01_architecture_bridge/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_151229/01_architecture_bridge/video_short.mp4",
+    "long_youtube_id": "uG5exFXdm94",
+    "short_youtube_id": "hPEfr3NSJxQ",
+    "created_at": "2026-12-18T15:12:29.171394+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "code_refactoring_workflow_swap",
+    "title": "Workflow Swap: Upgrading Legacy Code Refactoring to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "AI Code Refactoring Workflow Swap #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_151229/02_workflow_swap/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_151229/02_workflow_swap/video_short.mp4",
+    "long_youtube_id": "GxivIGta1ys",
+    "short_youtube_id": "cFkK09DeIAk",
+    "created_at": "2026-12-18T15:12:29.171394+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "fine_tuning_adaptation_signal_check",
+    "title": "Model Fine-Tuning: Signal vs Noise in AI Engineering | FutureTech AI Pulse",
+    "short_title": "Model Fine-Tuning: Signal vs Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_151229/03_signal_vs_noise/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-18_151229/03_signal_vs_noise/video_short.mp4",
+    "long_youtube_id": "hbRtIpDS5yw",
+    "short_youtube_id": "DcNFpqXPF54",
+    "created_at": "2026-12-18T15:12:29.171394+00:00"
   }
 ]
