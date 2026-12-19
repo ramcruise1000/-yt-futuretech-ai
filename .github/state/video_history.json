@@ -1495,5 +1495,41 @@
     "long_youtube_id": "hbRtIpDS5yw",
     "short_youtube_id": "DcNFpqXPF54",
     "created_at": "2026-12-18T15:12:29.171394+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "workflow_swap_security_audit",
+    "title": "Workflow Swap: Upgrading Manual Vulnerability Scanning to AI-Assisted Security Audits | FutureTech AI Pulse",
+    "short_title": "Workflow Swap: AI Security Audits #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-19_142714/01_workflow_swap/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-19_142714/01_workflow_swap/video_short.mp4",
+    "long_youtube_id": "gBpWsnayMPA",
+    "short_youtube_id": "PP6maVPKzfg",
+    "created_at": "2026-12-19T14:27:14.555475+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_synthetic_data_signal_noise",
+    "title": "Synthetic Data Generation: Signal vs. Noise in AI Engineering | FutureTech AI Pulse",
+    "short_title": "Synthetic Data: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-19_142714/02_signal_vs_noise/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-19_142714/02_signal_vs_noise/video_short.mp4",
+    "long_youtube_id": "uwTeMRTosaU",
+    "short_youtube_id": "xJ_yHcvlYjw",
+    "created_at": "2026-12-19T14:27:14.555475+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "ai_hardware_acceleration_signal_noise",
+    "title": "AI Hardware Acceleration: Separating Signal From Noise | FutureTech AI Pulse",
+    "short_title": "AI Hardware Acceleration #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-19_142714/03_news_impact_filter/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-19_142714/03_news_impact_filter/video_short.mp4",
+    "long_youtube_id": "_dSxMFE0Gj4",
+    "short_youtube_id": "2mFgdpCe6sQ",
+    "created_at": "2026-12-19T14:27:14.555475+00:00"
   }
 ]
