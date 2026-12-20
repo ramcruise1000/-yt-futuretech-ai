@@ -1531,5 +1531,41 @@
     "long_youtube_id": "_dSxMFE0Gj4",
     "short_youtube_id": "2mFgdpCe6sQ",
     "created_at": "2026-12-19T14:27:14.555475+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_prompt_caching_signal_noise",
+    "title": "AI Prompt Caching: Signal vs. Noise in Cost and Latency Reduction | FutureTech AI Pulse",
+    "short_title": "AI Prompt Caching: Signal vs Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-20_144343/01_signal_vs_noise/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-20_144343/01_signal_vs_noise/video_short.mp4",
+    "long_youtube_id": "0UFnhQuECgs",
+    "short_youtube_id": "IhO7xIoqxU0",
+    "created_at": "2026-12-20T14:43:43.404250+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_multimodal_reasoning_models",
+    "title": "AI Multimodal Reasoning Models: Signal vs. Noise | FutureTech AI Pulse",
+    "short_title": "AI Multimodal Reasoning Models Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-20_144343/02_news_impact_filter/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-20_144343/02_news_impact_filter/video_short.mp4",
+    "long_youtube_id": "YpIAee8KLdM",
+    "short_youtube_id": "hwmho2t150w",
+    "created_at": "2026-12-20T14:43:43.404250+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "ai_hallucination_edge_cases_guardrails",
+    "title": "Real-World AI Failure Modes and Edge-Case Guardrails | FutureTech AI Pulse",
+    "short_title": "AI Failure Modes & Guardrails #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-20_144343/03_failure_edge_cases/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-20_144343/03_failure_edge_cases/video_short.mp4",
+    "long_youtube_id": "vPXB5bcWb5I",
+    "short_youtube_id": "E9O_EVKcgSc",
+    "created_at": "2026-12-20T14:43:43.404250+00:00"
   }
 ]
