@@ -1639,5 +1639,41 @@
     "long_youtube_id": "lBijmy5m9UI",
     "short_youtube_id": "CULIijuok58",
     "created_at": "2026-12-21T18:05:12.056806+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "llm_hallucination_guardrails_edge_cases",
+    "title": "Mitigating Hallucinations: Real-World Edge Cases and Guardrail Engineering | FutureTech AI Pulse",
+    "short_title": "LLM Hallucination Edge Cases & Guardrails #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-22_175448/01_failure_edge_cases/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-22_175448/01_failure_edge_cases/video_short.mp4",
+    "long_youtube_id": "BqhxgNcr9UY",
+    "short_youtube_id": "w3vg-hPrLD0",
+    "created_at": "2026-12-22T17:54:48.126618+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_agent_evaluation_harnesses",
+    "title": "Building Reliable AI Agent Evaluation Harnesses | FutureTech AI Pulse",
+    "short_title": "Mastering AI Agent Evaluation Harnesses #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-22_175448/02_architecture_bridge/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-22_175448/02_architecture_bridge/video_short.mp4",
+    "long_youtube_id": "EABtnw-KD8E",
+    "short_youtube_id": "zvGjlZjpC_o",
+    "created_at": "2026-12-22T17:54:48.126618+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "workflow_swap_api_spec_generation",
+    "title": "Workflow Swap: Upgrading Manual API Documentation to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "AI API Spec Generation Workflow Swap #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-22_175448/03_workflow_swap/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-22_175448/03_workflow_swap/video_short.mp4",
+    "long_youtube_id": "P1EZHWZ_-eI",
+    "short_youtube_id": "nT79pcqZak8",
+    "created_at": "2026-12-22T17:54:48.126618+00:00"
   }
 ]
