@@ -1,3 +1,6 @@
+import shutil
+import subprocess
+import urllib.parse
 # ==============================================================================
 # ANIMATED PRESENTER PIPELINE (v2): AUTONOMOUS 9:16 AI STORYTELLING SHORTS
 # ==============================================================================
@@ -6,13 +9,14 @@ import re
 import json
 import time
 import math
+import shutil
+import urllib.parse
 import socket
 import random
 import hashlib
 import asyncio
 import warnings
 import requests
-import urllib.parse
 import numpy as np
 from datetime import datetime
 
@@ -305,97 +309,112 @@ def select_unique_ai_topic(history_file: str = "posted_topics_history.json"):
     return selected, uploaded_titles, local_history
 
 
-# ==============================================================================
-# STEP 2: 5-ACT STORYTELLING & MACHINE-READABLE PRODUCTION PACKAGE
-# ==============================================================================
+
 def build_procedural_package(topic_item: dict) -> dict:
     title_raw = sanitize_text(topic_item.get("title", "How AI Thinks"))
     concept = sanitize_text(topic_item.get("concept", title_raw))
     source_url = topic_item.get("url", "arxiv.org")
     source_name = sanitize_text(topic_item.get("channel", "AI Research"))
 
-    scenes = [
+    long_scenes = [
         {
             "act": "Hook",
-            "timestamps": "0:00 - 0:08",
+            "timestamps": "0:00 - 0:25",
             "narration": (
-                f"What if an AI system could solve a problem in seconds, yet fail completely on a simple riddle? "
-                f"Behind '{concept}' lies a surprising secret about how machines actually reason."
+                f"What if an artificial intelligence system could write complex software in seconds, yet fail completely on a straightforward factual question? "
+                f"Behind '{concept}' lies a fascinating shift in how modern machines actually reason, verify evidence, and avoid silent errors. "
+                f"Today on FutureTech AI Pulse, we unpack how this breakthrough works from the ground up and why it changes every AI tool you use."
             ),
-            "animation_prompt": (
-                "2.5D/3D-inspired dark futuristic lab, glowing holographic puzzle cube floating in mid-air, "
-                "expressive animated AI host Alex looking puzzled with raised eyebrow, dramatic cyan rim lighting."
-            ),
-            "camera_direction": "Fast push-in from wide shot to medium close-up on holographic puzzle.",
+            "animation_prompt": "2.5D/3D-inspired dark futuristic lab, glowing holographic puzzle cube floating in mid-air, expressive animated AI host Alex, dramatic cyan rim lighting.",
+            "camera_direction": "Fast push-in from wide shot to medium close-up.",
             "audio_cue": "Subtle sci-fi riser and soft mystery chime.",
-            "on_screen_text": "WHY DO SMART AIS MISS SIMPLE CLUES?",
-            "highlight_word": "surprising",
+            "on_screen_text": "WHY SMART AI MISSES SIMPLE FACTS",
+            "highlight_word": "reason",
         },
         {
             "act": "Setup",
-            "timestamps": "0:08 - 0:25",
+            "timestamps": "0:25 - 1:00",
             "narration": (
-                "Imagine a junior engineer racing a midnight deadline. They ask an AI assistant for a verified system blueprint, "
-                "and the model responds with total confidence—except half the details are quietly fabricated. "
-                "Why would a system trained on billions of pages make such a confident mistake?"
+                "Imagine a software engineer working late before a major launch. They ask an AI assistant for an exact compliance rule or library specification, "
+                "and the model replies in a calm, authoritative tone—except two critical details are quietly invented. "
+                "This happens because traditional language models are trained to predict the most probable next token, not to check a live database of truth. "
+                "Without grounding, fluency can easily mask fabrication."
             ),
-            "animation_prompt": (
-                "3D-styled late-night developer desk, glowing dual monitors showing red warning alerts, "
-                "animated character Alex gesturing toward floating error cards with empathetic expression."
-            ),
-            "camera_direction": "Smooth lateral pan across glowing monitors to character reaction.",
+            "animation_prompt": "3D-styled late-night developer desk, glowing dual monitors showing red warning alerts, animated character Alex gesturing toward floating error cards.",
+            "camera_direction": "Smooth lateral pan across glowing monitors.",
             "audio_cue": "Low ambient synth pulse with subtle keyboard click.",
-            "on_screen_text": "CONFIDENT ANSWERS AREN'T ALWAYS FACTUAL",
-            "highlight_word": "confident",
+            "on_screen_text": "FLUENCY IS NOT THE SAME AS FACT",
+            "highlight_word": "predict",
+        },
+        {
+            "act": "Background",
+            "timestamps": "1:00 - 1:40",
+            "narration": (
+                "For years, the standard fix was simply making models larger and training them on more internet text. "
+                "While bigger models improved general reasoning, static weights still freeze knowledge at a single cutoff date. "
+                "Retraining a frontier model every time a policy, codebase, or research paper changes is slow and expensive. "
+                "Engineers needed a way to separate reasoning ability from raw memorized storage."
+            ),
+            "animation_prompt": "Holographic timeline showing neural network weights scaling up, transitioning into a modular architecture diagram.",
+            "camera_direction": "Slow orbit around modular holographic blocks.",
+            "audio_cue": "Steady rhythmic tech pulse.",
+            "on_screen_text": "SEPARATING REASONING FROM STORAGE",
+            "highlight_word": "modular",
         },
         {
             "act": "Discovery",
-            "timestamps": "0:25 - 1:00",
+            "timestamps": "1:40 - 2:25",
             "narration": (
-                f"Here is the turning point: instead of relying purely on memorized patterns, modern systems apply {concept}. "
-                f"Think of it like giving a brilliant student an open-book library right before an exam. "
-                f"Rather than guessing from faded memory, the system retrieves real evidence, compares context clues, "
-                f"and checks every step before speaking. Suddenly, accuracy jumps and wild guesses disappear."
+                f"That is where {concept} changes the game. Think of it like giving a sharp analyst an open-book library right before an exam. "
+                f"Instead of guessing from faded memory, the system first searches verified documents, pulls the exact relevant passages, "
+                f"and reasons over that live evidence before generating a single sentence. "
+                f"By anchoring outputs to inspectable sources, teams gain both fresher knowledge and clear traceability."
             ),
-            "animation_prompt": (
-                "Cinematic 3D holographic library opening in dark space, golden data beams connecting books to a glowing neural core, "
-                "Alex smiling and pointing to illuminated connection pathways."
-            ),
-            "camera_direction": "Orbiting 3D camera sweep around floating holographic library nodes.",
+            "animation_prompt": "Cinematic 3D holographic library opening in dark space, golden data beams connecting books to a glowing neural core.",
+            "camera_direction": "Orbiting 3D camera sweep around floating library nodes.",
             "audio_cue": "Warm uplifting chord swell and crisp digital lock-in sound.",
-            "on_screen_text": "OPEN-BOOK REASONING BEATS GUESSING",
-            "highlight_word": "retrieves",
+            "on_screen_text": "OPEN-BOOK REASONING IN REAL TIME",
+            "highlight_word": "evidence",
         },
         {
             "act": "Explanation",
-            "timestamps": "1:00 - 1:40",
+            "timestamps": "2:25 - 3:10",
             "narration": (
-                "Let us picture how this works under the hood. First, your question is translated into a mathematical coordinate—a map of meaning. "
-                "Next, the engine scans verified knowledge vaults to pull the closest matching facts, not just matching keywords. "
-                "Finally, it weaves those verified passages into a clear, grounded answer. "
-                "Of course, it is not magic: if the underlying source library is messy or outdated, the answer will still reflect those limits."
+                "Under the hood, the pipeline runs in three clean stages. First, your query is converted into a numerical coordinate—a vector embedding that captures meaning rather than exact keywords. "
+                "Second, a similarity search scans indexed chunks to retrieve the top matching passages. "
+                "Third, the model synthesizes those retrieved passages into a structured explanation with citations. "
+                "Of course, chunk boundaries and retrieval quality still matter: messy source data still produces messy answers."
             ),
-            "animation_prompt": (
-                "Animated 2.5D vector space grid with glowing golden nodes clustering together, "
-                "magnifying beam highlighting top 3 verified documents feeding into a clean futuristic terminal."
+            "animation_prompt": "Animated 2.5D vector space grid with glowing golden nodes clustering together, magnifying beam highlighting top 3 verified documents.",
+            "camera_direction": "Smooth top-down tilt into glowing vector grid.",
+            "audio_cue": "Clean scanner sweep SFX over ambient synth.",
+            "on_screen_text": "EMBEDDINGS -> RETRIEVAL -> GROUNDED ANSWER",
+            "highlight_word": "embeddings",
+        },
+        {
+            "act": "Impact & Risks",
+            "timestamps": "3:10 - 3:50",
+            "narration": (
+                "In real-world deployments across engineering, healthcare, and customer support, grounded architectures dramatically cut silent hallucinations. "
+                "However, builders still face practical trade-offs: retrieval adds latency, bad document chunking can drop key context, "
+                "and over-trusting automated outputs without human review remains risky for high-stakes decisions. "
+                "Good systems combine retrieval with clear abstention rules when sources are missing."
             ),
-            "camera_direction": "Smooth top-down tilt into glowing vector grid, zooming into highlighted nodes.",
-            "audio_cue": "Clean rhythmic tech pulse with subtle scanner sweep SFX.",
-            "on_screen_text": "MEANING MAP -> VERIFIED FACTS -> CLEAR ANSWER",
-            "highlight_word": "verified",
+            "animation_prompt": "Split futuristic dashboard showing latency meters, guardrail shields, and human-in-the-loop verification checkpoints.",
+            "camera_direction": "Medium shot tracking across glowing telemetry panels.",
+            "audio_cue": "Balanced analytical synth texture.",
+            "on_screen_text": "REAL GAINS REQUIRE REAL GUARDRAILS",
+            "highlight_word": "guardrails",
         },
         {
             "act": "Payoff",
-            "timestamps": "1:40 - 1:55",
+            "timestamps": "3:50 - 4:15",
             "narration": (
-                "The takeaway is simple: the smartest AI is not the one with the biggest memory—it is the one that knows how to check its sources. "
-                "Next time you test an AI tool, look at what evidence it actually used. "
-                "Follow FutureTech AI Pulse for one clear AI breakthrough explained every day."
+                "The key takeaway is clear: the most reliable AI is not the one with the largest static memory—it is the one that checks its sources and shows its work. "
+                "Next time you evaluate an AI workflow, inspect how it retrieves and verifies context before trusting the output. "
+                "Subscribe to FutureTech AI Pulse for clear, hype-free deep dives into the systems shaping tomorrow's technology."
             ),
-            "animation_prompt": (
-                "Heroic wide shot of Alex in bright futuristic studio with glowing checkmark hologram, "
-                "subtle particle drift, clean branded outro banner."
-            ),
+            "animation_prompt": "Heroic wide shot of Alex in bright futuristic studio with glowing checkmark hologram and clean branded outro.",
             "camera_direction": "Slow pull-back to balanced hero framing.",
             "audio_cue": "Warm resolving synth chord and gentle outro chime.",
             "on_screen_text": "CHECK THE SOURCES, NOT JUST THE HYPE",
@@ -403,10 +422,53 @@ def build_procedural_package(topic_item: dict) -> dict:
         },
     ]
 
-    full_script = " ".join(s["narration"] for s in scenes)
-    short_title = f"Why Smart AI Still Makes Confident Mistakes ({concept[:22]}) #Shorts"
+    short_scenes = [
+        {
+            "act": "Hook",
+            "timestamps": "0:00 - 0:08",
+            "narration": f"Why can a brilliant AI write code in seconds, yet confidently invent a fake fact? The secret is {concept}.",
+            "animation_prompt": "Vertical 9:16 dark futuristic lab, glowing holographic puzzle cube, Alex with raised eyebrow.",
+            "camera_direction": "Fast vertical push-in.",
+            "audio_cue": "Crisp sci-fi riser.",
+            "on_screen_text": "WHY SMART AI MAKES FAKE FACTS",
+            "highlight_word": "confidently",
+        },
+        {
+            "act": "Discovery",
+            "timestamps": "0:08 - 0:24",
+            "narration": "Standard models predict probable words from frozen training memory. When they don't know, they still sound 100% certain.",
+            "animation_prompt": "Vertical split screen showing confident text vs red warning icon.",
+            "camera_direction": "Quick vertical tilt.",
+            "audio_cue": "Subtle synth pulse.",
+            "on_screen_text": "PROBABILITY IS NOT TRUTH",
+            "highlight_word": "predict",
+        },
+        {
+            "act": "Explanation",
+            "timestamps": "0:24 - 0:44",
+            "narration": f"With {concept}, the AI searches verified documents first, pulls exact evidence, and builds its answer like an open-book exam.",
+            "animation_prompt": "Golden data beams connecting verified library nodes into glowing AI core.",
+            "camera_direction": "Dynamic zoom into data beams.",
+            "audio_cue": "Uplifting digital lock-in chime.",
+            "on_screen_text": "OPEN-BOOK AI BEATS GUESSING",
+            "highlight_word": "evidence",
+        },
+        {
+            "act": "Payoff",
+            "timestamps": "0:44 - 0:55",
+            "narration": "Smarter AI isn't just bigger memory—it's checking real sources. Watch the full breakdown on FutureTech AI Pulse!",
+            "animation_prompt": "Alex pointing to glowing checkmark hologram in vertical studio.",
+            "camera_direction": "Smooth pull-back.",
+            "audio_cue": "Warm resolving outro chord.",
+            "on_screen_text": "FULL DEEP DIVE ON THE CHANNEL",
+            "highlight_word": "sources",
+        },
+    ]
+
+    long_title = f"{title_raw[:68]} | FutureTech AI Pulse"
+    short_title = f"Why Smart AI Still Makes Confident Mistakes ({concept[:20]}) #Shorts"
     if len(short_title) > 95:
-        short_title = f"How {concept[:45]} Changes AI Forever #Shorts"
+        short_title = f"How {concept[:45]} Changes AI #Shorts"
 
     return {
         "topic": title_raw,
@@ -414,83 +476,102 @@ def build_procedural_package(topic_item: dict) -> dict:
             "learning_objective",
             f"Understand how {concept} improves reliability and reasoning in modern AI.",
         ),
-        "title": short_title,
-        "story_concept": f"5-act animated visual metaphor explaining {concept} through a relatable engineering mystery.",
-        "voiceover_script": full_script,
-        "scenes": scenes,
+        "long_video": {
+            "title": long_title,
+            "description": (
+                f"In this deep-dive animated explainer, we break down {concept} and show why modern AI systems "
+                f"need grounded retrieval, clean context engineering, and verification guardrails.\n\n"
+                f"Timestamps:\n"
+                + "\n".join(f"{s['timestamps']} - {s['act']}: {s['on_screen_text']}" for s in long_scenes)
+            ),
+            "scenes": long_scenes,
+            "tags": ["AI", "Artificial Intelligence", "Machine Learning", "Tech Explained", "FutureTech AI Pulse", concept[:30]],
+            "hashtags": ["#AI", "#ArtificialIntelligence", "#TechExplained", "#FutureTech"],
+        },
+        "short_video": {
+            "title": short_title,
+            "description": (
+                f"Quick 50-second breakdown of {concept}—why AI hallucinates and how open-book retrieval fixes it. #Shorts\n\n"
+                f"Watch the full masterclass on FutureTech AI Pulse!"
+            ),
+            "scenes": short_scenes,
+            "tags": ["AI", "Artificial Intelligence", "Shorts", "Tech Explained", "FutureTech AI Pulse"],
+            "hashtags": ["#AI", "#TechExplained", "#FutureTech", "#Shorts"],
+        },
         "thumbnail_prompt": (
             "Cinematic 3D futuristic dark studio, glowing holographic brain connected to golden data beams, "
-            "expressive AI host, high contrast cyan and gold lighting, mobile-first vertical 9:16 composition"
+            "expressive AI host, high contrast cyan and gold lighting"
         ),
-        "description": (
-            f"Ever wondered why powerful AI models sometimes sound confident even when they miss the mark? "
-            f"In this 90-120 second animated story, we explore {concept} and reveal how modern AI systems "
-            f"ground their reasoning in real evidence.\n\n"
-            f"Timestamps:\n"
-            + "\n".join(f"{s['timestamps']} - {s['act']}: {s['on_screen_text']}" for s in scenes)
-        ),
-        "hashtags": ["#AI", "#ArtificialIntelligence", "#TechExplained", "#FutureTech", "#Shorts"],
-        "tags": [
-            "AI", "Artificial Intelligence", "Machine Learning", "AI Agents",
-            "FutureTech AI Pulse", "Tech Explained", "Shorts", concept[:30],
-        ],
         "fact_check_sources": [f"{source_name}: {source_url}"],
         "topic_fingerprint": compute_fingerprint(title_raw),
     }
 
 
 def generate_production_package(topic_item: dict, local_history: dict) -> dict:
-    print("📝 Step 2: Generating 90-120s 5-act storytelling & animation production package...")
+    print("📝 Step 2: Generating Dual Package (16:9 Long-Form + Derived 9:16 Short)...")
     prior_titles = ", ".join(local_history.get("titles", [])[-15:]) or "none"
 
     prompt = f"""
 You are the autonomous creative director for the YouTube channel "Future Tech AI Pulse".
-Create ONE unique, engaging, animated AI educational video package for YouTube Shorts (vertical 9:16, 90-120 seconds).
+Create ONE complete dual production package for:
+1) "long_video": 16:9 Widescreen educational deep dive (7 scenes, total ~480-560 words = 3.5-4.5 mins spoken).
+2) "short_video": Derived 9:16 YouTube Short (4 scenes, total ~95-115 words = 45-55 seconds spoken).
 
 SELECTED TOPIC: {topic_item['title']}
 CORE CONCEPT: {topic_item.get('concept', topic_item['title'])}
 SOURCE CONTEXT: {topic_item.get('description', '')}
 SOURCE URL: {topic_item.get('url', '')}
-AVOID REPEATING THESE PRIOR VIDEOS/ANALOGIES: {prior_titles}
-
-STORYTELLING STRUCTURE (5 SCENES, TOTAL ~230-265 WORDS = 90-120 SECONDS SPOKEN):
-1. Hook (0:00 - 0:08): Surprising question or mysterious situation (~25 words).
-2. Setup (0:08 - 0:25): Relatable character, challenge, or scenario (~40 words).
-3. Discovery (0:25 - 1:00): Reveal the AI concept through engaging events (~70 words).
-4. Explanation (1:00 - 1:40): Explain the technology simply using visual metaphors, noting real limits (~75 words).
-5. Payoff (1:40 - 1:55): Memorable learning takeaway and natural call to action (~35 words).
+AVOID REPEATING THESE PRIOR VIDEOS: {prior_titles}
 
 RULES:
-- Conversational English, curiosity, suspense, simple explanations. Never invent facts.
+- Conversational English, clear visual metaphors, never invent facts.
 - Return ONLY valid JSON matching this exact schema:
 {{
   "topic": "...",
   "learning_objective": "...",
-  "title": "Curiosity-driven SEO title under 90 chars ending with #Shorts",
-  "story_concept": "...",
-  "voiceover_script": "Full concatenated narration...",
-  "scenes": [
-    {{
-      "act": "Hook",
-      "timestamps": "0:00 - 0:08",
-      "narration": "...",
-      "animation_prompt": "2.5D/3D-inspired visual scene description...",
-      "camera_direction": "...",
-      "audio_cue": "...",
-      "on_screen_text": "SHORT MOBILE READABLE HEADLINE",
-      "highlight_word": "single_keyword"
-    }}
-  ],
-  "thumbnail_prompt": "Cinematic vertical 9:16 thumbnail prompt...",
-  "description": "Engaging SEO description with keywords...",
-  "hashtags": ["#AI", "#ArtificialIntelligence", "#TechExplained", "#Shorts"],
-  "tags": ["AI", "Artificial Intelligence", "Tech Explained", "FutureTech", "Shorts"],
+  "long_video": {{
+    "title": "Curiosity-driven SEO title under 90 chars ending with | FutureTech AI Pulse",
+    "description": "Engaging SEO description with timestamps...",
+    "scenes": [
+      {{
+        "act": "Hook",
+        "timestamps": "0:00 - 0:25",
+        "narration": "~70 words...",
+        "animation_prompt": "...",
+        "camera_direction": "...",
+        "audio_cue": "...",
+        "on_screen_text": "SHORT HEADLINE",
+        "highlight_word": "keyword"
+      }}
+    ],
+    "tags": ["AI", "Artificial Intelligence", "Tech Explained", "FutureTech AI Pulse"],
+    "hashtags": ["#AI", "#ArtificialIntelligence", "#TechExplained"]
+  }},
+  "short_video": {{
+    "title": "Punchy Shorts title under 85 chars ending with #Shorts",
+    "description": "Short punchy description ending with #Shorts...",
+    "scenes": [
+      {{
+        "act": "Hook",
+        "timestamps": "0:00 - 0:08",
+        "narration": "~25 words...",
+        "animation_prompt": "...",
+        "camera_direction": "...",
+        "audio_cue": "...",
+        "on_screen_text": "SHORT HEADLINE",
+        "highlight_word": "keyword"
+      }}
+    ],
+    "tags": ["AI", "Shorts", "Tech Explained", "FutureTech AI Pulse"],
+    "hashtags": ["#AI", "#TechExplained", "#Shorts"]
+  }},
+  "thumbnail_prompt": "Cinematic futuristic 3D AI studio thumbnail prompt...",
   "fact_check_sources": ["{topic_item.get('channel', 'Source')}: {topic_item.get('url', '')}"],
   "topic_fingerprint": "{compute_fingerprint(topic_item['title'])}"
 }}
 """
 
-    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if gemini_key and genai:
         for g_model in ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.0-flash"]:
             try:
@@ -505,13 +586,17 @@ RULES:
                 )
                 if response and response.text:
                     parsed = json.loads(response.text.strip())
-                    if isinstance(parsed, dict) and len(parsed.get("scenes", [])) == 5:
-                        print(f"   ✅ Gemini ({g_model}) generated 5-act production package!")
+                    if (
+                        isinstance(parsed, dict)
+                        and len(parsed.get("long_video", {}).get("scenes", [])) >= 5
+                        and len(parsed.get("short_video", {}).get("scenes", [])) >= 4
+                    ):
+                        print(f"   ✅ Gemini ({g_model}) generated dual production package!")
                         return parsed
             except Exception as e:
                 print(f"   ⚠️ Gemini model '{g_model}' note: {e}")
 
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    groq_key = (os.environ.get("GROQ_API_KEY") or "").strip()
     if groq_key and Groq:
         for q_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
             try:
@@ -521,50 +606,46 @@ RULES:
                     messages=[{"role": "user", "content": prompt}],
                     response_format={"type": "json_object"},
                 )
-                raw = completion.choices[0].message.content
-                parsed = json.loads(raw)
-                if isinstance(parsed, dict) and len(parsed.get("scenes", [])) == 5:
-                    print(f"   ✅ Groq ({q_model}) generated 5-act production package!")
+                parsed = json.loads(completion.choices[0].message.content)
+                if (
+                    isinstance(parsed, dict)
+                    and len(parsed.get("long_video", {}).get("scenes", [])) >= 5
+                    and len(parsed.get("short_video", {}).get("scenes", [])) >= 4
+                ):
+                    print(f"   ✅ Groq ({q_model}) generated dual production package!")
                     return parsed
             except Exception as e:
                 print(f"   ⚠️ Groq model '{q_model}' note: {e}")
 
-    print("   💡 Using verified procedural 5-act storytelling package...")
+    print("   💡 Using verified procedural dual production package...")
     return build_procedural_package(topic_item)
 
 
 def verify_production_package(pkg: dict, local_history: dict) -> dict:
-    """Quality Control Gate before rendering."""
-    scenes = pkg.get("scenes", [])
-    if len(scenes) != 5:
-        raise ValueError(f"Expected 5 storytelling scenes, got {len(scenes)}")
+    for key in ("long_video", "short_video"):
+        block = pkg.get(key, {})
+        scenes = block.get("scenes", [])
+        if not scenes:
+            raise ValueError(f"Missing scenes in '{key}'")
+        for s in scenes:
+            if not str(s.get("narration", "")).strip():
+                raise ValueError(f"Empty narration in '{key}' scene '{s.get('act')}'")
+            s.setdefault("timestamps", "0:00")
+            s.setdefault("on_screen_text", s.get("act", "AI INSIGHT"))
+            s.setdefault("highlight_word", "")
 
-    for s in scenes:
-        for key in ("timestamps", "narration", "animation_prompt", "camera_direction", "audio_cue"):
-            if not str(s.get(key, "")).strip():
-                raise ValueError(f"Scene '{s.get('act')}' missing required field '{key}'")
+    if "#shorts" not in pkg["short_video"]["title"].lower():
+        pkg["short_video"]["title"] = f"{pkg['short_video']['title'][:80]} #Shorts"
 
     if not pkg.get("topic_fingerprint"):
-        pkg["topic_fingerprint"] = compute_fingerprint(pkg.get("topic", pkg.get("title", "")))
+        pkg["topic_fingerprint"] = compute_fingerprint(pkg.get("topic", pkg["long_video"]["title"]))
 
     if pkg["topic_fingerprint"] in local_history.get("fingerprints", []):
         pkg["topic_fingerprint"] = compute_fingerprint(pkg["topic_fingerprint"] + datetime.utcnow().isoformat())
 
-    if not pkg.get("voiceover_script"):
-        pkg["voiceover_script"] = " ".join(s["narration"] for s in scenes)
-
-    hashtags = [h for h in pkg.get("hashtags", []) if str(h).startswith("#")]
-    if len(hashtags) < 3:
-        hashtags = ["#AI", "#ArtificialIntelligence", "#TechExplained", "#FutureTech", "#Shorts"]
-    pkg["hashtags"] = hashtags[:5]
-
-    print("   ✅ Quality Control Gate passed (5 acts, verified metadata, unique fingerprint).")
+    print("   ✅ Quality Control Gate passed (16:9 Long + 9:16 Short verified).")
     return pkg
 
-
-# ==============================================================================
-# STEP 3: AUDIO SYNTHESIS (NARRATION + FUTURISTIC BG MUSIC + TRANSITION SFX)
-# ==============================================================================
 async def synthesize_scene_audio(text: str, output_file: str):
     speech = prepare_speech_text(text)
     voices = ["en-US-AndrewMultilingualNeural", "en-US-ChristopherNeural", "en-US-AvaMultilingualNeural"]
@@ -605,715 +686,394 @@ def get_background_music(output_file: str = "bg_presenter_music.mp3"):
     return None
 
 
-def make_transition_chime(duration: float = 0.35, freq: float = 528.0, sample_rate: int = 44100):
-    if AudioArrayClip is None:
-        return None
-    t = np.linspace(0, duration, int(sample_rate * duration), endpoint=False)
-    envelope = np.exp(-8.0 * t)
-    wave = 0.12 * envelope * np.sin(2.0 * np.pi * freq * t)
-    stereo = np.column_stack((wave, wave))
-    return AudioArrayClip(stereo, fps=sample_rate)
 
-
-# ==============================================================================
-# STEP 4: VERTICAL 9:16 CINEMATIC BACKGROUND & THUMBNAIL (1080x1920)
-# ==============================================================================
-def generate_vertical_backdrop(width: int = 1080, height: int = 1920, seed_idx: int = 0) -> PIL.Image.Image:
-    palettes = [
-        [(56, 189, 248, 110), (168, 85, 247, 110), (250, 204, 21, 90)],
-        [(236, 72, 153, 110), (56, 189, 248, 110), (16, 185, 129, 90)],
-        [(16, 185, 129, 110), (56, 189, 248, 110), (168, 85, 247, 90)],
-        [(250, 204, 21, 100), (236, 72, 153, 110), (56, 189, 248, 100)],
-        [(99, 102, 241, 110), (56, 189, 248, 110), (250, 204, 21, 95)],
-    ]
-    colors = palettes[seed_idx % len(palettes)]
+def generate_procedural_background(width, height, prompt="cybertech"):
     img = PIL.Image.new("RGBA", (width, height), (10, 15, 30, 255))
     draw = PIL.ImageDraw.Draw(img)
-
-    random.seed(101 + seed_idx * 31)
-    for i in range(18):
+    colors = [(236, 72, 153, 110), (56, 189, 248, 110), (168, 85, 247, 110), (250, 204, 21, 110)]
+    for i in range(16):
         x0 = random.randint(0, width)
         y0 = random.randint(0, height)
-        rad = random.randint(220, 420)
-        draw.ellipse([x0 - rad, y0 - rad, x0 + rad, y0 + rad], fill=colors[i % len(colors)])
-
-    img = img.filter(PIL.ImageFilter.GaussianBlur(36))
-    draw_fg = PIL.ImageDraw.Draw(img)
-    for y in range(0, height, 60):
-        draw_fg.line([(0, y), (width, y)], fill=(255, 255, 255, 12))
-    for x in range(0, width, 60):
-        draw_fg.line([(x, 0), (x, height)], fill=(255, 255, 255, 12))
-
+        draw.ellipse([x0-250, y0-250, x0+250, y0+250], fill=colors[i % len(colors)])
+    img = img.filter(PIL.ImageFilter.GaussianBlur(25))
+    draw_grid = PIL.ImageDraw.Draw(img)
+    for y in range(0, height, 45):
+        draw_grid.line([(0, y), (width, y)], fill=(255, 255, 255, 14))
+    for x in range(0, width, 45):
+        draw_grid.line([(x, 0), (x, height)], fill=(255, 255, 255, 14))
     return img.convert("RGB")
 
+# ==========================================
+# STEP 3: Copyright-Safe Multi-Source High-CTR Catchy Thumbnail Generator
+# ==========================================
+def generate_thumbnail(title_text, badge_text, visual_prompt, is_short=False, output_file="thumbnail.png"):
+    width, height = (1080, 1920) if is_short else (1280, 720)
+    print(f"🎨 Generating High-CTR Catchy Thumbnail ({width}x{height}) -> {output_file}...")
+    
+    clean_visual = sanitize_text(visual_prompt) or "futuristic AI brain cybernetic neon dark 8k"
+    seed = random.randint(10000, 999999)
 
-def generate_vertical_thumbnail(pkg: dict, output_file: str = "animated_thumbnail.png") -> str:
-    print("🖼️ Step 4: Generating 9:16 vertical cinematic thumbnail (1080x1920)...")
-    w, h = 1080, 1920
-    img = generate_vertical_backdrop(w, h, seed_idx=2)
-    draw = PIL.ImageDraw.Draw(img)
+    base_img = None
 
-    font_title = get_font(68)
-    font_badge = get_font(34)
-    font_sub = get_font(30)
+    # Source 1: Pollinations AI Generation (100% Royalty Free)
+    encoded_prompt = urllib.parse.quote(f"{clean_visual}, vibrant cyberpunk lighting 3d render cinematic quality 8k")
+    img_url_pollinations = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
+    try:
+        res = requests.get(img_url_pollinations, timeout=8)
+        if res.status_code == 200 and len(res.content) > 5000:
+            with open("thumb_bg_temp.png", "wb") as f:
+                f.write(res.content)
+            base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
+    except Exception as e:
+        print(f"   ⚠️ Pollinations thumbnail note: {e}")
 
-    draw.rectangle([20, 20, w - 20, h - 20], outline=(56, 189, 248), width=10)
-    draw.rectangle([80, 140, w - 80, 230], fill=(236, 72, 153), outline=(255, 255, 255), width=3)
-    badge_txt = "FUTURE TECH AI PULSE"
-    bw = get_text_width(font_badge, badge_txt)
-    draw.text(((w - bw) // 2, 166), badge_txt, font=font_badge, fill=(255, 255, 255))
+    # Source 2: Unsplash Tech Photo Fallback (License Free)
+    if base_img is None:
+        try:
+            unsplash_url = f"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w={width}&h={height}&q=80"
+            res = requests.get(unsplash_url, timeout=8)
+            if res.status_code == 200 and len(res.content) > 5000:
+                with open("thumb_bg_temp.png", "wb") as f:
+                    f.write(res.content)
+                base_img = PIL.Image.open("thumb_bg_temp.png").convert("RGBA").resize((width, height))
+        except Exception:
+            pass
 
-    cx, cy = w // 2, 620
-    draw.ellipse([cx - 170, cy - 170, cx + 170, cy + 170], fill=(24, 34, 53), outline=(56, 189, 248), width=8)
-    draw.ellipse([cx - 110, cy - 110, cx + 110, cy + 110], fill=(15, 23, 42), outline=(250, 204, 21), width=4)
-    draw.ellipse([cx - 65, cy - 35, cx - 20, cy + 10], fill=(56, 189, 248))
-    draw.ellipse([cx + 20, cy - 35, cx + 65, cy + 10], fill=(56, 189, 248))
-    draw.rectangle([cx - 40, cy + 40, cx + 40, cy + 56], fill=(250, 204, 21))
+    # Source 3: Procedural High-Contrast Radial Canvas
+    if base_img is None:
+        base_img = generate_procedural_background(width, height, clean_visual).convert("RGBA")
 
-    hook_text = sanitize_text(pkg["scenes"][0].get("on_screen_text", pkg["title"])).upper()
-    words = hook_text.split()
+    # Apply Translucent Overlay for High Readability
+    gradient = PIL.Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    g_draw = PIL.ImageDraw.Draw(gradient)
+    if is_short:
+        g_draw.rectangle([(0, 0), (width, 360)], fill=(10, 15, 30, 180))
+        g_draw.rectangle([(0, 1050), (width, height)], fill=(10, 15, 30, 190))
+    else:
+        g_draw.rectangle([(0, 0), (width, 180)], fill=(10, 15, 30, 190))
+        g_draw.rectangle([(0, 160), (width, height)], fill=(10, 15, 30, 150))
+
+    base_img = PIL.Image.alpha_composite(base_img, gradient)
+    draw = PIL.ImageDraw.Draw(base_img)
+
+    # Outer Neon Glowing Frame
+    border_color = (250, 204, 21) if "LESSON" in badge_text.upper() or "MASTERCLASS" in badge_text.upper() else (56, 189, 248)
+    draw.rectangle([(16, 16), (width-16, height-16)], outline=border_color, width=10)
+
+    # Crisp System TTF Fonts
+    badge_font = get_font(38 if is_short else 44)
+    title_font = get_font(56 if is_short else 68)
+    cta_font = get_font(34 if is_short else 40)
+
+    clean_badge = sanitize_text(badge_text).upper()
+    clean_title = sanitize_text(title_text)
+
+    if is_short:
+        # Vertical 9:16 Thumbnail Design
+        draw.rectangle([(50, 140), (1030, 260)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
+        draw.text((90, 172), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+
+        # Translucent Glass Box
+        draw.rectangle([(50, 1100), (1030, 1740)], fill=(10, 15, 30, 140), outline=border_color, width=6)
+        
+        words = clean_title.split()
+        lines, current_line = [], []
+        for word in words:
+            current_line.append(word)
+            if len(" ".join(current_line)) > 16:
+                lines.append(" ".join(current_line[:-1]))
+                current_line = [word]
+        if current_line:
+            lines.append(" ".join(current_line))
+
+        y_off = 1140
+        for idx, line in enumerate(lines[:6]):
+            safe_line = sanitize_text(line)
+            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
+                draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
+            text_color = (250, 204, 21) if idx % 2 == 0 else (56, 189, 248)
+            draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
+            y_off += 90
+
+        # Bottom Call to Action Sticker
+        draw.rectangle([(50, 1760), (1030, 1860)], fill=(16, 185, 129, 245))
+        draw.text((120, 1790), "WATCH NOW | 100% EXPLAINED", fill=(255, 255, 255), font=cta_font)
+
+    else:
+        # Widescreen 16:9 Thumbnail Design
+        draw.rectangle([(60, 50), (680, 150)], fill=(244, 63, 94, 245), outline=(255, 255, 255), width=4)
+        draw.text((90, 75), f"HOT: {clean_badge}", fill=(255, 255, 255), font=badge_font)
+
+        right_badge_text = "NEW 2026 LESSON" if "MASTERCLASS" in clean_badge or "LESSON" in clean_badge else "BREAKING REPORT"
+        draw.rectangle([(720, 50), (1220, 150)], fill=(147, 51, 234, 245), outline=(255, 255, 255), width=3)
+        draw.text((750, 75), right_badge_text, fill=(255, 255, 255), font=badge_font)
+
+        # Translucent Glass Box
+        draw.rectangle([(60, 180), (1220, 660)], fill=(10, 15, 30, 130), outline=border_color, width=6)
+
+        words = clean_title.split()
+        lines, current_line = [], []
+        for word in words:
+            current_line.append(word)
+            if len(" ".join(current_line)) > 20:
+                lines.append(" ".join(current_line[:-1]))
+                current_line = [word]
+        if current_line:
+            lines.append(" ".join(current_line))
+
+        y_off = 210
+        for idx, line in enumerate(lines[:5]):
+            safe_line = sanitize_text(line)
+            for dx, dy in [(-3,-3), (3,-3), (-3,3), (3,3), (0,4), (0,-4), (4,0), (-4,0)]:
+                draw.text((90+dx, y_off+dy), safe_line, fill=(0, 0, 0), font=title_font)
+            text_color = (250, 204, 21) if idx % 2 == 0 else (255, 255, 255)
+            draw.text((90, y_off), safe_line, fill=text_color, font=title_font)
+            y_off += 90
+
+    base_img = base_img.convert("RGB")
+    base_img.save(output_file)
+    print(f"   ✅ High-CTR Catchy Thumbnail created: {output_file}")
+    return output_file
+
+# ==========================================
+# STEP 4: Motion-Animated Video Engine (Word-by-Word Highlight Captions + Ken Burns Zoom)
+# ==========================================
+
+def get_ai_slide_image(prompt, slide_idx, width, height, prefix="slide"):
+    return generate_procedural_background(width, height, prompt=prompt)
+
+def _wrap_lines(text: str, font, max_width: int) -> list[str]:
     lines, curr = [], []
-    for word in words:
+    for word in sanitize_text(text).split():
         curr.append(word)
-        if get_text_width(font_title, " ".join(curr)) > w - 180:
+        if get_text_width(font, " ".join(curr)) > max_width:
             curr.pop()
-            lines.append(" ".join(curr))
+            if curr:
+                lines.append(" ".join(curr))
             curr = [word]
     if curr:
         lines.append(" ".join(curr))
-
-    y = 950
-    for idx, line in enumerate(lines[:4]):
-        lw = get_text_width(font_title, line)
-        lx = (w - lw) // 2
-        draw.rectangle([lx - 24, y - 10, lx + lw + 24, y + 82], fill=(10, 15, 30, 235))
-        color = (250, 204, 21) if idx == 0 else (255, 255, 255)
-        draw.text((lx, y), line, font=font_title, fill=color)
-        y += 105
-
-    sub_txt = "90-120s ANIMATED AI STORY"
-    sw = get_text_width(font_sub, sub_txt)
-    draw.rectangle([(w - sw) // 2 - 30, 1560, (w + sw) // 2 + 30, 1630], fill=(16, 185, 129))
-    draw.text(((w - sw) // 2, 1578), sub_txt, font=font_sub, fill=(255, 255, 255))
-
-    img.save(output_file)
-    print(f"   ✅ 9:16 Vertical Thumbnail saved: {output_file}")
-    return output_file
+    return lines or [""]
 
 
-
-def get_ai_slide_image(slide_prompt, slide_idx, width, height, prefix):
-    pol_host = "image.pollinations" + ".ai"
-    unsp_host = "images.unsplash" + ".com"
-    stock_ids = [
-        "photo-1620712943543-bcc4688e7485",
-        "photo-1677442136019-21780efad99a",
-        "photo-1518770660439-4636190af475",
-        "photo-1550751827-4bd374c3f58b",
-        "photo-1526374965328-7f61d4dc18c5",
-        "photo-1558494949-ef010cbdcc31",
-        "photo-1451187580459-43490279c0fa",
-    ]
-    clean_prompt = sanitize_text(slide_prompt) or "futuristic AI technology cybernetic neon dark 8k"
-    encoded_prompt = urllib.parse.quote(f"{clean_prompt}, vibrant cyberpunk lighting 3d render cinematic quality 8k")
-    seed = 1000 + slide_idx
-    img_url = f"https://{pol_host}/prompt/{encoded_prompt}?width={width}&height={height}&nologo=true&seed={seed}"
-    img_path = f"slide_{prefix}_{slide_idx}.png"
-
-    try:
-        res = requests.get(img_url, timeout=7)
-        if res.status_code == 200 and len(res.content) > 5000:
-            with open(img_path, "wb") as f:
-                f.write(res.content)
-            return PIL.Image.open(img_path).convert("RGB").resize((width, height), PIL.Image.LANCZOS)
-    except Exception:
-        pass
-
-    try:
-        pid = stock_ids[slide_idx % len(stock_ids)]
-        stock_url = f"https://{unsp_host}/{pid}?auto=format&fit=crop&w={width}&h={height}&q=80"
-        res = requests.get(stock_url, timeout=6)
-        if res.status_code == 200 and len(res.content) > 5000:
-            with open(img_path, "wb") as f:
-                f.write(res.content)
-            return PIL.Image.open(img_path).convert("RGB").resize((width, height), PIL.Image.LANCZOS)
-    except Exception:
-        pass
-
-    return generate_vertical_backdrop(width, height, seed_idx=slide_idx)
+def get_audio_duration(audio_path: str, fallback_words: int = 30) -> float:
+    ffprobe_bin = shutil.which("ffprobe")
+    if ffprobe_bin and os.path.exists(audio_path):
+        try:
+            proc = subprocess.run(
+                [
+                    ffprobe_bin, "-v", "error", "-show_entries", "format=duration",
+                    "-of", "default=noprint_wrappers=1:nokey=1", audio_path,
+                ],
+                capture_output=True, text=True, check=True,
+            )
+            return max(4.0, float(proc.stdout.strip()))
+        except Exception:
+            pass
+    return max(6.0, fallback_words * 0.42)
 
 
-def build_long_video_from_pkg(pkg: dict) -> dict:
-    topic = sanitize_text(pkg.get("topic", "Modern AI Systems"))
-    obj = sanitize_text(pkg.get("learning_objective", "Understand how modern AI systems reason and verify facts."))
-    base_scenes = pkg.get("scenes", [])
-    hook_txt = base_scenes[0]["narration"] if len(base_scenes) > 0 else f"Why do some AI systems solve complex problems while others fail on simple tasks? Today we examine {topic}."
-    setup_txt = base_scenes[1]["narration"] if len(base_scenes) > 1 else f"In real engineering workflows, {obj} Understanding the architecture behind {topic} is what separates fragile demos from reliable tools."
-    disc_txt = base_scenes[2]["narration"] if len(base_scenes) > 2 else "Early models predicted one token at a time in a single pass without checking external facts or intermediate steps."
-    exp_txt = base_scenes[3]["narration"] if len(base_scenes) > 3 else "Modern systems pair neural pattern matching with structured retrieval, tool calls, and verification loops."
-    pay_txt = base_scenes[4]["narration"] if len(base_scenes) > 4 else "Mastering these core mechanics gives builders a lasting edge as AI workflows mature."
-
-    long_scenes = [
-        {
-            "act": "HOOK",
-            "on_screen_text": "WHY THIS AI SHIFT MATTERS",
-            "highlight_word": "shift",
-            "narration": f"{hook_txt} In this full breakdown on FutureTech AI Pulse, we go beyond surface-level headlines to see how {topic} actually works under the hood and why it matters for builders today.",
-            "animation_prompt": f"cinematic futuristic holographic AI core glowing cyan and gold, dark studio, {topic[:40]}, 8k",
-        },
-        {
-            "act": "WHY THIS MATTERS",
-            "on_screen_text": "THE REAL-WORLD BOTTLENECK",
-            "highlight_word": "bottleneck",
-            "narration": f"{setup_txt} Most teams discover quickly that raw model size alone does not guarantee accuracy. Without clean context, latency budgets, and structured checks, even frontier models stall on messy real-world inputs.",
-            "animation_prompt": "glowing data streams flowing through a sleek futuristic glass processor pipeline, high contrast, 8k",
-        },
-        {
-            "act": "BACKGROUND",
-            "on_screen_text": "FROM SINGLE-PASS TO SYSTEMS",
-            "highlight_word": "systems",
-            "narration": f"{disc_txt} For years, developers treated language models like magic black boxes—send one prompt, hope for a clean answer, and manually fix whatever went wrong. That single-pass approach hit a wall as soon as tasks required multi-step reasoning.",
-            "animation_prompt": "retro-futuristic timeline morphing into a 3D glowing neural lattice network, dark background, 8k",
-        },
-        {
-            "act": "THE BREAKTHROUGH",
-            "on_screen_text": "INSIDE THE CORE MECHANISM",
-            "highlight_word": "mechanism",
-            "narration": f"{exp_txt} By breaking large goals into verifiable sub-tasks, retrieving grounded passages from memory, and validating outputs against strict schemas, modern AI pipelines dramatically reduce silent errors.",
-            "animation_prompt": "3D isometric AI agent loop: retrieve, reason, verify, execute with golden energy arcs, 8k",
-        },
-        {
-            "act": "WHO BENEFITS",
-            "on_screen_text": "WHO GAINS THE BIGGEST EDGE",
-            "highlight_word": "edge",
-            "narration": "Independent creators, solo developers, and lean engineering teams gain the most. Tasks that once required dedicated infrastructure—like synthesizing research, auditing code, or running daily automated pipelines—can now run reliably on lightweight cloud runners.",
-            "animation_prompt": "futuristic developer workstation with dual holographic monitors displaying clean AI architecture, 8k",
-        },
-        {
-            "act": "RISKS & LIMITS",
-            "on_screen_text": "GUARDRAILS AND REAL LIMITS",
-            "highlight_word": "guardrails",
-            "narration": "Every leap in automation still carries real engineering risks. Unchecked loops can amplify small mistakes, external APIs can hit rate limits, and unverified claims can erode audience trust. That is why human checkpoints, factual grounding, and transparent disclosures remain non-negotiable.",
-            "animation_prompt": "cybersecurity holographic shield deflecting red anomaly spikes around a glowing AI chip, 8k",
-        },
-        {
-            "act": "WHAT HAPPENS NEXT",
-            "on_screen_text": "THE NEXT 12 MONTHS IN AI",
-            "highlight_word": "future",
-            "narration": f"{pay_txt} Over the next year, expect the industry to shift from chasing giant parameter counts toward faster, smaller, verifiable workflows. Subscribe to FutureTech AI Pulse for clear, grounded deep dives every week.",
-            "animation_prompt": "futuristic skyline at twilight with glowing neural light trails connecting research labs, cinematic 8k",
-        },
-    ]
-    return {
-        "title": f"{sanitize_text(pkg['title']).replace('#Shorts', '').strip(' |')[:68]} | FutureTech AI Pulse",
-        "description": pkg.get("description", f"Full deep dive into {topic}."),
-        "tags": [t for t in pkg.get("tags", []) if "short" not in t.lower()][:12] or ["Artificial Intelligence", "FutureTech AI Pulse", "AI Explained"],
-        "hashtags": [h for h in pkg.get("hashtags", []) if "short" not in h.lower()] or ["#AI", "#ArtificialIntelligence", "#FutureTechAIPulse"],
-        "thumb_hook": "HOW AI ACTUALLY WORKS",
-        "thumbnail_prompt": pkg.get("thumbnail_prompt", f"futuristic holographic AI brain {topic[:40]}"),
-        "scenes": long_scenes,
-    }
-
-
-
-def build_short_from_pkg(pkg: dict) -> dict:
-    topic = sanitize_text(pkg.get("topic", "Modern AI Systems"))
-    base_scenes = pkg.get("scenes", [])
-    s0 = sanitize_text(base_scenes[0]["narration"]) if len(base_scenes) > 0 else f"Why do AI tools fail on simple tasks? Here is what {topic[:50]} reveals."
-    s1 = sanitize_text(base_scenes[2]["narration"]) if len(base_scenes) > 2 else "Single-pass models guess the next word without verifying facts."
-    s2 = sanitize_text(base_scenes[3]["narration"]) if len(base_scenes) > 3 else "Adding retrieval and verification loops boosts accuracy immediately."
-    def trim_words(text, limit=28):
-        w = text.split()
-        return " ".join(w[:limit]) + ("." if len(w) > limit and not w[limit-1].endswith((".", "!", "?")) else "")
-    short_scenes = [
-        {
-            "act": "HOOK",
-            "on_screen_text": sanitize_text(base_scenes[0].get("on_screen_text", "WHY AI TOOLS FAIL")) if base_scenes else "WHY AI TOOLS FAIL",
-            "highlight_word": base_scenes[0].get("highlight_word", "fail") if base_scenes else "fail",
-            "narration": trim_words(s0, 26),
-            "animation_prompt": f"dramatic cybernetic AI core glowing cyan and gold, vertical 9:16, {topic[:30]}",
-        },
-        {
-            "act": "DISCOVERY",
-            "on_screen_text": "CONTEXT BEATS RAW SIZE",
-            "highlight_word": "context",
-            "narration": trim_words(s1, 28),
-            "animation_prompt": "vertical holographic data pipeline filtering noise into verified blocks, 8k",
-        },
-        {
-            "act": "EXPLANATION",
-            "on_screen_text": "VERIFY EVERY STEP",
-            "highlight_word": "verify",
-            "narration": trim_words(s2, 28),
-            "animation_prompt": "futuristic glowing checklist locking into AI processor chip, emerald light, 8k",
-        },
-        {
-            "act": "PAYOFF",
-            "on_screen_text": "WATCH FULL BREAKDOWN",
-            "highlight_word": "breakdown",
-            "narration": "Master the system, not just the prompt. Watch our full widescreen breakdown on FutureTech AI Pulse and subscribe for daily AI insights.",
-            "animation_prompt": "glowing FutureTech AI Pulse emblem over futuristic studio grid, vertical 9:16",
-        },
-    ]
-    short_title = f"{sanitize_text(pkg['title']).replace('#Shorts', '').strip(' |')[:68]} #Shorts"
-    return {
-        "title": short_title,
-        "description": pkg.get("description", f"Quick breakdown of {topic} #Shorts"),
-        "tags": list(dict.fromkeys(list(pkg.get("tags", [])) + ["Shorts"]))[:15],
-        "hashtags": list(dict.fromkeys(list(pkg.get("hashtags", [])) + ["#Shorts"]))[:5],
-        "scenes": short_scenes,
-    }
-
-def generate_modern_thumbnail(
-    hook_text: str,
-    badge_text: str,
-    visual_prompt: str,
-    is_short: bool = False,
-    output_file: str = "thumbnail.png",
-) -> str:
-    w, h = (1080, 1920) if is_short else (1280, 720)
-    print(f"🖼️ Generating Modern {'9:16 Short' if is_short else '16:9 Widescreen'} Thumbnail ({w}x{h}) -> {output_file}...")
-    base_img = get_ai_slide_image(visual_prompt, slide_idx=9 if is_short else 3, width=w, height=h, prefix="thumb").convert("RGBA")
-
-    overlay = PIL.Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    odraw = PIL.ImageDraw.Draw(overlay)
-    odraw.rectangle([(0, 0), (w, h)], fill=(8, 13, 26, 120))
-    if is_short:
-        odraw.rectangle([(48, 660), (w - 48, 1300)], fill=(10, 15, 30, 195))
-    else:
-        odraw.rectangle([(48, 155), (w - 48, 585)], fill=(10, 15, 30, 190))
-
-    img = PIL.Image.alpha_composite(base_img, overlay)
-    draw = PIL.ImageDraw.Draw(img)
-
-    border_col = (236, 72, 153) if is_short else (56, 189, 248)
-    draw.rectangle([14, 14, w - 14, h - 14], outline=border_col, width=10)
-
-    font_badge = get_font(34 if is_short else 36)
-    badge = sanitize_text(badge_text).upper()
-    bw = get_text_width(font_badge, badge) + 48
-    bx = (w - bw) // 2 if is_short else 60
-    by = 140 if is_short else 50
-    draw.rectangle([bx, by, bx + bw, by + 70], fill=(244, 63, 94), outline=(255, 255, 255), width=3)
-    draw.text((bx + 24, by + 16), badge, font=font_badge, fill=(255, 255, 255))
-
-    font_title = get_font(72 if is_short else 76)
-    words = sanitize_text(hook_text).upper().split()
-    lines, curr = [], []
-    for word in words:
-        curr.append(word)
-        if get_text_width(font_title, " ".join(curr)) > w - 160:
-            if len(curr) > 1:
-                curr.pop()
-                lines.append(" ".join(curr))
-                curr = [word]
-            else:
-                lines.append(" ".join(curr))
-                curr = []
-    if curr:
-        lines.append(" ".join(curr))
-
-    y = 750 if is_short else 220
-    for idx, line in enumerate(lines[:3]):
-        lw = get_text_width(font_title, line)
-        lx = (w - lw) // 2
-        for dx, dy in [(-4, -4), (4, -4), (-4, 4), (4, 4)]:
-            draw.text((lx + dx, y + dy), line, font=font_title, fill=(0, 0, 0))
-        draw.text((lx, y), line, font=font_title, fill=(250, 204, 21) if idx == 0 else (255, 255, 255))
-        y += 104 if is_short else 108
-
-    img.convert("RGB").save(output_file)
-    print(f"   ✅ Thumbnail saved: {output_file}")
-    return output_file
-
-
-def render_modern_video(
-    scenes: list,
+def render_animated_video(
+    scenes: list[dict],
     is_short: bool,
     output_file: str,
-    min_total_sec: float,
-    max_total_sec: float,
+    target_min_dur: float = 0.0,
+    target_max_dur: float = 600.0,
 ) -> str:
-    w, h = (1080, 1920) if is_short else (1920, 1080)
-    mode_label = "9:16 Short" if is_short else "16:9 Long Masterclass"
-    print(f"🎬 Step 5: Rendering Modern {mode_label} ({w}x{h}) -> {output_file}...")
+    import imageio
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg binary not found on PATH.")
 
-    font_header = get_font(28 if is_short else 30)
-    font_headline = get_font(44 if is_short else 48)
-    font_caption = get_font(40 if is_short else 42)
+    w, h = (1080, 1920) if is_short else (1920, 1080)
+    prefix = "short" if is_short else "long"
+    print(f"🎬 Step 5: Rendering {'9:16 Short' if is_short else '16:9 Long-Form'} ({w}x{h}) -> {output_file}...")
+
+    font_header = get_font(28 if is_short else 32)
+    font_headline = get_font(42 if is_short else 44)
+    font_caption = get_font(38 if is_short else 36)
     font_small = get_font(22 if is_short else 24)
 
     temp_files = []
-    audio_clips = []
-    raw_durs = []
-    prefix = "short" if is_short else "long"
-
-    for idx, scene in enumerate(scenes):
-        apath = f"voice_{prefix}_{idx}.mp3"
-        temp_files.append(apath)
-        asyncio.run(synthesize_scene_audio(scene["narration"], apath))
-        ac = AudioFileClip(apath)
-        audio_clips.append(ac)
-        raw_durs.append(ac.duration + 0.7)
-
-    total_raw = sum(raw_durs)
-    if total_raw < min_total_sec:
-        pad = (min_total_sec + 1.0 - total_raw) / len(scenes)
-        durations = [d + pad for d in raw_durs]
-    elif total_raw > max_total_sec:
-        scale = (max_total_sec - 1.5) / total_raw
-        durations = [max(ac.duration + 0.15, d * scale) for ac, d in zip(audio_clips, raw_durs)]
-    else:
-        durations = raw_durs
-
-    print(f"   ⏱️ Target runtime: {sum(durations):.1f}s across {len(scenes)} scenes")
-
-    scene_clips = []
-    for idx, (scene, dur, aclip) in enumerate(zip(scenes, durations, audio_clips)):
-        raw_bg = get_ai_slide_image(scene.get("animation_prompt", ""), slide_idx=idx, width=w, height=h, prefix=prefix)
-        temp_files.append(f"slide_{prefix}_{idx}.png")
-
-        bg_rgba = raw_bg.convert("RGBA")
-        tint = PIL.Image.new("RGBA", (w, h), (9, 14, 28, 125))
-        bg_comp = PIL.Image.alpha_composite(bg_rgba, tint)
-        draw = PIL.ImageDraw.Draw(bg_comp)
-
-        if is_short:
-            draw.rectangle([0, 0, w, 130], fill=(15, 23, 42, 235))
-            draw.text((48, 46), "FUTURETECH AI PULSE", font=font_header, fill=(56, 189, 248))
-            act_txt = f"ACT {idx + 1}/{len(scenes)}: {scene['act'].upper()}"
-            aw = get_text_width(font_header, act_txt)
-            draw.rectangle([w - aw - 84, 34, w - 40, 96], fill=(236, 72, 153))
-            draw.text((w - aw - 62, 46), act_txt, font=font_header, fill=(255, 255, 255))
-
-            h_words = sanitize_text(scene.get("on_screen_text", scene["act"])).upper().split()
-            h_lines, h_curr = [], []
-            for hw in h_words:
-                h_curr.append(hw)
-                if get_text_width(font_headline, " ".join(h_curr)) > w - 120:
-                    h_curr.pop()
-                    h_lines.append(" ".join(h_curr))
-                    h_curr = [hw]
-            if h_curr:
-                h_lines.append(" ".join(h_curr))
-            hy = 185
-            for hl in h_lines[:2]:
-                hlw = get_text_width(font_headline, hl)
-                draw.text(((w - hlw) // 2, hy), hl, font=font_headline, fill=(250, 204, 21))
-                hy += 58
-
-            draw.rectangle([48, 1080, w - 48, 1660], fill=(10, 15, 30, 220), outline=(56, 189, 248), width=4)
-            draw.text((64, 1690), "AI-SYNTHESIZED EDUCATIONAL STORY | 17 U.S.C. § 107", font=font_small, fill=(148, 163, 184))
-            cap_x0, cap_y0, cap_max_w, max_vis = 80, 1120, w - 160, 8
-        else:
-            draw.rectangle([0, 0, w, 96], fill=(15, 23, 42, 235))
-            draw.text((56, 30), "FUTURETECH AI PULSE  |  DEEP DIVE", font=font_header, fill=(56, 189, 248))
-            act_txt = f"CHAPTER {idx + 1}/{len(scenes)}: {scene['act'].upper()}"
-            aw = get_text_width(font_header, act_txt)
-            draw.rectangle([w - aw - 96, 20, w - 48, 76], fill=(236, 72, 153))
-            draw.text((w - aw - 72, 30), act_txt, font=font_header, fill=(255, 255, 255))
-
-            h_words = sanitize_text(scene.get("on_screen_text", scene["act"])).upper().split()
-            h_lines, h_curr = [], []
-            for hw in h_words:
-                h_curr.append(hw)
-                if get_text_width(font_headline, " ".join(h_curr)) > w - 220:
-                    h_curr.pop()
-                    h_lines.append(" ".join(h_curr))
-                    h_curr = [hw]
-            if h_curr:
-                h_lines.append(" ".join(h_curr))
-            hy = 135
-            for hl in h_lines[:2]:
-                draw.text((80, hy), hl, font=font_headline, fill=(250, 204, 21))
-                hy += 62
-
-            draw.rectangle([70, 670, w - 70, 980], fill=(10, 15, 30, 220), outline=(56, 189, 248), width=4)
-            draw.text((80, 1005), "EDUCATIONAL AI COMMENTARY | 17 U.S.C. § 107", font=font_small, fill=(148, 163, 184))
-            cap_x0, cap_y0, cap_max_w, max_vis = 110, 705, w - 220, 4
-
-        narration = sanitize_text(scene["narration"])
-        n_words = narration.split()
-        n_lines, n_curr = [], []
-        for nw in n_words:
-            n_curr.append(nw)
-            if get_text_width(font_caption, " ".join(n_curr)) > cap_max_w:
-                n_curr.pop()
-                n_lines.append(" ".join(n_curr))
-                n_curr = [nw]
-        if n_curr:
-            n_lines.append(" ".join(n_curr))
-
-        total_words = max(len(n_words), 1)
-        base_np = np.array(bg_comp.convert("RGB"))
-        hl_kw = sanitize_text(scene.get("highlight_word", "")).lower()
-
-        def make_frame(
-            t,
-            b_np=base_np,
-            d=dur,
-            lines=n_lines,
-            tot_w=total_words,
-            hl=hl_kw,
-            cx0=cap_x0,
-            cy0=cap_y0,
-            mvis=max_vis,
-        ):
-            frame = PIL.Image.fromarray(b_np).copy()
-            d_anim = PIL.ImageDraw.Draw(frame)
-            prog = min(max(t / max(d, 0.1), 0.0), 1.0)
-            active_word = int(prog * tot_w)
-
-            if is_short:
-                ax, ay = w // 2, 680 + int(6 * math.sin(t * 2.4))
-            else:
-                ax, ay = w - 240, 380 + int(5 * math.sin(t * 2.4))
-
-            d_anim.ellipse([ax - 115, ay + 70, ax + 115, ay + 210], fill=(30, 41, 59), outline=(56, 189, 248), width=3)
-            d_anim.ellipse([ax - 85, ay - 95, ax + 85, ay + 75], fill=(24, 34, 53), outline=(236, 72, 153), width=4)
-            d_anim.rectangle([ax - 65, ay - 55, ax + 65, ay + 15], fill=(15, 23, 42), outline=(56, 189, 248), width=2)
-
-            blink = abs(math.sin(t * 0.9)) > 0.94
-            px = int(5 * math.sin(t * 1.4))
-            if blink:
-                d_anim.line([(ax - 46, ay - 22), (ax - 10, ay - 22)], fill=(56, 189, 248), width=3)
-                d_anim.line([(ax + 10, ay - 22), (ax + 46, ay - 22)], fill=(56, 189, 248), width=3)
-            else:
-                d_anim.ellipse([ax - 46, ay - 38, ax - 10, ay - 6], fill=(56, 189, 248))
-                d_anim.ellipse([ax + 10, ay - 38, ax + 46, ay - 6], fill=(56, 189, 248))
-                d_anim.ellipse([ax - 32 + px, ay - 26, ax - 22 + px, ay - 16], fill=(255, 255, 255))
-                d_anim.ellipse([ax + 22 + px, ay - 26, ax + 32 + px, ay - 16], fill=(255, 255, 255))
-
-            mouth_h = int(5 + 14 * abs(math.sin(t * 13)))
-            d_anim.rectangle([ax - 24, ay + 28 - mouth_h // 2, ax + 24, ay + 28 + mouth_h // 2], fill=(250, 204, 21))
-
-            start_line = 0
-            if len(lines) > mvis:
-                start_line = min(len(lines) - mvis, int(prog * (len(lines) - mvis + 1)))
-
-            w_counter = sum(len(l.split()) for l in lines[:start_line])
-            ly = cy0
-            for line in lines[start_line : start_line + mvis]:
-                lx = cx0
-                for word in line.split():
-                    cw_clean = re.sub(r"[^\w]", "", word).lower()
-                    col = (250, 204, 21) if (w_counter <= active_word or (hl and hl in cw_clean)) else (226, 232, 240)
-                    d_anim.text((lx, ly), word + " ", font=font_caption, fill=col)
-                    lx += get_text_width(font_caption, word + " ")
-                    w_counter += 1
-                ly += 58
-
-            bar_y = 130 if is_short else 96
-            d_anim.rectangle([0, bar_y, int(w * prog), bar_y + 8], fill=(250, 204, 21))
-            return np.array(frame)
-
-        if VideoClip:
-            clip = VideoClip(make_frame, duration=dur)
-            chime = make_transition_chime()
-            if chime and CompositeAudioClip:
-                clip = clip.set_audio(CompositeAudioClip([aclip, chime.set_start(0)]))
-            else:
-                clip = clip.set_audio(aclip)
-            scene_clips.append(clip)
-
-    if concatenate_videoclips and scene_clips:
-        final_video = concatenate_videoclips(scene_clips, method="compose")
-        music_path = get_background_music()
-        if music_path and os.path.exists(music_path):
-            try:
-                bg_music = AudioFileClip(music_path).volumex(0.07).set_duration(final_video.duration)
-                final_video = final_video.set_audio(CompositeAudioClip([final_video.audio, bg_music]))
-            except Exception as e:
-                print(f"   ⚠️ Background music note: {e}")
-
-        final_video.write_videofile(
-            output_file,
-            fps=15,
-            codec="libx264",
-            audio_codec="aac",
-            preset="ultrafast",
-            threads=4,
-            ffmpeg_params=["-pix_fmt", "yuv420p"],
-        )
-    else:
-        print(f"   💡 Dry-run skipped MoviePy render for {output_file}.")
-
-    for tf in temp_files:
-        if os.path.exists(tf):
-            try:
-                os.remove(tf)
-            except Exception:
-                pass
-
-    print(f"   ✅ {mode_label} rendered: {output_file}")
-    return output_file
-
-# ==============================================================================
-# STEP 5: 9:16 ANIMATED STORYTELLING VIDEO RENDERER (1080x1920, 90-120s)
-# ==============================================================================
-def render_animated_short(pkg: dict, output_file: str = "animated_ai_short.mp4") -> str:
-    print("🎬 Step 5: Rendering 9:16 Animated AI Story (1080x1920, 90-120s)...")
-    w, h = 1080, 1920
-    scenes = pkg["scenes"]
-
-    font_header = get_font(30)
-    font_headline = get_font(44)
-    font_caption = get_font(40)
-    font_small = get_font(24)
-
-    temp_files = []
-    scene_audio_clips = []
     raw_durations = []
+    audio_paths = []
 
     for idx, scene in enumerate(scenes):
-        audio_path = f"scene_audio_{idx}.mp3"
-        temp_files.append(audio_path)
-        asyncio.run(synthesize_scene_audio(scene["narration"], audio_path))
-        aclip = AudioFileClip(audio_path)
-        scene_audio_clips.append(aclip)
-        raw_durations.append(aclip.duration + 0.8)
+        apath = f"_voice_{prefix}_{idx}.mp3"
+        temp_files.append(apath)
+        try:
+            asyncio.run(synthesize_scene_audio(scene["narration"], apath))
+        except Exception:
+            est_dur = max(6.0, len(scene["narration"].split()) * 0.42)
+            subprocess.run(
+                [
+                    ffmpeg_bin, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                    "-t", f"{est_dur:.2f}", "-q:a", "9", "-acodec", "libmp3lame", apath,
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        audio_paths.append(apath)
+        dur = get_audio_duration(apath, len(scene["narration"].split())) + 0.5
+        raw_durations.append(dur)
 
     total_raw = sum(raw_durations)
-    if total_raw < 90.0:
-        extra_per_scene = (92.0 - total_raw) / len(scenes)
-        durations = [d + extra_per_scene for d in raw_durations]
-    elif total_raw > 120.0:
-        scale = 118.0 / total_raw
-        durations = [max(aclip.duration + 0.2, d * scale) for aclip, d in zip(scene_audio_clips, raw_durations)]
+    if target_min_dur > 0 and total_raw < target_min_dur:
+        extra = (target_min_dur - total_raw) / len(scenes)
+        durations = [d + extra for d in raw_durations]
+    elif total_raw > target_max_dur:
+        scale = target_max_dur / total_raw
+        durations = [max(3.5, d * scale) for d in raw_durations]
     else:
         durations = raw_durations
 
-    print(f"   ⏱️ Target total duration: {sum(durations):.1f}s across {len(scenes)} acts")
+    print(f"   ⏱️ Total runtime: {sum(durations):.1f}s across {len(scenes)} scenes")
 
-    scene_clips = []
-    for idx, (scene, dur, aclip) in enumerate(zip(scenes, durations, scene_audio_clips)):
-        bg_img = generate_vertical_backdrop(w, h, seed_idx=idx)
-        draw = PIL.ImageDraw.Draw(bg_img)
+    segment_files = []
+    fps = 12
 
-        draw.rectangle([0, 0, w, 140], fill=(15, 23, 42, 240))
-        draw.text((60, 50), "FUTURETECH AI PULSE", font=font_header, fill=(56, 189, 248))
-        act_label = f"ACT {idx + 1}/5: {scene['act'].upper()}"
-        aw = get_text_width(font_header, act_label)
-        draw.rectangle([w - aw - 90, 38, w - 50, 102], fill=(236, 72, 153))
-        draw.text((w - aw - 70, 50), act_label, font=font_header, fill=(255, 255, 255))
+    for idx, (scene, dur, apath) in enumerate(zip(scenes, durations, audio_paths)):
+        bg = get_ai_slide_image(scene.get("animation_prompt", ""), idx, w, h, prefix).convert("RGBA")
+        tint = PIL.Image.new("RGBA", (w, h), (10, 15, 30, 165))
+        canvas = PIL.Image.alpha_composite(bg, tint).convert("RGB")
+        draw = PIL.ImageDraw.Draw(canvas)
 
-        headline = sanitize_text(scene.get("on_screen_text", scene["act"])).upper()
-        h_words = headline.split()
-        h_lines, h_curr = [], []
-        for hw in h_words:
-            h_curr.append(hw)
-            if get_text_width(font_headline, " ".join(h_curr)) > w - 160:
-                h_curr.pop()
-                h_lines.append(" ".join(h_curr))
-                h_curr = [hw]
-        if h_curr:
-            h_lines.append(" ".join(h_curr))
+        draw.rectangle([0, 0, w, 110], fill=(15, 23, 42))
+        draw.text((50, 36), "FUTURETECH AI PULSE", font=font_header, fill=(56, 189, 248))
+        act_lbl = f"{scene.get('act', f'PART {idx+1}').upper()} ({idx+1}/{len(scenes)})"
+        aw = get_text_width(font_header, act_lbl)
+        draw.rectangle([w - aw - 90, 28, w - 40, 84], fill=(236, 72, 153))
+        draw.text((w - aw - 65, 38), act_lbl, font=font_header, fill=(255, 255, 255))
 
-        hy = 190
-        for hl in h_lines[:2]:
-            hlw = get_text_width(font_headline, hl)
-            draw.text(((w - hlw) // 2, hy), hl, font=font_headline, fill=(250, 204, 21))
-            hy += 58
+        headline = sanitize_text(scene.get("on_screen_text", "")).upper()
+        h_lines = _wrap_lines(headline, font_headline, w - 140)[:2]
 
-        draw.rectangle([80, 330, w - 80, 960], fill=(15, 23, 42, 210), outline=(56, 189, 248), width=4)
+        if is_short:
+            hy = 155
+            for hl in h_lines:
+                hlw = get_text_width(font_headline, hl)
+                draw.text(((w - hlw) // 2, hy), hl, font=font_headline, fill=(250, 204, 21))
+                hy += 54
+            draw.rectangle([70, 300, w - 70, 930], fill=(15, 23, 42), outline=(56, 189, 248), width=4)
+            draw.rectangle([50, 990, w - 50, 1620], fill=(10, 15, 30), outline=(168, 85, 247), width=3)
+            draw.text((80, 1660), "AI-SYNTHESIZED EDUCATIONAL STORY | 17 U.S.C. § 107", font=font_small, fill=(148, 163, 184))
+            cx, cy = w // 2, 600
+            cap_x, cap_y, cap_w, max_vis, line_h = 85, 1025, w - 170, 9, 58
+        else:
+            draw.rectangle([45, 145, 500, h - 115], fill=(15, 23, 42), outline=(56, 189, 248), width=3)
+            draw.text((70, 168), "ALEX | AI PRESENTER", font=font_small, fill=(56, 189, 248))
+            hy = 155
+            for hl in h_lines:
+                draw.text((545, hy), hl, font=font_headline, fill=(250, 204, 21))
+                hy += 56
+            draw.rectangle([545, 290, w - 50, h - 115], fill=(10, 15, 30), outline=(168, 85, 247), width=3)
+            draw.text((50, h - 75), "FUTURETECH AI PULSE • EDUCATIONAL COMMENTARY (17 U.S.C. § 107)", font=font_small, fill=(148, 163, 184))
+            cx, cy = 272, 480
+            cap_x, cap_y, cap_w, max_vis, line_h = 580, 325, w - 670, 10, 54
 
-        narration = sanitize_text(scene["narration"])
-        n_words = narration.split()
-        n_lines, n_curr = [], []
-        for nw in n_words:
-            n_curr.append(nw)
-            if get_text_width(font_caption, " ".join(n_curr)) > w - 180:
-                n_curr.pop()
-                n_lines.append(" ".join(n_curr))
-                n_curr = [nw]
-        if n_curr:
-            n_lines.append(" ".join(n_curr))
+        n_lines = _wrap_lines(scene["narration"], font_caption, cap_w)
+        hl_kw = sanitize_text(scene.get("highlight_word", "")).lower()
 
-        draw.rectangle([60, 1020, w - 60, 1580], fill=(10, 15, 30, 230), outline=(168, 85, 247), width=3)
-        draw.text((90, 1615), "AI-SYNTHESIZED EDUCATIONAL STORY | 17 U.S.C. § 107", font=font_small, fill=(148, 163, 184))
+        seg_silent = f"_seg_silent_{prefix}_{idx}.mp4"
+        seg_muxed = f"_seg_muxed_{prefix}_{idx}.mp4"
+        temp_files.extend([seg_silent, seg_muxed])
 
-        base_np = np.array(bg_img)
-        highlight_kw = sanitize_text(scene.get("highlight_word", "")).lower()
-
-        def make_frame(t, b_np=base_np, d=dur, lines=n_lines, hl=highlight_kw):
-            frame = PIL.Image.fromarray(b_np).copy()
-            d_anim = PIL.ImageDraw.Draw(frame)
-            prog = min(t / max(d, 0.1), 1.0)
-
-            cx, cy = w // 2, 630
-            bob = int(6 * math.sin(t * 2.5))
-            d_anim.ellipse([cx - 150, cy + 90 + bob, cx + 150, cy + 290 + bob], fill=(30, 41, 59), outline=(56, 189, 248), width=4)
-            d_anim.ellipse([cx - 110, cy - 130 + bob, cx + 110, cy + 90 + bob], fill=(24, 34, 53), outline=(236, 72, 153), width=5)
-            d_anim.rectangle([cx - 85, cy - 75 + bob, cx + 85, cy + 15 + bob], fill=(15, 23, 42), outline=(56, 189, 248), width=2)
-
-            is_blink = abs(math.sin(t * 0.9)) > 0.94
-            px = int(6 * math.sin(t * 1.4))
-            if is_blink:
-                d_anim.line([(cx - 60, cy - 32 + bob), (cx - 12, cy - 32 + bob)], fill=(56, 189, 248), width=4)
-                d_anim.line([(cx + 12, cy - 32 + bob), (cx + 60, cy - 32 + bob)], fill=(56, 189, 248), width=4)
-            else:
-                d_anim.ellipse([cx - 60, cy - 52 + bob, cx - 12, cy - 12 + bob], fill=(56, 189, 248))
-                d_anim.ellipse([cx + 12, cy - 52 + bob, cx + 60, cy - 12 + bob], fill=(56, 189, 248))
-                d_anim.ellipse([cx - 42 + px, cy - 38 + bob, cx - 30 + px, cy - 26 + bob], fill=(255, 255, 255))
-                d_anim.ellipse([cx + 30 + px, cy - 38 + bob, cx + 42 + px, cy - 26 + bob], fill=(255, 255, 255))
-
-            mouth_h = int(6 + 16 * abs(math.sin(t * 13)))
-            d_anim.rectangle([cx - 32, cy + 34 + bob - mouth_h // 2, cx + 32, cy + 34 + bob + mouth_h // 2], fill=(250, 204, 21))
-
-            eq_x = 240
-            for eq_i in range(12):
-                bh = int(18 + 28 * abs(math.sin(t * 8 + eq_i * 0.5)))
-                d_anim.rectangle([eq_x, 930 - bh, eq_x + 32, 930], fill=(56, 189, 248))
-                eq_x += 52
-
-            max_visible = 8
-            start_line = 0
-            if len(lines) > max_visible:
-                start_line = min(len(lines) - max_visible, int(prog * (len(lines) - max_visible + 1)))
-
-            ly = 1055
-            for line in lines[start_line : start_line + max_visible]:
-                lx = 95
-                for word in line.split():
-                    cw_clean = re.sub(r"[^\w]", "", word).lower()
-                    color = (250, 204, 21) if (hl and hl in cw_clean) else (255, 255, 255)
-                    d_anim.text((lx, ly), word + " ", font=font_caption, fill=color)
-                    lx += get_text_width(font_caption, word + " ")
-                ly += 60
-
-            d_anim.rectangle([0, 140, int(w * prog), 150], fill=(250, 204, 21))
-            return np.array(frame)
-
-        if VideoClip:
-            clip = VideoClip(make_frame, duration=dur)
-            chime = make_transition_chime()
-            if chime and CompositeAudioClip:
-                clip = clip.set_audio(CompositeAudioClip([aclip, chime.set_start(0)]))
-            else:
-                clip = clip.set_audio(aclip)
-            scene_clips.append(clip)
-
-    if concatenate_videoclips and scene_clips:
-        final_video = concatenate_videoclips(scene_clips, method="compose")
-        music_path = get_background_music()
-        if music_path and os.path.exists(music_path):
-            try:
-                bg_music = AudioFileClip(music_path).volumex(0.08).set_duration(final_video.duration)
-                final_video = final_video.set_audio(CompositeAudioClip([final_video.audio, bg_music]))
-            except Exception as e:
-                print(f"   ⚠️ Background music note: {e}")
-
-        final_video.write_videofile(
-            output_file,
-            fps=15,
+        n_frames = max(fps * 2, math.ceil(dur * fps))
+        writer = imageio.get_writer(
+            seg_silent,
+            fps=fps,
             codec="libx264",
-            audio_codec="aac",
-            preset="ultrafast",
-            threads=4,
-            ffmpeg_params=["-pix_fmt", "yuv420p"],
+            macro_block_size=8,
+            ffmpeg_params=["-preset", "ultrafast", "-pix_fmt", "yuv420p"],
         )
+        try:
+            for f_i in range(n_frames):
+                t = f_i / fps
+                prog = min(t / max(dur, 0.1), 1.0)
+                frame = canvas.copy()
+                d_anim = PIL.ImageDraw.Draw(frame)
+
+                bob = int(5 * math.sin(t * 2.5))
+                d_anim.ellipse([cx - 135, cy + 85 + bob, cx + 135, cy + 265 + bob], fill=(30, 41, 59), outline=(56, 189, 248), width=4)
+                d_anim.ellipse([cx - 100, cy - 120 + bob, cx + 100, cy + 85 + bob], fill=(24, 34, 53), outline=(236, 72, 153), width=4)
+                d_anim.rectangle([cx - 78, cy - 70 + bob, cx + 78, cy + 12 + bob], fill=(15, 23, 42), outline=(56, 189, 248), width=2)
+
+                if abs(math.sin(t * 0.9)) > 0.94:
+                    d_anim.line([(cx - 55, cy - 30 + bob), (cx - 12, cy - 30 + bob)], fill=(56, 189, 248), width=4)
+                    d_anim.line([(cx + 12, cy - 30 + bob), (cx + 55, cy - 30 + bob)], fill=(56, 189, 248), width=4)
+                else:
+                    px = int(5 * math.sin(t * 1.4))
+                    d_anim.ellipse([cx - 55, cy - 48 + bob, cx - 12, cy - 10 + bob], fill=(56, 189, 248))
+                    d_anim.ellipse([cx + 12, cy - 48 + bob, cx + 55, cy - 10 + bob], fill=(56, 189, 248))
+                    d_anim.ellipse([cx - 38 + px, cy - 35 + bob, cx - 26 + px, cy - 23 + bob], fill=(255, 255, 255))
+                    d_anim.ellipse([cx + 26 + px, cy - 35 + bob, cx + 38 + px, cy - 23 + bob], fill=(255, 255, 255))
+
+                mouth_h = int(6 + 15 * abs(math.sin(t * 12)))
+                d_anim.rectangle([cx - 30, cy + 32 + bob - mouth_h // 2, cx + 30, cy + 32 + bob + mouth_h // 2], fill=(250, 204, 21))
+
+                eq_x = cx - 190
+                eq_y = cy + 310
+                for eq_i in range(8):
+                    bh = int(14 + 26 * abs(math.sin(t * 8 + eq_i * 0.6)))
+                    d_anim.rectangle([eq_x, eq_y - bh, eq_x + 28, eq_y], fill=(56, 189, 248))
+                    eq_x += 50
+
+                start_line = 0
+                if len(n_lines) > max_vis:
+                    start_line = min(len(n_lines) - max_vis, int(prog * (len(n_lines) - max_vis + 1)))
+                ly = cap_y
+                for line in n_lines[start_line : start_line + max_vis]:
+                    lx = cap_x
+                    for wd in line.split():
+                        cw_clean = re.sub(r"[^\w]", "", wd).lower()
+                        col = (250, 204, 21) if (hl_kw and hl_kw in cw_clean) else (255, 255, 255)
+                        d_anim.text((lx, ly), wd + " ", font=font_caption, fill=col)
+                        lx += get_text_width(font_caption, wd + " ")
+                    ly += line_h
+
+                d_anim.rectangle([0, 110, int(w * prog), 118], fill=(250, 204, 21))
+                writer.append_data(np.array(frame))
+        finally:
+            writer.close()
+
+        subprocess.run(
+            [
+                ffmpeg_bin, "-y", "-i", seg_silent, "-i", apath,
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                "-t", f"{dur:.2f}", seg_muxed,
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        segment_files.append(seg_muxed)
+
+    concat_list = f"_concat_{prefix}.txt"
+    temp_files.append(concat_list)
+    with open(concat_list, "w", encoding="utf-8") as f:
+        for seg in segment_files:
+            f.write(f"file '{os.path.abspath(seg)}'\n")
+
+    raw_concat = f"_raw_concat_{prefix}.mp4"
+    temp_files.append(raw_concat)
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", concat_list, "-c", "copy", raw_concat],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+    bg_music = get_background_music()
+    if bg_music and os.path.exists(bg_music):
+        try:
+            subprocess.run(
+                [
+                    ffmpeg_bin, "-y", "-i", raw_concat, "-stream_loop", "-1", "-i", bg_music,
+                    "-filter_complex", "[1:a]volume=0.07[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                    "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                    "-shortest", output_file,
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            shutil.copy(raw_concat, output_file)
     else:
-        print(f"   💡 Dry-run skipped MoviePy render for {output_file}.")
+        shutil.copy(raw_concat, output_file)
 
     for tf in temp_files:
         if os.path.exists(tf):
@@ -1322,9 +1082,11 @@ def render_animated_short(pkg: dict, output_file: str = "animated_ai_short.mp4")
             except Exception:
                 pass
 
-    print(f"   ✅ 9:16 Animated Short rendered: {output_file}")
-    return output_file
+    if not os.path.exists(output_file) or os.path.getsize(output_file) < 10000:
+        raise RuntimeError(f"Rendered video missing or empty: {output_file}")
 
+    print(f"   ✅ Rendered {output_file} ({os.path.getsize(output_file) / (1024*1024):.1f} MB)")
+    return output_file
 
 # ==============================================================================
 # STEP 6: YOUTUBE UPLOAD (PRESERVING EXACT AFFILIATE LINKS DESCRIPTION)
@@ -1335,9 +1097,9 @@ def upload_to_youtube(pkg: dict, video_file: str, thumbnail_file=None):
     hashtags_str = " ".join(pkg.get("hashtags", []))
     print(f"🚀 Step 6: Uploading '{clean_title}' to YouTube...")
 
-    client_id = os.environ.get("YOUTUBE_CLIENT_ID")
-    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET")
-    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
+    client_id = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip("<>\"' \t\r\n")
+    client_secret = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip("<>\"' \t\r\n")
+    refresh_token = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip("<>\"' \t\r\n")
 
     if not all([client_id, client_secret, refresh_token]) or not build:
         print("   ⚠️ YouTube OAuth credentials missing. Skipping live upload.")
@@ -1380,13 +1142,13 @@ def upload_to_youtube(pkg: dict, video_file: str, thumbnail_file=None):
             "categoryId": "28",
         },
         "status": {
-            "privacyStatus": os.environ.get("YOUTUBE_PRIVACY_STATUS", "public").strip().lower(),
+            "privacyStatus": ((os.environ.get("YOUTUBE_PRIVACY_STATUS") or "public").strip().lower() or "public"),
             "selfDeclaredMadeForKids": False,
         },
     }
 
     try:
-        media = MediaFileUpload(video_file, chunksize=-1, resumable=True, mimetype="video/mp4")
+        media = MediaFileUpload(video_file, chunksize=4 * 1024 * 1024, resumable=True, mimetype="video/mp4")
         request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
         response = None
         while response is None:
@@ -1414,12 +1176,14 @@ def upload_to_youtube(pkg: dict, video_file: str, thumbnail_file=None):
         return None
 
 
+
+
 # ==============================================================================
-# MAIN EXECUTION (ONE UNIQUE 90-120s ANIMATED VIDEO PER RUN)
+# MAIN EXECUTION (16:9 LONG-FORM + DERIVED 9:16 SHORT)
 # ==============================================================================
 def main():
     print("======================================================================")
-    print("🚀 STARTING DUAL ANIMATED AI PIPELINE (16:9 LONG + 9:16 SHORT)")
+    print("🚀 STARTING ANIMATED PRESENTER PIPELINE (16:9 LONG + 9:16 SHORT)")
     print("======================================================================")
 
     history_file = "posted_topics_history.json"
@@ -1427,76 +1191,65 @@ def main():
     raw_pkg = generate_production_package(topic_item, local_history)
     pkg = verify_production_package(raw_pkg, local_history)
 
-    long_spec = build_long_video_from_pkg(pkg)
-    pkg["long_video"] = long_spec
+    long_data = pkg["long_video"]
+    short_data = pkg["short_video"]
+
+    # 1. Long-Form 16:9 Video (1920x1080)
+    long_thumb = generate_thumbnail(
+        long_data["title"], "AI DEEP DIVE", pkg.get("thumbnail_prompt", ""), is_short=False, output_file="animated_long_thumb.png"
+    )
+    long_file = render_animated_video(
+        long_data["scenes"], is_short=False, output_file="animated_long_video.mp4", target_min_dur=210.0, target_max_dur=360.0
+    )
+    long_pkg = {
+        "title": long_data["title"],
+        "description": long_data["description"],
+        "tags": long_data.get("tags", []),
+        "hashtags": long_data.get("hashtags", []),
+        "fact_check_sources": pkg.get("fact_check_sources", []),
+    }
+    long_id = upload_to_youtube(long_pkg, long_file, thumbnail_file=long_thumb)
+
+    # 2. Derived 9:16 Short (1080x1920, <= 58s)
+    short_thumb = generate_thumbnail(
+        short_data["title"], "AI SHORTS", pkg.get("thumbnail_prompt", ""), is_short=True, output_file="animated_short_thumb.png"
+    )
+    short_file = render_animated_video(
+        short_data["scenes"], is_short=True, output_file="animated_ai_short.mp4", target_min_dur=42.0, target_max_dur=57.0
+    )
+    short_pkg = {
+        "title": short_data["title"],
+        "description": short_data["description"],
+        "tags": short_data.get("tags", []),
+        "hashtags": short_data.get("hashtags", []),
+        "fact_check_sources": pkg.get("fact_check_sources", []),
+    }
+    short_id = upload_to_youtube(short_pkg, short_file, thumbnail_file=short_thumb)
+
+    log_entry = {
+        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "topic": pkg["topic"],
+        "topic_fingerprint": pkg["topic_fingerprint"],
+        "long_youtube_id": long_id,
+        "short_youtube_id": short_id,
+    }
+    pkg["publication_log_entry"] = log_entry
 
     with open("production_package.json", "w", encoding="utf-8") as f:
         json.dump(pkg, f, indent=2)
-    print("📦 Saved production_package.json")
-
-    # 1. Long-Form 16:9 Widescreen Video (3.5 - 5.5 Minutes -> YouTube Videos tab)
-    long_thumb = generate_modern_thumbnail(
-        hook_text=long_spec["thumb_hook"],
-        badge_text="AI DEEP DIVE",
-        visual_prompt=long_spec["thumbnail_prompt"],
-        is_short=False,
-        output_file="animated_long_thumb.png",
-    )
-    long_mp4 = render_modern_video(
-        scenes=long_spec["scenes"],
-        is_short=False,
-        output_file="animated_long_video.mp4",
-        min_total_sec=210.0,
-        max_total_sec=340.0,
-    )
-    long_pkg = {
-        "title": long_spec["title"],
-        "description": long_spec["description"],
-        "hashtags": long_spec["hashtags"],
-        "tags": long_spec["tags"],
-        "fact_check_sources": pkg.get("fact_check_sources", []),
-    }
-    long_id = upload_to_youtube(long_pkg, long_mp4, thumbnail_file=long_thumb)
-
-    # 2. Derived 9:16 Vertical YouTube Short (45 - 56 Seconds -> YouTube Shorts tab)
-    short_spec = build_short_from_pkg(pkg)
-    short_thumb = generate_modern_thumbnail(
-        hook_text=short_spec["scenes"][0].get("on_screen_text", short_spec["title"]),
-        badge_text="AI SHORTS",
-        visual_prompt=pkg.get("thumbnail_prompt", pkg["topic"]),
-        is_short=True,
-        output_file="animated_short_thumb.png",
-    )
-    short_mp4 = render_modern_video(
-        scenes=short_spec["scenes"],
-        is_short=True,
-        output_file="animated_ai_short.mp4",
-        min_total_sec=45.0,
-        max_total_sec=56.0,
-    )
-    short_pkg = {
-        "title": short_spec["title"],
-        "description": short_spec["description"],
-        "hashtags": short_spec["hashtags"],
-        "tags": short_spec["tags"],
-        "fact_check_sources": pkg.get("fact_check_sources", []),
-    }
-    short_id = upload_to_youtube(short_pkg, short_mp4, thumbnail_file=short_thumb)
+    print("💾 Saved production_package.json")
 
     if long_id or short_id:
-        local_history.setdefault("fingerprints", []).append(pkg["topic_fingerprint"])
-        local_history.setdefault("hashes", []).append(hashlib.md5(pkg["topic"].lower().encode("utf-8")).hexdigest())
-        local_history.setdefault("titles", []).append(pkg["topic"])
-        local_history.setdefault("logs", []).append({
-            "topic": pkg["topic"],
-            "long_video_id": long_id,
-            "short_video_id": short_id,
-            "published_at": datetime.utcnow().isoformat() + "Z",
-        })
-        save_history(history_file, local_history)
+        local_history["hashes"].append(hashlib.md5(sanitize_text(pkg["topic"]).lower().encode("utf-8")).hexdigest())
+        local_history["fingerprints"].append(pkg["topic_fingerprint"])
+        local_history["titles"].append(pkg["topic"])
+        local_history["entries"].append(log_entry)
+        with open(history_file, "w", encoding="utf-8") as f:
+            json.dump(local_history, f, indent=2)
+        print("✅ Updated publication history log.")
 
     print("======================================================================")
-    print("✅ DUAL ANIMATED AI PIPELINE COMPLETE")
+    print("✅ ANIMATED PRESENTER PIPELINE COMPLETE")
     print("======================================================================")
 
 
