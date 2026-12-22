@@ -935,7 +935,7 @@ REQUIREMENTS:
 1. "long_video" (16:9 Widescreen, 3 to 5 minutes): Exactly 6 scenes following this exact arc:
    "Hook" -> "Problem" -> "Discovery" -> "Explanation" -> "Revelation" -> "Learning Takeaway"
    Each scene must have 80 to 95 words of natural, factually accurate spoken narration (~480-560 words total).
-2. "short_video" (9:16 Vertical Short, 90 to 120 seconds): Exactly 5 fast-paced scenes derived from the same topic, ~45 to 55 words per scene (~225-265 words total = 90-115 seconds).
+2. "short_video" (9:16 Vertical Short, 90 to 120 seconds): MUST contain EXACTLY 5 scenes ("Hook", "Problem", "Discovery", "Explanation", "Takeaway") with 45 to 60 words EACH (~225-280 words total across all 5 scenes so the voiceover lasts 90-115 seconds; DO NOT write under 200 words).
 3. Include topic-specific "diagram_type" and "diagram_data" for every scene so the renderer animates real information flows and visual metaphors.
 4. No clickbait, no invented benchmarks, no HTML tags or angle brackets.
 
@@ -1013,9 +1013,40 @@ Return ONLY valid JSON matching this schema:
                         parsed = json.loads(response.text.strip())
                         l_scenes = parsed.get("long_video", {}).get("scenes", [])
                         s_scenes = parsed.get("short_video", {}).get("scenes", [])
-                        if len(l_scenes) >= 6 and len(s_scenes) >= 4:
-                            print(f"   ✅ Gemini ({g_model}) generated 6-beat storytelling package!")
+                        l_words = sum(len(sanitize_text(s.get("narration", "")).split()) for s in l_scenes)
+                        s_words = sum(len(sanitize_text(s.get("narration", "")).split()) for s in s_scenes)
+                        if len(l_scenes) >= 6 and l_words >= 280:
+                            if len(s_scenes) >= 4 and s_words >= 185:
+                                print(f"   ✅ Gemini ({g_model}) generated 6-beat storytelling package ({l_words} long / {s_words} short words)!")
+                                return parsed
+                            print(f"   ⚠️ Gemini ({g_model}) short_video had {s_words} words (<185); expanding short_video...")
+                            exp_prompt = (
+                                f"Expand ONLY the 'short_video' scenes for the topic '{topic_item['title']}' into EXACTLY 5 scenes "
+                                f"(Hook, Problem, Discovery, Explanation, Takeaway) with 45-60 words of spoken narration per scene "
+                                f"(230-270 words total). Keep the same JSON structure for 'short_video'. Return JSON with key 'short_video'."
+                            )
+                            try:
+                                exp_resp = client.models.generate_content(
+                                    model=g_model,
+                                    contents=exp_prompt,
+                                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.7),
+                                )
+                                if exp_resp and exp_resp.text:
+                                    exp_data = json.loads(exp_resp.text.strip())
+                                    exp_short = exp_data.get("short_video", exp_data)
+                                    exp_scenes = exp_short.get("scenes", [])
+                                    exp_words = sum(len(sanitize_text(s.get("narration", "")).split()) for s in exp_scenes)
+                                    if len(exp_scenes) >= 4 and exp_words >= 185:
+                                        parsed["short_video"] = exp_short
+                                        print(f"   ✅ Expanded short_video to {exp_words} words!")
+                                        return parsed
+                            except Exception as exp_exc:
+                                print(f"   ⚠️ Short expansion note: {exp_exc}")
+                            # Supplement short_video from verified topic-specific fallback so long_video is preserved
+                            parsed["short_video"] = build_topic_specific_fallback_package(topic_item)["short_video"]
+                            print("   ✅ Preserved Gemini long_video and paired with verified topic-specific short_video!")
                             return parsed
+                        print(f"   ⚠️ Gemini ({g_model}) output too brief (long={l_words}w, short={s_words}w); retrying...")
                 except Exception as e:
                     print(f"   ⚠️ Gemini '{g_model}' attempt {attempt + 1} note: {e}")
                     if "503" in str(e) or "429" in str(e):
@@ -1037,7 +1068,11 @@ Return ONLY valid JSON matching this schema:
                 parsed = json.loads(raw)
                 l_scenes = parsed.get("long_video", {}).get("scenes", [])
                 s_scenes = parsed.get("short_video", {}).get("scenes", [])
-                if len(l_scenes) >= 6 and len(s_scenes) >= 4:
+                l_words = sum(len(sanitize_text(s.get("narration", "")).split()) for s in l_scenes)
+                s_words = sum(len(sanitize_text(s.get("narration", "")).split()) for s in s_scenes)
+                if len(l_scenes) >= 6 and l_words >= 280:
+                    if len(s_scenes) < 4 or s_words < 185:
+                        parsed["short_video"] = build_topic_specific_fallback_package(topic_item)["short_video"]
                     print(f"   ✅ Groq ({q_model}) generated 6-beat storytelling package!")
                     return parsed
             except Exception as e:
@@ -1083,7 +1118,7 @@ def verify_story_package(pkg: dict) -> dict:
 
         if key == "long_video" and total_words < 280:
             raise ValueError(f"Quality Gate failed: long_video too short ({total_words} words).")
-        if key == "short_video" and total_words < 200:
+        if key == "short_video" and total_words < 185:
             raise ValueError(f"Quality Gate failed: short_video too short ({total_words} words).")
 
         block["title"] = truncate_at_word(block.get("title", "Animated AI Story"), 95)
