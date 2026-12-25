@@ -1711,5 +1711,41 @@
     "long_youtube_id": "KxByA5dqqZM",
     "short_youtube_id": "GbLdF_F2RE4",
     "created_at": "2026-12-23T15:55:39.781398+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_evaluation_harness_signal_noise",
+    "title": "AI Evaluation Harnesses: Signal vs. Noise in Production Readiness | FutureTech AI Pulse",
+    "short_title": "AI Eval Harnesses: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-25_021140/01_signal_vs_noise/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-25_021140/01_signal_vs_noise/video_short.mp4",
+    "long_youtube_id": "b7q5pI7lSbA",
+    "short_youtube_id": "_sebf49mag0",
+    "created_at": "2026-12-25T02:11:40.956137+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_weight_sparsification_filter",
+    "title": "AI Weight Sparsification: Signal vs. Noise in Model Efficiency | FutureTech AI Pulse",
+    "short_title": "AI Weight Sparsification: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-25_021140/02_news_impact_filter/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-25_021140/02_news_impact_filter/video_short.mp4",
+    "long_youtube_id": "9jLNUpH74BY",
+    "short_youtube_id": "jLgSqe5iDu4",
+    "created_at": "2026-12-25T02:11:40.956137+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "llm_streaming_latency_edge_cases",
+    "title": "Debugging LLM Streaming Latency Traps & Time-to-First-Token Bottlenecks | FutureTech AI Pulse",
+    "short_title": "LLM Streaming Latency Traps #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-25_021140/03_failure_edge_cases/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-25_021140/03_failure_edge_cases/video_short.mp4",
+    "long_youtube_id": "STgXASMhVwI",
+    "short_youtube_id": "G5kEuu3lN7w",
+    "created_at": "2026-12-25T02:11:40.956137+00:00"
   }
 ]
