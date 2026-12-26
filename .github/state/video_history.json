@@ -1783,5 +1783,41 @@
     "long_youtube_id": "RvximsmSjus",
     "short_youtube_id": "6-T8zwiyYVU",
     "created_at": "2026-12-25T15:54:14.206067+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_synthetic_voice_cloning_watermarking",
+    "title": "AI Synthetic Voice Watermarking: Signal vs. Noise in Audio Security | FutureTech AI Pulse",
+    "short_title": "AI Voice Watermarking: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-26_150424/01_news_impact_filter/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-26_150424/01_news_impact_filter/video_short.mp4",
+    "long_youtube_id": "6Earl6Iawb0",
+    "short_youtube_id": "gY1WdOoRuo8",
+    "created_at": "2026-12-26T15:04:24.916445+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_rate_limiting_retry_storms",
+    "title": "Debugging AI Rate-Limiting Retry Storms & Backoff Failures | FutureTech AI Pulse",
+    "short_title": "AI Retry Storms & Backoff Failures #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-26_150424/02_failure_edge_cases/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-26_150424/02_failure_edge_cases/video_short.mp4",
+    "long_youtube_id": "bsrowURRa2c",
+    "short_youtube_id": "MM3lL-q_Eqk",
+    "created_at": "2026-12-26T15:04:24.916445+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "ai_rag_hybrid_search",
+    "title": "How AI Hybrid Search Bridges Keyword Precision and Semantic Meaning | FutureTech AI Pulse",
+    "short_title": "AI Hybrid Search Explained #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-26_150424/03_architecture_bridge/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-26_150424/03_architecture_bridge/video_short.mp4",
+    "long_youtube_id": "gZNy0sBuVNQ",
+    "short_youtube_id": "0e8D5NSW70I",
+    "created_at": "2026-12-26T15:04:24.916445+00:00"
   }
 ]
