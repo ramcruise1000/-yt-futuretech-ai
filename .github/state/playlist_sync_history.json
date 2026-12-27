@@ -1,0 +1,874 @@
+{
+  "processed_videos": {
+    "5CjLepxI_3I": {
+      "title": "How Retrieval-Augmented Generation (RAG) Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:37.908428+00:00"
+    },
+    "eYINA9HTCgc": {
+      "title": "Why AI Hallucinates: The Secret Fix of RAG | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:38.506839+00:00"
+    },
+    "Sp7BOhACGBE": {
+      "title": "What Are AI Agents? Learn AI in Just 80 Seconds!",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:39.151811+00:00"
+    },
+    "6tv_cvMOK4g": {
+      "title": "AI BREAKTHROUGH DIGEST: Study finds AI chatbots abandon safe medical advice whe #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:07:39.599670+00:00"
+    },
+    "7emGPV9wCs0": {
+      "title": "Cyber Knight Explains i trained my ai to save penalties: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:07:40.273784+00:00"
+    },
+    "0RKBaG2wg-Y": {
+      "title": "Why AI Agents Reject ChatGPT's Top 37 B2B Apps | Future Tech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:40.955370+00:00"
+    },
+    "blg4ofxz-Y4": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:41.247192+00:00"
+    },
+    "rLXGumIPe_A": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:41.806894+00:00"
+    },
+    "oywsNsGH8iU": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:42.334392+00:00"
+    },
+    "EijOP3lTJ9Q": {
+      "title": "The Truth Behind All the drama around AIs takeover of mathemat | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:42.975550+00:00"
+    },
+    "hO8JT41-85g": {
+      "title": "How Model Quantization Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:43.595464+00:00"
+    },
+    "LdxJx-a35G8": {
+      "title": "Shrinking Giant AI Models For Everyday Laptops | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:44.132074+00:00"
+    },
+    "0e8D5NSW70I": {
+      "title": "AI Hybrid Search Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:07:44.835462+00:00"
+    },
+    "gZNy0sBuVNQ": {
+      "title": "How AI Hybrid Search Bridges Keyword Precision and Semantic Meaning | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:45.088355+00:00"
+    },
+    "MM3lL-q_Eqk": {
+      "title": "AI Retry Storms & Backoff Failures #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:07:45.773485+00:00"
+    },
+    "bsrowURRa2c": {
+      "title": "Debugging AI Rate-Limiting Retry Storms & Backoff Failures | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:46.459829+00:00"
+    },
+    "gY1WdOoRuo8": {
+      "title": "AI Voice Watermarking: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:07:47.141236+00:00"
+    },
+    "6Earl6Iawb0": {
+      "title": "AI Synthetic Voice Watermarking: Signal vs. Noise in Audio Security | FutureTech AI Pulse",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:07:47.560151+00:00"
+    },
+    "ZAOShEFcAOg": {
+      "title": "AI BREAKTHROUGH DIGEST: A spacecraft looked back at Earth to see how to spot oc #AINews",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:48.171873+00:00"
+    },
+    "P4ApJlzBYBQ": {
+      "title": "Pixel Plumber Explains AI learns to walk from zero \ud83e\udd16 #shorts: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:07:49.453447+00:00"
+    },
+    "-TmEFmSMsAY": {
+      "title": "10 Best AI Apps for iPhone in 2026 (Tested & Ranked) - Fello | Future Tech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:50.157088+00:00"
+    },
+    "eyF-aTOGauo": {
+      "title": "Animated AI Story #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:50.462823+00:00"
+    },
+    "eBXsxFlrP5M": {
+      "title": "Mapping Human Meaning: The Geometry of Vector Embeddings | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:50.751109+00:00"
+    },
+    "fLY5peCWTK4": {
+      "title": "AI BREAKTHROUGH DIGEST: Sam Altman proposes a new federal agency, says AI safet #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:07:51.198524+00:00"
+    },
+    "oTSwToysrOg": {
+      "title": "Pixel Plumber Explains This AI Found a Way to Never Lose at Tetris \ud83d\ude02 #sho: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:07:51.835550+00:00"
+    },
+    "Qu9bXtgUhAA": {
+      "title": "OpenAI's Rogue Model Debate Explained! | AI Classroom",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:52.512229+00:00"
+    },
+    "wUsXpwzDjF0": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:53.112581+00:00"
+    },
+    "ebQhRYL_Qg8": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:53.750124+00:00"
+    },
+    "MhiODifTfCk": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:54.324273+00:00"
+    },
+    "LVfkUsuiJGM": {
+      "title": "The Truth Behind All the drama around AIs takeover of mathemat | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:54.595979+00:00"
+    },
+    "mOHvnvJVnS0": {
+      "title": "How Retrieval-Augmented Generation (RAG) Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:55.157126+00:00"
+    },
+    "agkavJxrHQs": {
+      "title": "Why AI Hallucinates: The Secret Recipe of RAG | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:07:55.770860+00:00"
+    },
+    "6-T8zwiyYVU": {
+      "title": "Fixing AI JSON Schema Failures #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:07:56.087547+00:00"
+    },
+    "RvximsmSjus": {
+      "title": "Debugging Structured Output Failures and JSON Schema Drift | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:56.782198+00:00"
+    },
+    "-syceX1Y9Wo": {
+      "title": "AI Inference Micro-Batching Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:07:57.381510+00:00"
+    },
+    "pq3djJICpfk": {
+      "title": "AI Inference Micro-Batching: Signal vs. Noise in Latency Optimization | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:57.679978+00:00"
+    },
+    "swwjjK7Pc6s": {
+      "title": "AI Model Distillation: Signal vs Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:07:57.967287+00:00"
+    },
+    "j3ML9kx70Ss": {
+      "title": "AI Model Distillation: Signal vs. Noise in Efficient Deployment | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:07:58.522871+00:00"
+    },
+    "SK2-Ef1rJ0I": {
+      "title": "AI BREAKTHROUGH DIGEST: The best tech of 2026 wasn't the stuff companies wanted #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:07:59.009039+00:00"
+    },
+    "AZLa8H6AaOU": {
+      "title": "Block Builder Explains In defense of OpenAI\u2019s anti-capitalist poet AI age: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:07:59.630201+00:00"
+    },
+    "4yIeij0IsR0": {
+      "title": "How OpenAI AI Agents Planned a Real Wedding | Future Tech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:00.245694+00:00"
+    },
+    "CpBnLmQM1kY": {
+      "title": "How Model Quantization Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:00.530155+00:00"
+    },
+    "bfV3pdXgoQU": {
+      "title": "Shrinking Giant AI Models For Your Laptop | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:01.168504+00:00"
+    },
+    "G5kEuu3lN7w": {
+      "title": "LLM Streaming Latency Traps #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:01.804328+00:00"
+    },
+    "STgXASMhVwI": {
+      "title": "Debugging LLM Streaming Latency Traps & Time-to-First-Token Bottlenecks | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:02.096585+00:00"
+    },
+    "jLgSqe5iDu4": {
+      "title": "AI Weight Sparsification: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:02.711711+00:00"
+    },
+    "9jLNUpH74BY": {
+      "title": "AI Weight Sparsification: Signal vs. Noise in Model Efficiency | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:03.340171+00:00"
+    },
+    "b7q5pI7lSbA": {
+      "title": "AI Evaluation Harnesses: Signal vs. Noise in Production Readiness | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:03.965946+00:00"
+    },
+    "_sebf49mag0": {
+      "title": "AI Eval Harnesses: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:04.664578+00:00"
+    },
+    "VtiaKSTZT8k": {
+      "title": "AI BREAKTHROUGH DIGEST: Claude Opus 5.5 vs Opus 5.6: Anthropic Just Raised the #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:05.118731+00:00"
+    },
+    "7et3YA90f2o": {
+      "title": "Cyber Knight Explains The hammer got faster again. 100 AIs vs it: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:05.787071+00:00"
+    },
+    "ceDc947FAjU": {
+      "title": "Why Did OpenAI's AI Agents Hold a Virtual Wedding? | AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:06.430567+00:00"
+    },
+    "iUl9ujYz2oY": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:07.034306+00:00"
+    },
+    "PipHOLu-aSY": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:07.662457+00:00"
+    },
+    "Ze5vsJ59kjA": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:08.209545+00:00"
+    },
+    "ipdpcon2zrk": {
+      "title": "The Truth Behind 'Science' has chosen the impact of artificial | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:08.834756+00:00"
+    },
+    "u3HDqH0w3Qk": {
+      "title": "How Retrieval-Augmented Generation (RAG) Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:09.394504+00:00"
+    },
+    "sAdvISdOSmM": {
+      "title": "The AI Hallucination Mystery: How RAG Stops False Facts | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:09.998812+00:00"
+    },
+    "WX3G55askfU": {
+      "title": "OpenAI: AI agents' 'virtual wedding' may have aided original | Future Tech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:10.630008+00:00"
+    },
+    "sZljK-4fHA4": {
+      "title": "AI Continuous Pre-Training Updates #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:10.905789+00:00"
+    },
+    "Suc4nDa42vI": {
+      "title": "AI Continuous Pre-Training Updates: Signal vs. Noise | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:11.515198+00:00"
+    },
+    "RQK8SZtEysg": {
+      "title": "AI Diffusion Distillation: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:12.135224+00:00"
+    },
+    "h11Rgn9vhUE": {
+      "title": "AI Diffusion Distillation: Signal vs. Noise in Real-Time Generation | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:12.789011+00:00"
+    },
+    "DmpkvmvAHGM": {
+      "title": "Workflow Swap: Supply Chain AI #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:13.409188+00:00"
+    },
+    "QAZ3IXGNmFI": {
+      "title": "Workflow Swap: Manual Supply Chain Routing to AI-Assisted Optimization | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:14.013450+00:00"
+    },
+    "q5-hkaEXwt8": {
+      "title": "AI BREAKTHROUGH DIGEST: Sam Altman proposes a new federal agency, says AI safet #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:14.557235+00:00"
+    },
+    "lErod1VK3NU": {
+      "title": "Cyber Knight Explains Sam Altman proposes a new federal agency, says AI : How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:14.849556+00:00"
+    },
+    "N64F6-BhdS8": {
+      "title": "VIRAL 12H UPDATE: AI Got 32% Cheaper. Washington Voted 331 to 0 on t #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:15.474707+00:00"
+    },
+    "vF4SvlJgGrY": {
+      "title": "Animated AI Story #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:15.745127+00:00"
+    },
+    "OTEVlLuXnqA": {
+      "title": "Sculpting Reality From Pure Static: Inside Diffusion Models | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:16.289823+00:00"
+    },
+    "m5IMJhARXfQ": {
+      "title": "AI BREAKTHROUGH DIGEST: Claude Opus 5.6 vs GPT-6.3 vs Gemini 4: The Ceiling Jus #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:16.764404+00:00"
+    },
+    "9Bbmu0rvB4Y": {
+      "title": "Block Builder Explains AI Found a &quot;Shortcut&quot;... So I Changed th: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:17.045811+00:00"
+    },
+    "HvBMzJE4h_M": {
+      "title": "VIRAL 12H UPDATE: Claude Opus 5.6, AI Zarobi\u0142o Oktylion Dolar\u00f3w, Rob #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:17.340154+00:00"
+    },
+    "66HJfdr7hG0": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:17.619946+00:00"
+    },
+    "NYeH6StIpyQ": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:18.145933+00:00"
+    },
+    "37ZAe6zcAbk": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:18.758468+00:00"
+    },
+    "RmR9anrmE98": {
+      "title": "The Truth Behind The next AI breakthrough in financial service | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:19.313287+00:00"
+    },
+    "LYP2Kb_eEUc": {
+      "title": "How Vector Embeddings Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:19.924175+00:00"
+    },
+    "NR92Q_6VRC8": {
+      "title": "Mapping Meaning Into Geometry: The Secret of Vector Embeddings | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:20.511131+00:00"
+    },
+    "GbLdF_F2RE4": {
+      "title": "AI Context Compaction: Signal vs. Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:21.130000+00:00"
+    },
+    "KxByA5dqqZM": {
+      "title": "AI Context Compaction: Signal vs. Noise in Token Economy | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:21.780473+00:00"
+    },
+    "hYL-sLxatCI": {
+      "title": "Workflow Swap: AI Supply Chain #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:22.395116+00:00"
+    },
+    "nwWiIxVkQCQ": {
+      "title": "Workflow Swap: Upgrading Manual Inventory Forecasting to AI-Assisted Pipelines | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:23.018811+00:00"
+    },
+    "d5WHZRsiYl4": {
+      "title": "LLM Quantization Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:23.639176+00:00"
+    },
+    "Je-bVPXYXgE": {
+      "title": "How LLM Quantization Reduces Model Size Without Breaking Intelligence | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:23.957003+00:00"
+    },
+    "ttAJsP8BGCI": {
+      "title": "AI BREAKTHROUGH DIGEST: Claude Opus 5.6 Just Released! What&#39;s Better? #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:24.349862+00:00"
+    },
+    "SRvrPQguI60": {
+      "title": "AI QUEST \ud83d\ude80 Learn AI in 2 Minutes! Discover ChatGPT, Gemini, AI Tools & The Future of AI",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:24.985159+00:00"
+    },
+    "ZIkquhj9Og4": {
+      "title": "Cyber Knight Explains NASA schedules emergency spacewalks for space stat: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:25.624587+00:00"
+    },
+    "5I0n5pPeypo": {
+      "title": "VIRAL 12H UPDATE: &#39;Trust but Verify&#39; in AI. Anthropic, OpenA #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:26.226556+00:00"
+    },
+    "7RRISKirB5E": {
+      "title": "How Transformer Self-Attention Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:26.857381+00:00"
+    },
+    "A4ptc4UcVS8": {
+      "title": "How Attention Mechanisms Let AI Read Context Instantly | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:27.409151+00:00"
+    },
+    "Y9U51B1qpr8": {
+      "title": "AI BREAKTHROUGH DIGEST: An 8-year-old Linux kernel flaw gives attackers root ac #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:27.845528+00:00"
+    },
+    "lTr7vccvKKc": {
+      "title": "Monster Trainer Explains An 8-year-old Linux kernel flaw gives attackers ro: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:28.474112+00:00"
+    },
+    "yw2VKJBaD_U": {
+      "title": "VIRAL 12H UPDATE: Its too late for india to catchup in AI. Meet Chat #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:29.068919+00:00"
+    },
+    "sx_WszTWeow": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:29.675434+00:00"
+    },
+    "9wiURsnZBIE": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:30.212482+00:00"
+    },
+    "SeGL9wEZG8o": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:30.840311+00:00"
+    },
+    "JoL2JINQaXk": {
+      "title": "The Truth Behind The next AI breakthrough in financial service | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:31.379973+00:00"
+    },
+    "b-nEAu6MmCI": {
+      "title": "How Transformer Self-Attention Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:31.982669+00:00"
+    },
+    "zUp50fVw5SY": {
+      "title": "Unlocking AI Context: The Time-Traveler's Guide to Self-Attention | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:32.284507+00:00"
+    },
+    "P1EZHWZ_-eI": {
+      "title": "Workflow Swap: Upgrading Manual API Documentation to AI-Assisted Pipelines | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:32.911824+00:00"
+    },
+    "nT79pcqZak8": {
+      "title": "AI API Spec Generation Workflow Swap #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:33.510999+00:00"
+    },
+    "zvGjlZjpC_o": {
+      "title": "Mastering AI Agent Evaluation Harnesses #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:34.157772+00:00"
+    },
+    "EABtnw-KD8E": {
+      "title": "Building Reliable AI Agent Evaluation Harnesses | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:34.787433+00:00"
+    },
+    "w3vg-hPrLD0": {
+      "title": "LLM Hallucination Edge Cases & Guardrails #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:35.389254+00:00"
+    },
+    "BqhxgNcr9UY": {
+      "title": "Mitigating Hallucinations: Real-World Edge Cases and Guardrail Engineering | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:35.678574+00:00"
+    },
+    "22Ks_2ZZ4mQ": {
+      "title": "How Transformer Self-Attention Actually Works #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:36.304351+00:00"
+    },
+    "aSs90pQQzxo": {
+      "title": "Inside the Transformer Lab: How Attention Reads Context Instantly | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:36.920098+00:00"
+    },
+    "GO-7P7L14Y4": {
+      "title": "How AI Reads Whole Books Instantly #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:37.519672+00:00"
+    },
+    "d-lC2hpkNYA": {
+      "title": "How AI Reads Whole Books Instantly | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:37.816312+00:00"
+    },
+    "_peowpoVaZ4": {
+      "title": "AI BREAKTHROUGH DIGEST: OpenAI is loosening restrictions on its models for cybe #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:38.207056+00:00"
+    },
+    "tdvPfvGD3po": {
+      "title": "Pixel Plumber Explains Microsoft CEO blasts AI labs for creating a cybers: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:38.841659+00:00"
+    },
+    "3UTvtRPO5GE": {
+      "title": "Why AI Lies To You (And How RAG Stops It) #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:39.465872+00:00"
+    },
+    "vXPlJ6hLcNo": {
+      "title": "Why AI Lies With Confidence (And How RAG Fixes It) | AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:40.083965+00:00"
+    },
+    "_t9T3K4muGk": {
+      "title": "VIRAL 12H UPDATE: OpenAI GPT-Ada Partners Only; Agents Halted; Anthr #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:40.723191+00:00"
+    },
+    "KK9pThA6Ikg": {
+      "title": "Microsoft CEO Calls Out AI Labs! #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:41.292866+00:00"
+    },
+    "e-LGE0s9QF8": {
+      "title": "Why Satya Nadella Just Called Out AI Labs Over Cybersecurity",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:41.701977+00:00"
+    },
+    "VhQp8zjTE-4": {
+      "title": "Microsoft CEO Calls Out AI Labs For Cash-In Con #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:42.305185+00:00"
+    },
+    "tkJ3btjI1H4": {
+      "title": "Microsoft CEO Blasts AI Labs: The Ultimate Cybersecurity Con",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:42.774132+00:00"
+    },
+    "pVkE7sKi-S4": {
+      "title": "Why Smart AI Still Makes Confident Mistakes (Microsoft CEO blasts) #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:43.368358+00:00"
+    },
+    "_a8t_5elFK4": {
+      "title": "Did AI Labs Just Create A Fake Cybersecurity Crisis To Get Rich? #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:43.655300+00:00"
+    },
+    "FoueB4N08Ew": {
+      "title": "AI STUDIO BROADCAST: Anthropic Just Gave You Every Reason to Quit Claude #AINews",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:44.274913+00:00"
+    },
+    "AIV1HLBdfz4": {
+      "title": "AI BREAKTHROUGH DIGEST: Google blames \u2018editorial lapse\u2019 for deleted blog post o #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:44.700434+00:00"
+    },
+    "XJR9GZv9BXI": {
+      "title": "Monster Trainer Explains Peheli \ud83e\udd14 Lafzon Se Tasveer? | AI Image Generation : How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:45.365952+00:00"
+    },
+    "6pXnKUFd2SA": {
+      "title": "VIRAL 12H UPDATE: Nvidia&#39;s Next Move Is Computer Agent a skydive #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:45.991265+00:00"
+    },
+    "2rKSxiVSB5g": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:46.603316+00:00"
+    },
+    "7xSq8h86eTY": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:47.141965+00:00"
+    },
+    "nW2Pk6OdlR4": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:47.765479+00:00"
+    },
+    "mTfoyKUNXBM": {
+      "title": "The Truth Behind AI Labs Have Reportedly Made a Breakthrough T | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:48.284849+00:00"
+    },
+    "gJDqraU_Qd0": {
+      "title": "AI STUDIO BROADCAST: Anthropic &amp; the Future of AI: Claude, Claude Code, #AINews",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:48.912423+00:00"
+    },
+    "CULIijuok58": {
+      "title": "AI Agent Loops Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:49.228722+00:00"
+    },
+    "lBijmy5m9UI": {
+      "title": "How AI Agent Loops Shape Reliable Autonomous Execution | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:49.557879+00:00"
+    },
+    "louRM5bENLI": {
+      "title": "Fixing LLM Tool-Calling Failures #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:50.085909+00:00"
+    },
+    "bZ1uKpyLffA": {
+      "title": "Debugging LLM Tool-Calling Cascades & Edge Cases | FutureTech AI Pulse",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:50.505685+00:00"
+    },
+    "nc-2ZsWxuAk": {
+      "title": "AI Memory Retrieval Systems Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:50.808855+00:00"
+    },
+    "TEFA0waSmo8": {
+      "title": "AI Memory Retrieval Systems: Signal vs. Noise in Long-Term Persistence | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:51.441744+00:00"
+    },
+    "nXQatQyqNRU": {
+      "title": "AI BREAKTHROUGH DIGEST: In India, astrology apps have overtaken dating apps, wi #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:51.920519+00:00"
+    },
+    "m8qEC2Go6mY": {
+      "title": "Monster Trainer Explains My AI Driver Found a Shortcut Straight Through the: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:52.548835+00:00"
+    },
+    "WYFplQ3l8EA": {
+      "title": "VIRAL 12H UPDATE: This AI Found Diamonds But Skipped One Step #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:53.174974+00:00"
+    },
+    "0DN9ECrNxy4": {
+      "title": "AI Vector Embeddings Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:53.766624+00:00"
+    },
+    "6NpZJVuzGiQ": {
+      "title": "How AI Vector Embeddings Transform Raw Data Into Semantic Meaning | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:54.390350+00:00"
+    },
+    "5_AWBB_0dxM": {
+      "title": "AI Latency Traps & Edge-Case Failures #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:54.985216+00:00"
+    },
+    "adRJTHfgupQ": {
+      "title": "Navigating AI Latency Traps and Edge-Case Failures | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:55.611571+00:00"
+    },
+    "pkwGH12WmQY": {
+      "title": "AI Benchmark Contamination Fix #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:56.220090+00:00"
+    },
+    "-3DvzYE2yao": {
+      "title": "AI Benchmark Contamination: Signal vs. Noise in Model Evaluation | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:08:56.872859+00:00"
+    },
+    "0nLeD98B7Ks": {
+      "title": "AI STUDIO BROADCAST: US Senate passes new chip export controls #AINews",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:08:57.506205+00:00"
+    },
+    "bf2VBT0VMwA": {
+      "title": "AI BREAKTHROUGH DIGEST: Timoth\u00e9e Chalamet closes SNL with a plea for AI guardra #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:08:57.962458+00:00"
+    },
+    "tU87ALZFNMs": {
+      "title": "Cyber Knight Explains 100 AIs learned my game in 18 minutes: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:08:58.609343+00:00"
+    },
+    "8FdQQquVI0w": {
+      "title": "VIRAL 12H UPDATE: Your Gemini Plan Hides a GPU Worth Lakhs in Telugu #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:08:59.234849+00:00"
+    },
+    "TzaOfcvzTBw": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:00.657597+00:00"
+    },
+    "-9ifJ-vVJm8": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:01.251558+00:00"
+    },
+    "PCGcFAjoKC4": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:01.847275+00:00"
+    },
+    "fDxDFfdhTsU": {
+      "title": "The Truth Behind RELEASE: Breakthrough Institute Calls for Bip | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:02.384829+00:00"
+    },
+    "Z0HXOfPp_UM": {
+      "title": "AI STUDIO BROADCAST: Gemini Helium Is Neon for HALF the Price? GPT-Live-1.2, #AINews",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:03.026201+00:00"
+    },
+    "E9O_EVKcgSc": {
+      "title": "AI Failure Modes & Guardrails #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:09:03.636803+00:00"
+    },
+    "vPXB5bcWb5I": {
+      "title": "Real-World AI Failure Modes and Edge-Case Guardrails | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:09:04.264348+00:00"
+    },
+    "hwmho2t150w": {
+      "title": "AI Multimodal Reasoning Models Explained #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:09:04.867873+00:00"
+    },
+    "YpIAee8KLdM": {
+      "title": "AI Multimodal Reasoning Models: Signal vs. Noise | FutureTech AI Pulse",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:09:05.398477+00:00"
+    },
+    "IhO7xIoqxU0": {
+      "title": "AI Prompt Caching: Signal vs Noise #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:09:05.703234+00:00"
+    },
+    "0UFnhQuECgs": {
+      "title": "AI Prompt Caching: Signal vs. Noise in Cost and Latency Reduction | FutureTech AI Pulse",
+      "playlist": "AI Learning",
+      "synced_at": "2026-12-27T04:09:06.001793+00:00"
+    },
+    "MAF37wYgSnQ": {
+      "title": "AI BREAKTHROUGH DIGEST: Google&#39;s $1.50 Gemini Helium Just Broke AI Pricing #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:09:06.567172+00:00"
+    },
+    "UIMtwNEHnuE": {
+      "title": "Block Builder Explains I Trained 100 AI Drivers, Then Changed the Track: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:09:06.860984+00:00"
+    },
+    "3HbuQI06WKw": {
+      "title": "VIRAL 12H UPDATE: AI News Today: 20 December 2026 | Skydive, NVIDIA #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:09:07.471988+00:00"
+    },
+    "W2iZoZi4vLA": {
+      "title": "AI STUDIO BROADCAST: PBS station learned \u201cimportant lessons\u201d after losing ac #AINews",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:08.073077+00:00"
+    },
+    "O5AFqSq1cOY": {
+      "title": "AI BREAKTHROUGH DIGEST: Gemini Helium: Claude Opus 5.5-szint harmadannyi k\u00f6lts\u00e9 #AINews",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:09:08.602590+00:00"
+    },
+    "Uizhs3o2uc8": {
+      "title": "Monster Trainer Explains Chemists turn carbon dioxide from the air into rec: How AI Works! #AINews",
+      "playlist": "Gaming AI Parodies",
+      "synced_at": "2026-12-27T04:09:09.211173+00:00"
+    },
+    "bM3uIwvgQRg": {
+      "title": "VIRAL 12H UPDATE: Google Matched Claude At 1/3 The Price?! Claude&#3 #Shorts",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:09:09.821703+00:00"
+    },
+    "k1h47tFmQmk": {
+      "title": "AI Prediction For 2027! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:10.486459+00:00"
+    },
+    "WbBVe-xSCDI": {
+      "title": "What This Means For Your Future! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:11.115419+00:00"
+    },
+    "yfix_26Na6o": {
+      "title": "Shocking AI Breakthrough Revealed! #Shorts",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:11.710168+00:00"
+    },
+    "yXCdFo__K8k": {
+      "title": "The Truth Behind Chinese Researcher Stirs Encryption Fears Wit | FutureTech AI Pulse",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:12.244789+00:00"
+    },
+    "_1o1hLywaYM": {
+      "title": "AI STUDIO BROADCAST: Claude Opus 5.6 Incoming, Anthropic NERFS Claude, Gemin #AINews",
+      "playlist": "Animated AI Stories",
+      "synced_at": "2026-12-27T04:09:12.876736+00:00"
+    },
+    "2mFgdpCe6sQ": {
+      "title": "AI Hardware Acceleration #Shorts | FutureTech AI Pulse",
+      "playlist": "AI Shorts",
+      "synced_at": "2026-12-27T04:09:13.469570+00:00"
+    },
+    "_dSxMFE0Gj4": {
+      "title": "AI Hardware Acceleration: Separating Signal From Noise | FutureTech AI Pulse",
+      "playlist": "AI News & Breakthroughs",
+      "synced_at": "2026-12-27T04:09:14.020571+00:00"
+    }
+  }
+}
