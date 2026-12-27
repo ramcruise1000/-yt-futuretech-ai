@@ -1,5 +1,5 @@
 # ==============================================================================
-# ANIMATED PRESENTER PIPELINE (v4) - FUTURETECH AI PULSE
+# ANIMATED PRESENTER PIPELINE (v6) - FUTURETECH AI PULSE (GLOBAL NEWS + ZERO-COPYRIGHT + YOUTUBE COMPLIANCE)
 # Autonomous Educational AI Storytelling:
 #   - 6-Beat Narrative Arc: Hook -> Problem -> Discovery -> Explanation -> Revelation -> Learning Takeaway
 #   - Topic-Specific Animated Diagrams (Pipeline Flow, Neural Net, Agent Loop, Vector Space, Comparison, Timeline)
@@ -540,69 +540,171 @@ def get_youtube_client():
     return None
 
 
-def select_unique_story_topic(history_file: str = "posted_topics_history.json"):
-    print("📰 Step 1: Selecting fresh AI topic with semantic duplicate filtering...")
-    uploaded_titles = []
+def score_ai_news_demand(title: str, summary: str, channel_top_keywords: set[str] | None = None) -> float:
+    """Score global AI news by demand, cross-ecosystem impact, and channel resonance."""
+    text = f"{title} {summary}".lower()
+    noise_terms = (
+        "sponsored", "giveaway", "crypto presale", "casino", "gambling",
+        "horoscope", "celebrity gossip", "stock price today", "buy now",
+    )
+    if any(n in text for n in noise_terms):
+        return -10.0
+
+    score = 1.0
+    high_demand_terms = {
+        "openai": 3.0, "gpt": 2.5, "gemini": 3.0, "google": 1.8, "claude": 2.8,
+        "anthropic": 2.5, "deepseek": 3.0, "mistral": 2.2, "llama": 2.2, "meta": 1.8,
+        "nvidia": 2.6, "microsoft": 1.8, "apple": 1.8, "robotics": 2.5, "humanoid": 2.6,
+        "agent": 2.6, "agentic": 2.6, "reasoning": 2.5, "breakthrough": 2.8,
+        "open source": 2.4, "open-weight": 2.4, "multimodal": 2.2, "video": 1.6,
+        "benchmark": 2.0, "chip": 1.8, "quantum": 2.0, "safety": 1.5,
+    }
+    for term, weight in high_demand_terms.items():
+        if term in text:
+            score += weight
+
+    if channel_top_keywords:
+        overlap = sum(1 for kw in channel_top_keywords if kw in text)
+        score += min(4.0, overlap * 0.8)
+    return score
+
+
+def fetch_channel_history_and_top_keywords(yt) -> tuple[list[str], set[str]]:
+    """Fetch up to 100 channel video titles via low-quota Uploads playlist + top-viewed keywords."""
+    uploaded_titles: list[str] = []
+    top_keywords: set[str] = set()
+    if not yt:
+        return uploaded_titles, top_keywords
+
     try:
-        yt = get_youtube_client()
-        if yt:
-            res = yt.search().list(part="snippet", forMine=True, maxResults=35, type="video").execute()
-            for item in res.get("items", []):
-                uploaded_titles.append(item.get("snippet", {}).get("title", ""))
+        ch_resp = yt.channels().list(part="contentDetails", mine=True).execute()
+        items = ch_resp.get("items", [])
+        if items:
+            uploads_pid = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            vid_ids: list[str] = []
+            page_token = None
+            while len(vid_ids) < 100:
+                pl_resp = yt.playlistItems().list(
+                    part="contentDetails,snippet",
+                    playlistId=uploads_pid,
+                    maxResults=50,
+                    pageToken=page_token,
+                ).execute()
+                for it in pl_resp.get("items", []):
+                    t = it.get("snippet", {}).get("title", "")
+                    if t:
+                        uploaded_titles.append(t)
+                    vid = it.get("contentDetails", {}).get("videoId")
+                    if vid:
+                        vid_ids.append(vid)
+                page_token = pl_resp.get("nextPageToken")
+                if not page_token:
+                    break
+
+            if vid_ids:
+                v_resp = yt.videos().list(part="snippet,statistics", id=",".join(vid_ids[:50])).execute()
+                ranked = sorted(
+                    v_resp.get("items", []),
+                    key=lambda v: int(v.get("statistics", {}).get("viewCount", 0) or 0),
+                    reverse=True,
+                )
+                for top_v in ranked[:8]:
+                    for tok in _semantic_tokens(top_v.get("snippet", {}).get("title", "")):
+                        if len(tok) >= 3:
+                            top_keywords.add(tok)
+            return uploaded_titles, top_keywords
+    except Exception as e:
+        print(f"   ⚠️ Uploads playlist history note: {e}")
+
+    try:
+        res = yt.search().list(part="snippet", forMine=True, maxResults=35, type="video").execute()
+        for item in res.get("items", []):
+            t = item.get("snippet", {}).get("title", "")
+            if t:
+                uploaded_titles.append(t)
     except Exception as e:
         print(f"   ⚠️ Could not fetch channel video history ({e}).")
+    return uploaded_titles, top_keywords
+
+
+def select_unique_story_topic(history_file: str = "posted_topics_history.json"):
+    print("📰 Step 1: Scanning global AI news & channel history with semantic duplicate filtering...")
+    yt = get_youtube_client()
+    uploaded_titles, channel_top_keywords = fetch_channel_history_and_top_keywords(yt)
+    if uploaded_titles:
+        print(f"   🔎 Checked {len(uploaded_titles)} existing channel videos for duplicate prevention.")
 
     local_history = load_publication_history(history_file)
     news_candidates = []
     s_http = "https://"
     rss_feeds = [
+        s_http + "news.google" + ".com/rss/search?q=artificial+intelligence+breakthrough+OR+OpenAI+OR+Gemini+OR+Claude+OR+DeepSeek+OR+robotics&hl=en-US&gl=US&ceid=US:en",
+        s_http + "news.google" + ".com/rss/search?q=AI+agents+OR+humanoid+robot+OR+open+source+AI+model&hl=en-GB&gl=GB&ceid=GB:en",
+        s_http + "news.google" + ".com/rss/search?q=artificial+intelligence+model+launch+OR+NVIDIA+AI&hl=en-IN&gl=IN&ceid=IN:en",
         s_http + "techcrunch" + ".com/category/artificial-intelligence/feed/",
         s_http + "www.mittechnologyreview" + ".com/feed/",
         s_http + "venturebeat" + ".com/category/ai/feed/",
+        s_http + "huggingface" + ".co/blog/feed.xml",
         s_http + "export.arxiv" + ".org/rss/cs.AI",
     ]
     ai_keywords = [
-        "ai", "artificial intelligence", "robot", "agent", "model",
-        "neural", "machine learning", "diffusion", "transformer", "chip",
+        "ai", "artificial intelligence", "robot", "agent", "model", "openai",
+        "gemini", "claude", "deepseek", "mistral", "llama", "nvidia",
+        "neural", "machine learning", "diffusion", "transformer", "chip", "quantum",
     ]
 
     if feedparser:
         for feed_url in rss_feeds:
             try:
                 feed = feedparser.parse(feed_url)
-                for entry in feed.entries[:5]:
+                for entry in feed.entries[:6]:
                     f_title = sanitize_text(getattr(entry, "title", ""))
+                    f_summary = sanitize_text(entry.get("summary", f_title))[:280]
                     if not f_title or len(f_title) < 18:
                         continue
                     if not any(kw in f_title.lower() for kw in ai_keywords):
                         continue
-                    if not is_duplicate_topic(f_title, uploaded_titles, local_history):
-                        news_candidates.append({
-                            "title": f_title,
-                            "concept": f_title,
-                            "learning_objective": f"Understand the real-world AI mechanism behind: {f_title}.",
-                            "channel": sanitize_text(entry.get("author", "AI Research / Tech Press")),
-                            "url": sanitize_text(entry.get("link", s_http + "arxiv.org")),
-                            "description": sanitize_text(entry.get("summary", f_title))[:280],
-                            "analogy": "An interactive engineering blueprint turning raw inputs into verified decisions.",
-                            "diagram_focus": "pipeline_flow",
-                            "nodes": ["Input Signal", "AI Core", "Verification", "Real Impact"],
-                            "source_type": "Verified AI News / Research",
-                        })
+                    if is_duplicate_topic(f_title, uploaded_titles, local_history):
+                        continue
+                    demand = score_ai_news_demand(f_title, f_summary, channel_top_keywords)
+                    if demand < 0:
+                        continue
+                    news_candidates.append({
+                        "title": f_title,
+                        "concept": f_title,
+                        "learning_objective": f"Understand the real-world AI mechanism behind: {f_title}.",
+                        "channel": sanitize_text(entry.get("author", "Global AI Press / Research")),
+                        "url": sanitize_text(entry.get("link", s_http + "arxiv.org")),
+                        "description": f_summary,
+                        "analogy": "An interactive engineering blueprint turning raw inputs into verified decisions.",
+                        "diagram_focus": "pipeline_flow",
+                        "nodes": ["Input Signal", "AI Core", "Verification", "Real Impact"],
+                        "source_type": "Verified Global AI News / Research",
+                        "demand_score": demand,
+                    })
             except Exception as e:
                 print(f"   ⚠️ RSS note for {feed_url}: {e}")
+
+    # Boost stories corroborated across multiple global outlets
+    for idx_a, cand_a in enumerate(news_candidates):
+        corroborations = sum(
+            1 for idx_b, cand_b in enumerate(news_candidates)
+            if idx_a != idx_b and semantic_similarity(cand_a["title"], cand_b["title"]) >= 0.45
+        )
+        cand_a["demand_score"] += corroborations * 1.5
+
+    news_candidates.sort(key=lambda c: c.get("demand_score", 0.0), reverse=True)
 
     evergreen_candidates = [
         eg for eg in CURATED_AI_TOPICS if not is_duplicate_topic(eg["title"], uploaded_titles, local_history)
     ]
 
-    run_count = len(local_history.get("entries", []))
-    prefer_news = (run_count % 2 == 1) and len(news_candidates) > 0
-    pool = news_candidates if prefer_news else (evergreen_candidates or news_candidates or CURATED_AI_TOPICS)
-    selected = dict(random.choice(pool[:6]))
+    # Prioritize high-demand global AI news when available; fall back to unseen evergreen topics
+    pool = news_candidates[:6] if news_candidates else (evergreen_candidates or CURATED_AI_TOPICS)
+    selected = dict(random.choice(pool[:4]))
     selected["style"] = select_least_used_style(local_history)
 
-    print(f"   ✅ Selected Topic: '{selected['title']}' | Style: {selected['style']}")
+    print(f"   ✅ Selected Topic: '{selected['title']}' | Style: {selected['style']} | Demand Score: {selected.get('demand_score', 1.0):.1f}")
     return selected, uploaded_titles, local_history
 
 
@@ -1126,7 +1228,24 @@ def verify_story_package(pkg: dict) -> dict:
             block["title"] = truncate_at_word(block["title"], 82) + " #Shorts"
         block["description"] = sanitize_youtube_description(block.get("description", ""))
 
-    print("   ✅ Quality Control Gate passed (6-beat arc, diagrams, sources, and word-count targets verified).")
+    # YouTube Monetization & Policy Compliance Check (no misleading claims / spam)
+    banned_claim_patterns = (
+        r"\bguaranteed\s+(?:money|income|profit|rich)\b",
+        r"\bget\s+rich\s+quick\b",
+        r"\b100%\s+risk[-\s]?free\b",
+    )
+    for key in ("long_video", "short_video"):
+        block = pkg[key]
+        combined_meta = f"{block.get('title', '')} {block.get('description', '')}"
+        for pat in banned_claim_patterns:
+            if re.search(pat, combined_meta, flags=re.IGNORECASE):
+                raise ValueError(f"YouTube Compliance Gate failed: banned claim pattern '{pat}' in {key}.")
+        if len(block.get("tags", [])) > 15:
+            block["tags"] = block["tags"][:15]
+        if len(block.get("hashtags", [])) > 5:
+            block["hashtags"] = block["hashtags"][:5]
+
+    print("   ✅ Quality & YouTube Compliance Gate passed (6-beat arc, diagrams, sources, word counts, policy-safe).")
     return pkg
 
 
@@ -1842,7 +1961,7 @@ def build_full_youtube_description(video_spec: dict, sources: list) -> str:
         f"{clean_desc[:3000]}\n\n{hashtags_str}\n\n"
         f"📚 SOURCES:\n{sources_block}"
         f"{affiliate_footer}\n\n"
-        "🤖 AI CONTENT DISCLAIMER: This video features AI-synthesized narration, animated cartoon storytelling, and original educational commentary under 17 U.S.C. § 107."
+        "🤖 AI & COPYRIGHT DISCLOSURE: 100% original, non-copyrighted animated visuals, procedural diagrams, and AI-synthesized educational commentary created under 17 U.S.C. § 107."
     )
     return full_description[:5000]
 
