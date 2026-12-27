@@ -1,7 +1,8 @@
 # ==============================================================================
-# STANDALONE YOUTUBE PLAYLIST ORGANIZER (NO CHANGES TO EXISTING PIPELINES)
-# Organizes both existing channel videos and newly uploaded upcoming videos
-# into content-based playlists (including existing "AI Learning" playlist).
+# STANDALONE YOUTUBE PLAYLIST ORGANIZER (EXISTING + FUTURE VIDEOS)
+# Automatically classifies videos by category/pipeline, reuses any matching
+# existing channel playlists (e.g. "AI Learning"), creates missing category
+# playlists when needed, and safely handles YouTube API propagation delays.
 # ==============================================================================
 import argparse
 import json
@@ -26,9 +27,9 @@ except ImportError:
 
 YOUTUBE_MANAGE_SCOPE = "https://www.googleapis.com/auth/youtube"
 
-# Playlist definitions ordered by classification priority.
-# If a playlist with the same title (case-insensitive) already exists on your
-# channel (such as "AI Learning"), it will be reused automatically.
+# Core category playlist definitions ordered by classification priority.
+# Any existing playlist on the channel with a matching title (case-insensitive)
+# is reused automatically; missing category playlists are created on demand.
 PLAYLIST_DEFINITIONS = [
     {
         "title": "Gaming AI Parodies",
@@ -45,10 +46,12 @@ PLAYLIST_DEFINITIONS = [
     },
     {
         "title": "Animated AI Stories",
-        "description": "Animated AI storytelling episodes with Nova, Byte, Prof. Ada, and Spark.",
+        "description": "Animated AI storytelling episodes featuring Nova, Byte, Prof. Ada, Spark, and 3D AI characters.",
         "privacy": "public",
         "keywords": [
             "animated ai story",
+            "global ai story",
+            "3d animated",
             "virtual studio",
             "nova",
             "byte",
@@ -59,11 +62,12 @@ PLAYLIST_DEFINITIONS = [
             "ai presenter",
             "buddy-robot",
             "story payoff",
+            "animated cartoon storytelling",
         ],
     },
     {
         "title": "AI Learning",
-        "description": "Step-by-step AI masterclasses, neural network tutorials, RAG, embeddings, quantization, and core AI concepts.",
+        "description": "Step-by-step AI masterclasses, classroom tutorials, neural networks, RAG, embeddings, quantization, and core AI concepts.",
         "privacy": "public",
         "keywords": [
             "ai explained",
@@ -71,6 +75,7 @@ PLAYLIST_DEFINITIONS = [
             "tutorial",
             "classroom",
             "professor alex",
+            "2-minute ai tutorial",
             "rag",
             "embedding",
             "quantization",
@@ -86,8 +91,11 @@ PLAYLIST_DEFINITIONS = [
             "checks before",
             "steps before automating",
             "architecture-to-headline",
+            "real-world failure",
             "ai learning",
-            "how ",
+            "how ai ",
+            "how neural",
+            "how llm",
         ],
     },
     {
@@ -99,18 +107,42 @@ PLAYLIST_DEFINITIONS = [
             "#short",
             "breaking shorts",
             "12h viral",
+            "animated #shorts",
+            "3d ai #shorts",
         ],
         "is_short_rule": True,
     },
     {
+        "title": "AI Agents & Robotics",
+        "description": "Deep dives into autonomous AI agents, multi-agent workflows, humanoid robotics, and embodied AI.",
+        "privacy": "public",
+        "keywords": [
+            "ai agent",
+            "ai agents",
+            "agentic",
+            "autonomous agent",
+            "humanoid",
+            "robotics",
+            "embodied ai",
+            "multi-agent",
+        ],
+    },
+    {
         "title": "AI News & Breakthroughs",
-        "description": "Daily AI news, frontier model releases, robotics updates, and industry breakthroughs.",
+        "description": "Daily AI news, 12-hour & 7-day viral breakthroughs, 3D robot explainers, frontier models, and industry updates.",
         "privacy": "public",
         "keywords": [
             "breaking",
             "insane",
             "news",
             "digest",
+            "12h breakthrough",
+            "7-day ai breakthrough",
+            "3d ai robot",
+            "3d robot explainer",
+            "orion-9",
+            "atlas-x",
+            "lumen",
             "openai",
             "gemini",
             "claude",
@@ -119,9 +151,12 @@ PLAYLIST_DEFINITIONS = [
             "microsoft",
             "meta ai",
             "apple intelligence",
+            "deepseek",
+            "mistral",
             "gpt-",
             "breakthrough",
             "futuretech pulse",
+            "futuretech ai pulse",
             "signal vs. noise",
             "news-to-impact",
         ],
@@ -144,36 +179,60 @@ def parse_iso8601_duration_seconds(duration_str: str) -> int:
     return hours * 3600 + minutes * 60 + seconds
 
 
-def classify_video(title: str, description: str = "", tags: list[str] | None = None, duration_sec: int = 0) -> str:
-    """Classify a video into a target playlist title based on title, description, tags, and duration."""
+def _is_short_video(title: str, duration_sec: int) -> bool:
+    title_lower = title.lower()
+    return "#shorts" in title_lower or "#short" in title_lower or (0 < duration_sec <= 62)
+
+
+def classify_video(
+    title: str,
+    description: str = "",
+    tags: list[str] | None = None,
+    duration_sec: int = 0,
+    extra_playlists: dict[str, str] | None = None,
+) -> str:
+    """
+    Classify a video into a target playlist title based on title, description,
+    tags, duration, and any existing custom playlists on the channel.
+    """
     tags_text = " ".join(tags or [])
     haystack = f"{title} {description} {tags_text}".lower()
-    title_lower = title.lower()
+    separate_shorts = os.environ.get("SEPARATE_SHORTS_PLAYLIST", "true").strip().lower() != "false"
+    is_short = _is_short_video(title, duration_sec)
 
-    # 1. Check specific series first (Gaming Parodies, Animated Stories)
+    # 1. Route Shorts to AI Shorts first when separation is enabled
+    if separate_shorts and is_short:
+        return "AI Shorts"
+
+    # 2. Check specific series first (Gaming Parodies, Animated AI Stories)
     for pdef in PLAYLIST_DEFINITIONS[:2]:
         if any(kw in haystack for kw in pdef["keywords"]):
             return pdef["title"]
 
-    # 2. Check AI Learning (educational masterclasses, tutorials, core concepts)
+    # 3. Check AI Learning (classroom tutorials, masterclasses, core concepts)
     learning_def = PLAYLIST_DEFINITIONS[2]
     if any(kw in haystack for kw in learning_def["keywords"]):
-        separate_shorts = os.environ.get("SEPARATE_SHORTS_PLAYLIST", "true").strip().lower() != "false"
-        is_short = "#shorts" in title_lower or "#short" in title_lower or (0 < duration_sec <= 62)
-        if separate_shorts and is_short:
-            return "AI Shorts"
         return "AI Learning"
 
-    # 3. Check AI Shorts
-    separate_shorts = os.environ.get("SEPARATE_SHORTS_PLAYLIST", "true").strip().lower() != "false"
-    if separate_shorts:
-        if "#shorts" in title_lower or "#short" in title_lower or (0 < duration_sec <= 62):
-            return "AI Shorts"
+    # 4. Check AI Agents & Robotics
+    agents_def = PLAYLIST_DEFINITIONS[4]
+    if any(kw in haystack for kw in agents_def["keywords"]):
+        return agents_def["title"]
 
-    # 4. Check AI News & Breakthroughs
-    news_def = PLAYLIST_DEFINITIONS[4]
+    # 5. Check AI News & Breakthroughs (12H/7D news, 3D robot explainers, frontier models)
+    news_def = PLAYLIST_DEFINITIONS[5]
     if any(kw in haystack for kw in news_def["keywords"]):
         return news_def["title"]
+
+    # 6. Dynamic match against any other existing custom playlists on the channel
+    if extra_playlists:
+        core_lower = {p["title"].lower() for p in PLAYLIST_DEFINITIONS}
+        for pl_title in extra_playlists.values():
+            if pl_title.lower() in core_lower:
+                continue
+            tokens = [t for t in re.split(r"[^a-z0-9]+", pl_title.lower()) if len(t) > 2]
+            if tokens and all(tok in haystack for tok in tokens):
+                return pl_title
 
     return DEFAULT_PLAYLIST_TITLE
 
@@ -222,12 +281,15 @@ def save_state(state_path: Path, state: dict) -> None:
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
-def get_or_create_playlists(youtube, dry_run: bool = False) -> tuple[dict[str, str], set[str]]:
-    """Fetch existing channel playlists (case-insensitive) and create any missing ones.
-
-    Returns (playlist_map, newly_created_titles).
+def get_or_create_playlists(
+    youtube, dry_run: bool = False
+) -> tuple[dict[str, str], set[str], dict[str, str]]:
+    """
+    Fetch existing channel playlists (case-insensitive) and create any missing core ones.
+    Returns (playlist_map, newly_created_ids, existing_titles_by_lower).
     """
     existing: dict[str, str] = {}
+    existing_titles: dict[str, str] = {}
     page_token = None
     while True:
         resp = youtube.playlists().list(
@@ -241,22 +303,26 @@ def get_or_create_playlists(youtube, dry_run: bool = False) -> tuple[dict[str, s
             pid = item.get("id", "")
             if title and pid:
                 existing[title.lower()] = pid
+                existing_titles[title.lower()] = title
         page_token = resp.get("nextPageToken")
         if not page_token:
             break
 
     playlist_map: dict[str, str] = {}
-    newly_created: set[str] = set()
+    newly_created_ids: set[str] = set()
+
+    # Include any existing custom channel playlists in playlist_map
+    for key_lower, orig_title in existing_titles.items():
+        playlist_map[orig_title] = existing[key_lower]
 
     for pdef in PLAYLIST_DEFINITIONS:
         target_title = pdef["title"]
         key = target_title.lower()
         if key in existing:
             playlist_map[target_title] = existing[key]
-            print(f"   ✅ Found existing playlist: '{target_title}' ({existing[key]})")
+            print(f"   ✅ Found existing playlist: '{existing_titles[key]}' ({existing[key]})")
         elif dry_run:
             playlist_map[target_title] = f"DRY_RUN_{key}"
-            newly_created.add(target_title)
             print(f"   🧪 [Dry-Run] Would create playlist: '{target_title}'")
         else:
             created = youtube.playlists().insert(
@@ -273,14 +339,18 @@ def get_or_create_playlists(youtube, dry_run: bool = False) -> tuple[dict[str, s
             ).execute()
             pid = created["id"]
             playlist_map[target_title] = pid
-            newly_created.add(target_title)
+            newly_created_ids.add(pid)
             print(f"   🆕 Created playlist: '{target_title}' ({pid})")
 
-    return playlist_map, newly_created
+    if newly_created_ids and not dry_run:
+        print("   ⏳ Waiting 4s for YouTube playlist propagation...")
+        time.sleep(4.0)
+
+    return playlist_map, newly_created_ids, existing_titles
 
 
 def get_playlist_video_ids(youtube, playlist_id: str) -> set[str]:
-    """Return all video IDs currently inside a given playlist to prevent duplicates."""
+    """Return all video IDs currently inside a given playlist, with retry on propagation 404."""
     if playlist_id.startswith("DRY_RUN_"):
         return set()
     video_ids: set[str] = set()
@@ -296,14 +366,16 @@ def get_playlist_video_ids(youtube, playlist_id: str) -> set[str]:
                     pageToken=page_token,
                 ).execute()
                 break
-            except Exception as e:
-                if ("playlistNotFound" in str(e) or "404" in str(e)) and attempt < 2:
-                    time.sleep(2.0 * (attempt + 1))
+            except HttpError as e:
+                err_str = str(e)
+                if ("playlistNotFound" in err_str or "404" in err_str) and attempt < 2:
+                    time.sleep(2.5 * (attempt + 1))
                     continue
-                if "playlistNotFound" in str(e) or "404" in str(e):
+                if "playlistNotFound" in err_str or "404" in err_str:
                     print(f"   ⚠️ Playlist {playlist_id} still propagating; treating as empty for this run.")
                     return video_ids
                 raise
+
         if not resp:
             break
         for item in resp.get("items", []):
@@ -346,6 +418,7 @@ def fetch_channel_uploads(youtube, max_videos: int = 0) -> list[dict]:
         if not page_token:
             break
 
+    # Fetch full snippet + duration in batches of 50
     videos: list[dict] = []
     for i in range(0, len(raw_video_ids), 50):
         batch = raw_video_ids[i : i + 50]
@@ -371,7 +444,7 @@ def fetch_channel_uploads(youtube, max_videos: int = 0) -> list[dict]:
 
 
 def add_video_to_playlist(youtube, playlist_id: str, video_id: str) -> None:
-    """Insert a video into a playlist with retry handling for newly created playlist propagation."""
+    """Insert a video into a playlist with retry on transient propagation/server errors."""
     for attempt in range(3):
         try:
             youtube.playlistItems().insert(
@@ -387,9 +460,9 @@ def add_video_to_playlist(youtube, playlist_id: str, video_id: str) -> None:
                 },
             ).execute()
             return
-        except Exception as e:
+        except HttpError as e:
             err_str = str(e)
-            if ("playlistNotFound" in err_str or "404" in err_str or "503" in err_str or "500" in err_str) and attempt < 2:
+            if ("playlistNotFound" in err_str or "500" in err_str or "503" in err_str) and attempt < 2:
                 time.sleep(2.5 * (attempt + 1))
                 continue
             raise
@@ -417,21 +490,17 @@ def main() -> None:
     state = load_state(state_path)
 
     print("======================================================================")
-    print("📂 YOUTUBE PLAYLIST ORGANIZER (EXISTING + UPCOMING VIDEOS)")
+    print("📂 YOUTUBE PLAYLIST ORGANIZER (EXISTING + FUTURE VIDEOS)")
     print(f"   Mode: {'FULL BACKFILL' if backfill else 'RECENT / UPCOMING (latest 50)'} | Dry-Run: {dry_run}")
     print("======================================================================")
 
     try:
         youtube = get_youtube_client()
-        playlist_map, newly_created = get_or_create_playlists(youtube, dry_run=dry_run)
-
-        if newly_created and not dry_run:
-            # Allow YouTube API read/write replicas a few seconds to propagate new playlists
-            time.sleep(4.0)
+        playlist_map, newly_created_ids, existing_titles = get_or_create_playlists(youtube, dry_run=dry_run)
 
         existing_in_playlist: dict[str, set[str]] = {}
         for pname, pid in playlist_map.items():
-            if pname in newly_created:
+            if pid in newly_created_ids:
                 existing_in_playlist[pname] = set()
             else:
                 existing_in_playlist[pname] = get_playlist_video_ids(youtube, pid)
@@ -450,6 +519,7 @@ def main() -> None:
                 description=vid["description"],
                 tags=vid["tags"],
                 duration_sec=vid["duration_sec"],
+                extra_playlists=existing_titles,
             )
             target_pid = playlist_map[target_playlist]
 
@@ -469,7 +539,7 @@ def main() -> None:
 
             try:
                 add_video_to_playlist(youtube, target_pid, vid_id)
-                existing_in_playlist[target_playlist].add(vid_id)
+                existing_in_playlist.setdefault(target_playlist, set()).add(vid_id)
                 state["processed_videos"][vid_id] = {
                     "title": vid["title"],
                     "playlist": target_playlist,
@@ -477,7 +547,7 @@ def main() -> None:
                 }
                 added_count += 1
                 print(f"   ➕ Added '{vid['title'][:60]}' -> '{target_playlist}'")
-            except Exception as e:
+            except HttpError as e:
                 err_str = str(e)
                 if "quotaExceeded" in err_str or "429" in err_str:
                     print("⚠️ YouTube API daily quota reached. Stopping cleanly; remaining videos will sync next run.")
@@ -494,9 +564,8 @@ def main() -> None:
         print(f"✅ Complete! Added: {added_count} | Already organized: {skipped_count}")
         print("======================================================================")
 
-    except Exception as e:
-        err_str = str(e)
-        if "insufficientPermissions" in err_str or "403" in err_str:
+    except HttpError as e:
+        if "insufficientPermissions" in str(e) or "403" in str(e):
             print("\n❌ YOUTUBE OAUTH SCOPE ERROR (403 insufficientPermissions):")
             print("   Your current YOUTUBE_REFRESH_TOKEN only has upload-only scope (youtube.upload).")
             print("   To read/create playlists and organize existing videos, regenerate YOUTUBE_REFRESH_TOKEN")
