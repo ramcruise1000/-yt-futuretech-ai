@@ -1819,5 +1819,41 @@
     "long_youtube_id": "gZNy0sBuVNQ",
     "short_youtube_id": "0e8D5NSW70I",
     "created_at": "2026-12-26T15:04:24.916445+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "debugging_vision_adversarial_edge_cases",
+    "title": "Debugging Vision Model Adversarial Failures & Real-World Edge Cases | FutureTech AI Pulse",
+    "short_title": "Debugging Vision Model Adversarial Failures #Shorts | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-27_153117/01_failure_edge_cases/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-27_153117/01_failure_edge_cases/video_short.mp4",
+    "long_youtube_id": "nO4AWNCNWBI",
+    "short_youtube_id": "shLAUzQ-4cM",
+    "created_at": "2026-12-27T15:31:17.524901+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_reranking_hybrid_search",
+    "title": "How AI Cross-Encoder Reranking Shapes Search Relevance | FutureTech AI Pulse",
+    "short_title": "How AI Cross-Encoder Reranking Works #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-27_153117/02_architecture_bridge/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-27_153117/02_architecture_bridge/video_short.mp4",
+    "long_youtube_id": "0i5Nt9g4bZs",
+    "short_youtube_id": "EAqDqgvplxc",
+    "created_at": "2026-12-27T15:31:17.524901+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "workflow_swap_ci_cd_pipelines",
+    "title": "Workflow Swap: Upgrading Manual CI/CD Debugging to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "AI CI/CD Workflow Swap #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-27_153117/03_workflow_swap/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-27_153117/03_workflow_swap/video_short.mp4",
+    "long_youtube_id": "kCfaeU0vk6c",
+    "short_youtube_id": "e4IIw3PUcpY",
+    "created_at": "2026-12-27T15:31:17.524901+00:00"
   }
 ]
