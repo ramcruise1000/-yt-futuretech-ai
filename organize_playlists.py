@@ -9,6 +9,7 @@ import os
 import re
 import socket
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -157,8 +158,6 @@ def classify_video(title: str, description: str = "", tags: list[str] | None = N
     # 2. Check AI Learning (educational masterclasses, tutorials, core concepts)
     learning_def = PLAYLIST_DEFINITIONS[2]
     if any(kw in haystack for kw in learning_def["keywords"]):
-        # If it is explicitly a Short (<62s or #shorts in title), route to AI Shorts unless
-        # user disables Shorts separation via SEPARATE_SHORTS_PLAYLIST=false.
         separate_shorts = os.environ.get("SEPARATE_SHORTS_PLAYLIST", "true").strip().lower() != "false"
         is_short = "#shorts" in title_lower or "#short" in title_lower or (0 < duration_sec <= 62)
         if separate_shorts and is_short:
@@ -223,8 +222,11 @@ def save_state(state_path: Path, state: dict) -> None:
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
-def get_or_create_playlists(youtube, dry_run: bool = False) -> dict[str, str]:
-    """Fetch existing channel playlists (case-insensitive) and create any missing ones."""
+def get_or_create_playlists(youtube, dry_run: bool = False) -> tuple[dict[str, str], set[str]]:
+    """Fetch existing channel playlists (case-insensitive) and create any missing ones.
+
+    Returns (playlist_map, newly_created_titles).
+    """
     existing: dict[str, str] = {}
     page_token = None
     while True:
@@ -244,6 +246,8 @@ def get_or_create_playlists(youtube, dry_run: bool = False) -> dict[str, str]:
             break
 
     playlist_map: dict[str, str] = {}
+    newly_created: set[str] = set()
+
     for pdef in PLAYLIST_DEFINITIONS:
         target_title = pdef["title"]
         key = target_title.lower()
@@ -252,6 +256,7 @@ def get_or_create_playlists(youtube, dry_run: bool = False) -> dict[str, str]:
             print(f"   ✅ Found existing playlist: '{target_title}' ({existing[key]})")
         elif dry_run:
             playlist_map[target_title] = f"DRY_RUN_{key}"
+            newly_created.add(target_title)
             print(f"   🧪 [Dry-Run] Would create playlist: '{target_title}'")
         else:
             created = youtube.playlists().insert(
@@ -268,9 +273,10 @@ def get_or_create_playlists(youtube, dry_run: bool = False) -> dict[str, str]:
             ).execute()
             pid = created["id"]
             playlist_map[target_title] = pid
+            newly_created.add(target_title)
             print(f"   🆕 Created playlist: '{target_title}' ({pid})")
 
-    return playlist_map
+    return playlist_map, newly_created
 
 
 def get_playlist_video_ids(youtube, playlist_id: str) -> set[str]:
@@ -280,12 +286,26 @@ def get_playlist_video_ids(youtube, playlist_id: str) -> set[str]:
     video_ids: set[str] = set()
     page_token = None
     while True:
-        resp = youtube.playlistItems().list(
-            part="contentDetails",
-            playlistId=playlist_id,
-            maxResults=50,
-            pageToken=page_token,
-        ).execute()
+        resp = None
+        for attempt in range(3):
+            try:
+                resp = youtube.playlistItems().list(
+                    part="contentDetails",
+                    playlistId=playlist_id,
+                    maxResults=50,
+                    pageToken=page_token,
+                ).execute()
+                break
+            except Exception as e:
+                if ("playlistNotFound" in str(e) or "404" in str(e)) and attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                if "playlistNotFound" in str(e) or "404" in str(e):
+                    print(f"   ⚠️ Playlist {playlist_id} still propagating; treating as empty for this run.")
+                    return video_ids
+                raise
+        if not resp:
+            break
         for item in resp.get("items", []):
             vid = item.get("contentDetails", {}).get("videoId")
             if vid:
@@ -326,7 +346,6 @@ def fetch_channel_uploads(youtube, max_videos: int = 0) -> list[dict]:
         if not page_token:
             break
 
-    # Fetch full snippet + duration in batches of 50
     videos: list[dict] = []
     for i in range(0, len(raw_video_ids), 50):
         batch = raw_video_ids[i : i + 50]
@@ -352,18 +371,28 @@ def fetch_channel_uploads(youtube, max_videos: int = 0) -> list[dict]:
 
 
 def add_video_to_playlist(youtube, playlist_id: str, video_id: str) -> None:
-    youtube.playlistItems().insert(
-        part="snippet",
-        body={
-            "snippet": {
-                "playlistId": playlist_id,
-                "resourceId": {
-                    "kind": "youtube#video",
-                    "videoId": video_id,
+    """Insert a video into a playlist with retry handling for newly created playlist propagation."""
+    for attempt in range(3):
+        try:
+            youtube.playlistItems().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "playlistId": playlist_id,
+                        "resourceId": {
+                            "kind": "youtube#video",
+                            "videoId": video_id,
+                        },
+                    }
                 },
-            }
-        },
-    ).execute()
+            ).execute()
+            return
+        except Exception as e:
+            err_str = str(e)
+            if ("playlistNotFound" in err_str or "404" in err_str or "503" in err_str or "500" in err_str) and attempt < 2:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            raise
 
 
 def main() -> None:
@@ -394,11 +423,18 @@ def main() -> None:
 
     try:
         youtube = get_youtube_client()
-        playlist_map = get_or_create_playlists(youtube, dry_run=dry_run)
+        playlist_map, newly_created = get_or_create_playlists(youtube, dry_run=dry_run)
+
+        if newly_created and not dry_run:
+            # Allow YouTube API read/write replicas a few seconds to propagate new playlists
+            time.sleep(4.0)
 
         existing_in_playlist: dict[str, set[str]] = {}
         for pname, pid in playlist_map.items():
-            existing_in_playlist[pname] = get_playlist_video_ids(youtube, pid)
+            if pname in newly_created:
+                existing_in_playlist[pname] = set()
+            else:
+                existing_in_playlist[pname] = get_playlist_video_ids(youtube, pid)
 
         max_scan = 0 if backfill else 50
         videos = fetch_channel_uploads(youtube, max_videos=max_scan)
@@ -441,7 +477,7 @@ def main() -> None:
                 }
                 added_count += 1
                 print(f"   ➕ Added '{vid['title'][:60]}' -> '{target_playlist}'")
-            except HttpError as e:
+            except Exception as e:
                 err_str = str(e)
                 if "quotaExceeded" in err_str or "429" in err_str:
                     print("⚠️ YouTube API daily quota reached. Stopping cleanly; remaining videos will sync next run.")
@@ -458,8 +494,9 @@ def main() -> None:
         print(f"✅ Complete! Added: {added_count} | Already organized: {skipped_count}")
         print("======================================================================")
 
-    except HttpError as e:
-        if "insufficientPermissions" in str(e) or "403" in str(e):
+    except Exception as e:
+        err_str = str(e)
+        if "insufficientPermissions" in err_str or "403" in err_str:
             print("\n❌ YOUTUBE OAUTH SCOPE ERROR (403 insufficientPermissions):")
             print("   Your current YOUTUBE_REFRESH_TOKEN only has upload-only scope (youtube.upload).")
             print("   To read/create playlists and organize existing videos, regenerate YOUTUBE_REFRESH_TOKEN")
