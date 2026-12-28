@@ -5,17 +5,40 @@ on:
     - cron: '30 2,14 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   run-curator:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
-        with: { python-version: '3.10' }
-      - run: |
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install System & Python Dependencies
+        run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install --upgrade edge-tts gtts requests feedparser moviepy==1.0.3 pillow==9.5.0 numpy google-api-python-client google-auth-oauthlib google-genai groq
-      - env:
+          pip install --upgrade edge-tts gtts requests feedparser moviepy==1.0.3 imageio imageio-ffmpeg pillow==9.5.0 numpy google-api-python-client google-auth-oauthlib google-auth-httplib2 google-genai groq
+
+      - name: Cache Viral Skill & State
+        uses: actions/cache@v4
+        with:
+          path: .github/state
+          key: viral-skill-curator-${{ github.run_id }}
+          restore-keys: |
+            viral-skill-curator-
+            viral-skill-
+
+      - name: Run Viral Curator Pipeline
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -23,3 +46,17 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python curator_pipeline.py
+
+      - name: Commit Viral Skill & Pipeline State
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p .github/state
+          git add -f .github/state/consolidated_viral_skill.json || true
+          git add episode_history.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): update viral skill & curator history [skip ci]"
+            git pull --rebase --autostash || true
+            git push || true
+          fi
