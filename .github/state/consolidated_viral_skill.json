@@ -1,59 +1,60 @@
 {
-  "acquired_at_utc": "2026-12-28T19:19:19.045550+00:00",
-  "workflow_name": "generate_daily_video.py",
-  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2026-12-28T21:50:29.902185+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Anthony Ha",
-    "Kate Park"
+    "xQc",
+    "Neon Man Shorts",
+    "Aleko Sokurashvili",
+    "Aish Reganti",
+    "CodeWithHarry"
   ],
-  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
+  "hook_formula": "Expose an unbelievable, paradigm-shifting geopolitical shift in the first 3 seconds by contrasting Western hardware monopolies with sudden autonomous adaptation.",
   "narrative_arc": [
-    "1. Immediate Tension Hook (0-5s)",
-    "2. Real-World Problem or Stakes",
-    "3. Core Mechanism / Breakthrough Discovery",
-    "4. Visual Metaphor & Step-by-Step Breakdown",
-    "5. Practical Limit / Honest Caveat",
-    "6. Memorable Takeaway + CTA"
+    "Hook the viewer with the unexpected shock of Chinese AI giants bypassing Western sanctions.",
+    "Introduce the technical dilemma: DeepSeek and Moonshot AI needing immense compute without Nvidia chips.",
+    "Reveal the pivot: Huawei's custom silicon chips stepping in as the unexpected catalyst.",
+    "Analyze the macro consequences for global semiconductor markets and tech hegemony.",
+    "Deliver a punchy conclusion on what this means for the future of decentralized AI development."
   ],
   "pacing_profile": {
-    "target_wpm": 150,
-    "scene_duration_sec": 18,
-    "pattern_interrupt_every_sec": 8,
-    "observed_avg_competitor_duration_sec": 180
+    "target_wpm": 160,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why [Mechanism] Changes [Outcome] (Without Hype)",
-    "How [AI Concept] Actually Works Under the Hood",
-    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
+    "How [Company] Just Broke the Nvidia Monopoly",
+    "China's AI Shift: Why DeepSeek and Moonshot Abandoned Nvidia",
+    "The Huawei Chip Breakthrough Changing AI Forever",
+    "Stop Ignoring China's New AI Hardware Playbook"
   ],
   "power_words": [
-    "trump",
-    "warns",
-    "republicans",
-    "chip",
-    "export",
-    "bill"
+    "Banned",
+    "Monopoly",
+    "Shift",
+    "Revolution",
+    "Crisis",
+    "Exposed",
+    "Secret",
+    "Wild"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
-    "focal_subject": "Expressive character + visual metaphor icon"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High contrast neon red and electric blue against a dark, metallic tech background to trigger visual urgency.",
+    "focal_subject": "Split graphic showing shattered Nvidia logo on one side and a glowing Huawei chip empowering DeepSeek/Moonshot logos on the other."
   },
   "retention_triggers": [
-    "Open a curiosity loop in scene 1 and resolve it in scene 4",
-    "Show animated information flow or state transition every scene",
-    "Highlight active spoken keywords for mobile/desktop readability"
+    "Mid-video micro-teases revealing exact performance benchmarks of Huawei chips vs. H100s",
+    "Rapid visual zooms on confidential Nikkei supply chain data snippets",
+    "Animated presenter gestures emphasizing scale and economic impact"
   ],
   "high_demand_subtopics": [
-    "trump",
-    "warns",
-    "republicans",
-    "chip",
-    "export",
-    "bill",
-    "would",
-    "make"
+    "DeepSeek AI architecture",
+    "Huawei Ascend chips",
+    "US semiconductor export controls",
+    "Moonshot AI scaling",
+    "Nvidia market dominance risk"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }

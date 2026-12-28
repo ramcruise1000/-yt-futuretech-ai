@@ -1,0 +1,31 @@
+{
+  "hashes": [
+    "077063725ba8ffbe739c66b0f78c5b3b"
+  ],
+  "fingerprints": [
+    "5afbccd5b79770ed"
+  ],
+  "titles": [
+    "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia"
+  ],
+  "concepts": [
+    "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia"
+  ],
+  "analogies": [
+    "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race."
+  ],
+  "styles": [
+    "Mystery Investigation"
+  ],
+  "entries": [
+    {
+      "timestamp": "2026-12-28T21:54:06.550074+00:00",
+      "topic": "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
+      "concept": "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
+      "selected_style": "Mystery Investigation",
+      "topic_fingerprint": "5afbccd5b79770ed",
+      "long_youtube_id": "TKyOJpkbJq4",
+      "short_youtube_id": "Yp1pkx4aIII"
+    }
+  ]
+}
