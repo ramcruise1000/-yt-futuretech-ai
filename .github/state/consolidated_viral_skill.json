@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-28T14:17:18.169517+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "NVIDIA&#39;s Secret Plan to Replace OpenAI",
+  "acquired_at_utc": "2026-12-28T15:01:32.219054+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "Trump warns Republicans that chip export bill would make attack on Taiwan \u2018inevitable\u2019",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Anthony Ha",
