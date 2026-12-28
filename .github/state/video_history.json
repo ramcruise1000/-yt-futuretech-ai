@@ -1855,5 +1855,41 @@
     "long_youtube_id": "kCfaeU0vk6c",
     "short_youtube_id": "e4IIw3PUcpY",
     "created_at": "2026-12-27T15:31:17.524901+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "llm_speculative_decoding",
+    "title": "How AI Speculative Decoding Accelerates Inference Without Losing Accuracy | FutureTech AI Pulse",
+    "short_title": "AI Speculative Decoding Speed Boost #Shorts | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_075920/01_architecture_bridge/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_075920/01_architecture_bridge/video_short.mp4",
+    "long_youtube_id": "xoyZ_ScECqs",
+    "short_youtube_id": "LkOeHGTMm7Q",
+    "created_at": "2026-12-28T07:59:20.582357+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "workflow_swap_security_audit",
+    "title": "Workflow Swap: Upgrading Manual Security Audits to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "Workflow Swap: AI Security Auditing #Shorts | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_075920/02_workflow_swap/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_075920/02_workflow_swap/video_short.mp4",
+    "long_youtube_id": "KfOiQry19W4",
+    "short_youtube_id": "tW4L5VMHYlA",
+    "created_at": "2026-12-28T07:59:20.582357+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "ai_attention_sink_optimization",
+    "title": "AI Attention Sink Optimization: Signal vs. Noise in Long-Context LLMs | FutureTech AI Pulse",
+    "short_title": "AI Attention Sink Optimization #Shorts | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_075920/03_signal_vs_noise/video_long.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_075920/03_signal_vs_noise/video_short.mp4",
+    "long_youtube_id": "xtdp8T8kDvE",
+    "short_youtube_id": "3bt5ZGGHa8I",
+    "created_at": "2026-12-28T07:59:20.582357+00:00"
   }
 ]
