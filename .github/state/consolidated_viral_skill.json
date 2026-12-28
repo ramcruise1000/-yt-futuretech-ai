@@ -1,22 +1,20 @@
 {
-  "acquired_at_utc": "2026-12-28T21:50:29.902185+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-28T23:35:04.239242+00:00",
+  "workflow_name": "pipeline.py",
+  "niche_focus": "Asia-Pacific ends 2026 on high cyber alert | AI Vector Databases & Embeddings Concept Guide",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "xQc",
-    "Neon Man Shorts",
-    "Aleko Sokurashvili",
-    "Aish Reganti",
-    "CodeWithHarry"
+    "Connie Loizos",
+    "Aditya Mehta",
+    "Rebecca Bellan",
+    "Anthony Ha"
   ],
-  "hook_formula": "Expose an unbelievable, paradigm-shifting geopolitical shift in the first 3 seconds by contrasting Western hardware monopolies with sudden autonomous adaptation.",
+  "hook_formula": "Open with an imminent geopolitical or technical crisis combining high-stakes regional threats with architectural security realities.",
   "narrative_arc": [
-    "Hook the viewer with the unexpected shock of Chinese AI giants bypassing Western sanctions.",
-    "Introduce the technical dilemma: DeepSeek and Moonshot AI needing immense compute without Nvidia chips.",
-    "Reveal the pivot: Huawei's custom silicon chips stepping in as the unexpected catalyst.",
-    "Analyze the macro consequences for global semiconductor markets and tech hegemony.",
-    "Deliver a punchy conclusion on what this means for the future of decentralized AI development."
+    "Hook: State the shocking late-2026 Asia-Pacific cyber alert and vector vulnerability.",
+    "Problem: Reveal how legacy vector databases expose embeddings to adversarial injection.",
+    "Mechanism: Explain how advanced AI embedding retrieval acts as the critical defense layer.",
+    "Future Implication: Outline what enterprise founders and security teams must deploy immediately."
   ],
   "pacing_profile": {
     "target_wpm": 160,
@@ -24,37 +22,34 @@
     "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "How [Company] Just Broke the Nvidia Monopoly",
-    "China's AI Shift: Why DeepSeek and Moonshot Abandoned Nvidia",
-    "The Huawei Chip Breakthrough Changing AI Forever",
-    "Stop Ignoring China's New AI Hardware Playbook"
+    "Asia-Pacific's 2026 Cyber Crisis: Why AI Embeddings Are Failing",
+    "Inside the Vector Database Flaw Threatening 2027 AI Security",
+    "When Regional Cyber Alerts Meet Vector AI: 5 Lessons for Builders"
   ],
   "power_words": [
-    "Banned",
-    "Monopoly",
-    "Shift",
-    "Revolution",
-    "Crisis",
-    "Exposed",
-    "Secret",
-    "Wild"
+    "Cyber Alert",
+    "Vector Database",
+    "Embeddings",
+    "Inevitable",
+    "Security Holes",
+    "Exploit",
+    "Defense"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon red and electric blue against a dark, metallic tech background to trigger visual urgency.",
-    "focal_subject": "Split graphic showing shattered Nvidia logo on one side and a glowing Huawei chip empowering DeepSeek/Moonshot logos on the other."
+    "contrast_rule": "Neon red security warning overlays against dark blue geometric data matrices and map wireframes.",
+    "focal_subject": "A glowing multi-dimensional vector embedding space collapsing under a cyber intrusion vector."
   },
   "retention_triggers": [
-    "Mid-video micro-teases revealing exact performance benchmarks of Huawei chips vs. H100s",
-    "Rapid visual zooms on confidential Nikkei supply chain data snippets",
-    "Animated presenter gestures emphasizing scale and economic impact"
+    "Visualizing high-dimensional vector spaces morphing into threat maps",
+    "Rapid-fire countdown metrics of regional security breaches",
+    "Open loops regarding zero-day vulnerabilities in 2027 architectures"
   ],
   "high_demand_subtopics": [
-    "DeepSeek AI architecture",
-    "Huawei Ascend chips",
-    "US semiconductor export controls",
-    "Moonshot AI scaling",
-    "Nvidia market dominance risk"
+    "Asia-Pacific cyber threat intelligence 2026",
+    "Vector databases and semantic search vulnerabilities",
+    "Embedding space security and injection attacks",
+    "Enterprise AI risk mitigation strategies"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
