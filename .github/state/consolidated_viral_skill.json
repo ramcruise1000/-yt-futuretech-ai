@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-28T23:35:04.239242+00:00",
-  "workflow_name": "pipeline.py",
-  "niche_focus": "Asia-Pacific ends 2026 on high cyber alert | AI Vector Databases & Embeddings Concept Guide",
+  "acquired_at_utc": "2026-12-28T23:54:29.746546+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "GPT-6.4 Astra Very Soon: Sam Altman Confirms + Claude Model-8 Big Update",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,47 +9,48 @@
     "Rebecca Bellan",
     "Anthony Ha"
   ],
-  "hook_formula": "Open with an imminent geopolitical or technical crisis combining high-stakes regional threats with architectural security realities.",
+  "hook_formula": "Drop an imminent timeline warning combined with a high-stakes leadership confirmation to trigger immediate curiosity.",
   "narrative_arc": [
-    "Hook: State the shocking late-2026 Asia-Pacific cyber alert and vector vulnerability.",
-    "Problem: Reveal how legacy vector databases expose embeddings to adversarial injection.",
-    "Mechanism: Explain how advanced AI embedding retrieval acts as the critical defense layer.",
-    "Future Implication: Outline what enterprise founders and security teams must deploy immediately."
+    "Immediate shocking confirmation from industry leaders regarding upcoming major version drops",
+    "Deep dive into the specific capabilities and architectural shifts of the new models",
+    "Actionable breakdown of what this means for founders, developers, and everyday workflows",
+    "Future projection warning about security, geopolitics, or industry disruption"
   ],
   "pacing_profile": {
     "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "scene_duration_sec": 8,
+    "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Asia-Pacific's 2026 Cyber Crisis: Why AI Embeddings Are Failing",
-    "Inside the Vector Database Flaw Threatening 2027 AI Security",
-    "When Regional Cyber Alerts Meet Vector AI: 5 Lessons for Builders"
+    "GPT-6.4 Astra Confirmed: Why Everything Changes in 2027",
+    "Sam Altman Just Leaked This: The Truth About Model-8",
+    "When OpenAI Ships Your Roadmap: Surviving the Next Big Update"
   ],
   "power_words": [
-    "Cyber Alert",
-    "Vector Database",
-    "Embeddings",
+    "Confirmed",
     "Inevitable",
-    "Security Holes",
-    "Exploit",
-    "Defense"
+    "Security",
+    "Roadmap",
+    "Update",
+    "Warning",
+    "Massive"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Neon red security warning overlays against dark blue geometric data matrices and map wireframes.",
-    "focal_subject": "A glowing multi-dimensional vector embedding space collapsing under a cyber intrusion vector."
+    "contrast_rule": "High neon contrast against dark technical backgrounds with glowing accent highlights",
+    "focal_subject": "Futuristic AI interface overlay with striking executive or system architecture silhouette"
   },
   "retention_triggers": [
-    "Visualizing high-dimensional vector spaces morphing into threat maps",
-    "Rapid-fire countdown metrics of regional security breaches",
-    "Open loops regarding zero-day vulnerabilities in 2027 architectures"
+    "Open loops regarding unreleased features",
+    "Visual text overlays highlighting leaked roadmap dates",
+    "Rapid technical transitions matching audio beat drops"
   ],
   "high_demand_subtopics": [
-    "Asia-Pacific cyber threat intelligence 2026",
-    "Vector databases and semantic search vulnerabilities",
-    "Embedding space security and injection attacks",
-    "Enterprise AI risk mitigation strategies"
+    "GPT-6.4 Astra capabilities",
+    "Claude Model-8 architecture updates",
+    "Sam Altman announcements",
+    "AI founder survival strategies",
+    "Geopolitical chip export impacts"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
