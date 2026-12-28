@@ -742,12 +742,6 @@ def build_topic_specific_fallback_package(topic_item: dict) -> dict:
     summary = sanitize_text(topic_item.get("description", concept))
     analogy = sanitize_text(topic_item.get("analogy", "A structured map guiding decisions step by step."))
     style = topic_item.get("style", "Buddy-Robot Adventure")
-    yt_client = None
-    try:
-        yt_client = get_youtube_client()
-    except Exception:
-        pass
-    _, skill_block = _acquire_workflow_viral_skill("animated_presenter_pipeline.py", topic_item["title"], youtube=yt_client)
     source_url = sanitize_text(topic_item.get("url", "https://" + "arxiv.org"))
     source_name = sanitize_text(topic_item.get("channel", "FutureTech AI Research"))
     diag_type = topic_item.get("diagram_focus", "pipeline_flow")
@@ -1032,6 +1026,16 @@ def build_topic_specific_fallback_package(topic_item: dict) -> dict:
 
 def generate_dual_story_package(topic_item: dict, local_history: dict) -> dict:
     print("📝 Step 2: Generating 6-Beat Animated Storytelling Package (16:9 Long + 9:16 Short)...")
+    yt_client = None
+    try:
+        yt_client = get_youtube_client()
+    except Exception:
+        pass
+    _, skill_block = _acquire_workflow_viral_skill(
+        "animated_presenter_pipeline.py",
+        topic_item.get("title", "AI breakthroughs"),
+        youtube=yt_client,
+    )
     prior_titles = ", ".join(local_history.get("titles", [])[-12:]) or "none"
     prior_analogies = ", ".join(local_history.get("analogies", [])[-8:]) or "none"
     style = topic_item.get("style", "Buddy-Robot Adventure")
