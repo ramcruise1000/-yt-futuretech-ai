@@ -1996,5 +1996,65 @@
     "long_youtube_id": "NpLzJG7mpZ4",
     "short_youtube_id": "QJ8Rsh-JQIM",
     "created_at": "2026-12-28T16:00:31.494798+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_kv_cache_eviction",
+    "title": "How AI KV-Cache Eviction Shapes Long-Context Memory | FutureTech AI Pulse",
+    "short_title": "Why AI KV-Cache Eviction Matters #Shorts",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/01_news_impact_filter/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/01_news_impact_filter/short_video.mp4",
+    "long_youtube_id": "WFzcIOMQqck",
+    "short_youtube_id": "cF0NeRT774o",
+    "created_at": "2026-12-28T19:19:08.389184+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_launch_evaluation_checklist_2026-12-28_191908_2",
+    "title": "5 Checks Before Adopting Any New AI Tool | FutureTech AI Pulse",
+    "short_title": "5 Checks Before Using New AI Tools #Shorts",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/02_failure_edge_cases/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/02_failure_edge_cases/short_video.mp4",
+    "long_youtube_id": "UYt9qJq92eo",
+    "short_youtube_id": "48XpfgwpL60",
+    "created_at": "2026-12-28T19:19:08.389184+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "embeddings_semantic_search_basics_2026-12-28_191908_3",
+    "title": "How Embeddings & Vector Search Actually Work | FutureTech AI Pulse",
+    "short_title": "How Embeddings Power Semantic Search #Shorts",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/03_architecture_bridge/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/03_architecture_bridge/short_video.mp4",
+    "long_youtube_id": "es42H3xtawQ",
+    "short_youtube_id": "R3XpBngJu4w",
+    "created_at": "2026-12-28T19:19:08.389184+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "workflow_swap_code_refactoring",
+    "title": "Workflow Swap: Upgrading Manual Code Refactoring to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "Workflow Swap: AI Code Refactoring #Shorts",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/04_workflow_swap/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/04_workflow_swap/short_video.mp4",
+    "long_youtube_id": "Gg9zPSWXb5E",
+    "short_youtube_id": "5jHpkqBVWyY",
+    "created_at": "2026-12-28T19:19:08.389184+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_agent_state_machines",
+    "title": "AI Agent State Machines: Signal vs. Noise in Production Reliability | FutureTech AI Pulse",
+    "short_title": "AI Agent State Machines vs Open Loops #Shorts",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/05_signal_vs_noise/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_191908/05_signal_vs_noise/short_video.mp4",
+    "long_youtube_id": "ZGPFlZ-Vvug",
+    "short_youtube_id": "l-AvlSESaXY",
+    "created_at": "2026-12-28T19:19:08.389184+00:00"
   }
 ]
