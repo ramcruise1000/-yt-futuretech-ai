@@ -3,6 +3,30 @@
 # 100% Original Parody Avatars, Transformative Fair Use (17 U.S.C. § 107), 16:9 5+ Min Video
 # ==============================================================================
 import os
+
+try:
+    from viral_skill_engine import acquire_consolidated_viral_skill, format_skill_prompt_block
+except ImportError:
+    acquire_consolidated_viral_skill = None
+    format_skill_prompt_block = None
+
+
+def _acquire_workflow_viral_skill(workflow_name: str, niche_focus: str, youtube=None):
+    """Acquires and consolidates viral competitor skills before generating content."""
+    if not acquire_consolidated_viral_skill:
+        return {}, ""
+    try:
+        skill = acquire_consolidated_viral_skill(
+            workflow_name=workflow_name,
+            niche_focus=niche_focus,
+            youtube=youtube,
+        )
+        block = format_skill_prompt_block(skill) if format_skill_prompt_block else ""
+        return skill, block
+    except Exception as e:
+        print(f"   ⚠️ Viral skill acquisition note ({workflow_name}): {e}")
+        return {}, ""
+
 import re
 import json
 import time
@@ -263,12 +287,14 @@ def generate_gaming_script(bundle):
     
     clean_title = sanitize_text(news["title"])
     source_channel = news["channel"]
+    _, skill_block = _acquire_workflow_viral_skill("game_parody_presenter_pipeline.py", f"{persona['name']} explains {clean_title}")
 
     prompt_lines = [
         f"You are the host of a fun, highly educational 16:9 YouTube show called '{persona['theme_badge']}'.",
         f"CHARACTER PERSONA: {persona['name']} ({persona['title_prefix']}).",
         f"TOPIC TO EXPLAIN: '{clean_title}'.",
         "",
+        skill_block,
         "RULES:",
         "1. Produce an original, exciting 14-slide educational script.",
         "2. CRITICAL: Each slide MUST contain 60 to 75 words of spoken commentary (~24 seconds per slide = ~5.5 minutes total runtime).",
@@ -282,7 +308,7 @@ def generate_gaming_script(bundle):
 
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        for g_model in ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]:
+        for g_model in [m.strip() for m in os.environ.get("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.8-flash").split(",") if m.strip()]:
             try:
                 client = genai.Client(api_key=gemini_key)
                 response = client.models.generate_content(model=g_model, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
@@ -479,9 +505,7 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
         asyncio.run(synthesize_slide_audio(slide_text, audio_file))
 
         audio_clip = AudioFileClip(audio_file)
-        is_last = (idx == len(slides) - 1)
-        extra_pause = 1.5 if is_last else 0.05
-        slide_duration = max(audio_clip.duration + extra_pause, 1.0)
+        slide_duration = max(audio_clip.duration + 2.0, 28.0)
         badge_str = slide.get("badge", f"LEVEL {idx+1} OF {total_slides}")
         highlight_str = slide.get("highlight_word", "").lower()
         sticker_str = slide.get("sticker", "🎮 GAMING AI!")
@@ -682,8 +706,7 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
         "Hosted by synthetic AI persona using automated technical visual academy tools for education and research."
     )
 
-    affiliate_footer = ("\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n--------------------------------------------------\n⚖️ AFFILIATE & LEGAL DISCLOSURE:\nSome links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!")
-    full_description = clean_desc[:3200] + affiliate_footer + "\n\n" + legal_attribution
+    full_description = clean_desc[:3500] + "\n\n" + legal_attribution
     body = {
         "snippet": {
             "title": clean_title[:100],

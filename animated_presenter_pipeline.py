@@ -7,6 +7,30 @@
 #   - Dual Output: 16:9 Long Video (3-5 min) + 9:16 YouTube Short (90-120s), audio-synced (no truncation)
 # ==============================================================================
 import os
+
+try:
+    from viral_skill_engine import acquire_consolidated_viral_skill, format_skill_prompt_block
+except ImportError:
+    acquire_consolidated_viral_skill = None
+    format_skill_prompt_block = None
+
+
+def _acquire_workflow_viral_skill(workflow_name: str, niche_focus: str, youtube=None):
+    """Acquires and consolidates viral competitor skills before generating content."""
+    if not acquire_consolidated_viral_skill:
+        return {}, ""
+    try:
+        skill = acquire_consolidated_viral_skill(
+            workflow_name=workflow_name,
+            niche_focus=niche_focus,
+            youtube=youtube,
+        )
+        block = format_skill_prompt_block(skill) if format_skill_prompt_block else ""
+        return skill, block
+    except Exception as e:
+        print(f"   ⚠️ Viral skill acquisition note ({workflow_name}): {e}")
+        return {}, ""
+
 import re
 import html
 import json
@@ -718,6 +742,12 @@ def build_topic_specific_fallback_package(topic_item: dict) -> dict:
     summary = sanitize_text(topic_item.get("description", concept))
     analogy = sanitize_text(topic_item.get("analogy", "A structured map guiding decisions step by step."))
     style = topic_item.get("style", "Buddy-Robot Adventure")
+    yt_client = None
+    try:
+        yt_client = get_youtube_client()
+    except Exception:
+        pass
+    _, skill_block = _acquire_workflow_viral_skill("animated_presenter_pipeline.py", topic_item["title"], youtube=yt_client)
     source_url = sanitize_text(topic_item.get("url", "https://" + "arxiv.org"))
     source_name = sanitize_text(topic_item.get("channel", "FutureTech AI Research"))
     diag_type = topic_item.get("diagram_focus", "pipeline_flow")
@@ -1015,6 +1045,8 @@ VERIFIED CONTEXT: {topic_item.get('description', '')}
 STORYTELLING STYLE: {style}
 AVOID REPEATING PRIOR TITLES: {prior_titles}
 AVOID REPEATING PRIOR ANALOGIES: {prior_analogies}
+
+{skill_block}
 
 CAST OF RECURRING CHARACTERS (exact keys: "nova", "byte", "ada", "spark"):
 - "nova": Curious AI Explorer
