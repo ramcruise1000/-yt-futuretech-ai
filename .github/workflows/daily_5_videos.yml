@@ -34,11 +34,21 @@ jobs:
       - name: Install Python Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install gTTS edge-tts imageio imageio-ffmpeg pillow pydantic google-genai google-api-python-client google-auth-oauthlib google-auth-httplib2 numpy
+          pip install gTTS edge-tts feedparser imageio imageio-ffmpeg pillow pydantic google-genai groq google-api-python-client google-auth-oauthlib google-auth-httplib2 numpy
+
+      - name: Cache Viral Skill & State
+        uses: actions/cache@v4
+        with:
+          path: .github/state
+          key: viral-skill-daily-${{ github.run_id }}
+          restore-keys: |
+            viral-skill-daily-
+            viral-skill-
 
       - name: Execute Daily Dual Video Automation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -48,11 +58,16 @@ jobs:
         run: |
           python generate_daily_video.py
 
-      - name: Commit & Push Video History State
+      - name: Commit & Push Viral Skill and Video History State
         if: always()
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add .github/state/video_history.json || true
-          git commit -m "chore(automation): update video history state [skip ci]" || true
-          git push || true
+          mkdir -p .github/state
+          git add -f .github/state/consolidated_viral_skill.json || true
+          git add -f .github/state/video_history.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(automation): update viral skill & video history state [skip ci]"
+            git pull --rebase --autostash || true
+            git push || true
+          fi
