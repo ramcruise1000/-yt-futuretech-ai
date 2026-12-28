@@ -1891,5 +1891,50 @@
     "long_youtube_id": "xtdp8T8kDvE",
     "short_youtube_id": "3bt5ZGGHa8I",
     "created_at": "2026-12-28T07:59:20.582357+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_lora_adapters_signal_noise",
+    "title": "Why AI LoRA Adapters Change Fine-Tuning Without Hype | FutureTech AI Pulse",
+    "format_key": "news_impact_filter",
+    "video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_152837/01_news_impact_filter/video.mp4",
+    "youtube_id": "DLY9IXvgQAQ",
+    "created_at": "2026-12-28T15:28:37.441306+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_launch_evaluation_checklist_2026-12-28_152837_2",
+    "title": "3 Checks Before Adopting a New AI Tool | FutureTech AI Pulse",
+    "format_key": "failure_edge_cases",
+    "video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_152837/02_failure_edge_cases/video.mp4",
+    "youtube_id": "9JLuJwSpglw",
+    "created_at": "2026-12-28T15:28:37.441306+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "mixture_of_experts_routing",
+    "title": "How Mixture of Experts Routing Shapes Model Scaling | FutureTech AI Pulse",
+    "format_key": "architecture_bridge",
+    "video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_152837/03_architecture_bridge/video.mp4",
+    "youtube_id": "V5_q__4AnfE",
+    "created_at": "2026-12-28T15:28:37.441306+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "context_engineering_fundamentals",
+    "title": "Why Context Engineering Shapes AI Output | FutureTech AI Pulse",
+    "format_key": "workflow_swap",
+    "video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_152837/04_workflow_swap/video.mp4",
+    "youtube_id": "KUOyyWTY0Ik",
+    "created_at": "2026-12-28T15:28:37.441306+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "safe_task_automation_steps_2026-12-28_152837_5",
+    "title": "4 Steps Before Automating AI Workflows | FutureTech AI Pulse",
+    "format_key": "signal_vs_noise",
+    "video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2026-12-28_152837/05_signal_vs_noise/video.mp4",
+    "youtube_id": "AFFeDhiYvaU",
+    "created_at": "2026-12-28T15:28:37.441306+00:00"
   }
 ]
