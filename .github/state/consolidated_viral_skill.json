@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-28T15:28:40.647275+00:00",
+  "acquired_at_utc": "2026-12-28T16:00:59.092690+00:00",
   "workflow_name": "generate_daily_video.py",
-  "niche_focus": "AI engineering, developer workflows, Shorts explainers",
+  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Anthony Ha",
