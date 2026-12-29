@@ -1,56 +1,59 @@
 {
-  "acquired_at_utc": "2026-12-29T15:19:46.730258+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "AI Cars Learning to Drive From Scratch (Neural Evolution)",
+  "acquired_at_utc": "2026-12-29T16:44:10.244942+00:00",
+  "workflow_name": "generate_daily_video.py",
+  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Connie Loizos",
-    "Aditya Mehta",
+    "Marina Temkin",
     "Rebecca Bellan",
-    "Anthony Ha"
+    "Connie Loizos",
+    "Aditya Mehta"
   ],
-  "hook_formula": "Confront the audience with an unexpected countdown, vulnerability, or high-stakes deadline within the first 3 seconds (e.g., 'In 120 seconds, this neural net will crash or conquer the track.').",
+  "hook_formula": "Bold Future Projection + Counterintuitive Cost/Security Paradox + Tangible Anchor within 3 seconds",
   "narrative_arc": [
-    "Introduce a chaotic baseline where the AI car crashes instantly due to zero knowledge.",
-    "Inject a core tension mechanism (evolutionary failure, mutation loops, or reward function hacks).",
-    "Show the breakthrough moment where the vehicle suddenly discovers drift, turns, or logic shortcuts.",
-    "Deliver the philosophical or technical implication for real-world autonomous driving systems."
+    "0:00-0:15 - Provocative Paradigm Shift (State an unexpected industry flip or impending architectural crisis)",
+    "0:15-0:45 - Mechanism Breakdown (Deconstruct the engineering reality: why current approaches fail or shift)",
+    "0:45-1:45 - The Tech Deep-Dive (Code, architecture diagram, latency/cost trade-offs, and agentic workflows)",
+    "1:45-2:30 - Real-World Fallout & Production Risks (Security vulnerabilities, inference vs training costs, edge deployment)",
+    "2:30-3:00 - Engineering Verdict & Actionable Takeaway (How to future-proof your stack today)"
   ],
   "pacing_profile": {
     "target_wpm": 165,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "scene_duration_sec": 6,
+    "pattern_interrupt_every_sec": 9
   },
   "title_patterns": [
-    "I Forced AI to Learn Driving From Scratch (Bad Idea)",
-    "Watch This Neural Net Go From Complete Idiot to Pro Driver",
-    "What Happens When AI Cars Teach Themselves to Race?"
+    "Why [Architecture/Agent] Will Get Cheaper to Use, but Fatal to Deploy by [Year]",
+    "Nvidia's Hidden Bet on [AI Tech/Framework]: What Engineers Missed",
+    "Can [Novel Constraint/Method] Actually Keep Autonomous Agents Under Control?",
+    "The [Metric/Component] Paradox: Why [Year] AI Stacks Are Silently Breaking"
   ],
   "power_words": [
-    "From Scratch",
-    "Sentient",
-    "Disaster",
-    "Genius",
-    "Crashed",
-    "Evolved",
-    "Impossible"
+    "Paradox",
+    "Vulnerability",
+    "Zero-Shot",
+    "Latency",
+    "Under Control",
+    "Hidden Bet",
+    "Expensive",
+    "Deterministic"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Neon green neural pathways overlaying a wrecked virtual sports car against a dark, gritty simulation background.",
-    "focal_subject": "A cartoonish or game-engine vehicle mid-crash with glowing AI telemetry lines."
+    "contrast_rule": "Deep slate/black (#0A0F1D) background with neon phosphor accent (#00FFA3 or #FF3366) against high-exposure architectural diagram",
+    "focal_subject": "Split comparison visual: Sleek code/agent flow diagram dissolving into hazard warning or diverging cost chart"
   },
   "retention_triggers": [
-    "On-screen generation counters updating in real time",
-    "Audio stingers every time the AI car hits a wall",
-    "Sudden zoom-ins on code mutations or weight adjustments"
+    "On-screen syntax highlighting changes at critical logic jumps",
+    "Animated benchmark deltas comparing 2024 baselines to projected 2027 hardware curves",
+    "Sudden audio drop right before revealing the architecture exploit/bottleneck",
+    "Visual callouts highlighting line-of-code vulnerabilities or vector database leaks"
   ],
   "high_demand_subtopics": [
-    "Neural Evolution",
-    "Reinforcement Learning",
-    "Self-Driving Simulation",
-    "Genetic Algorithms",
-    "AI Fail States"
+    "Agentic guardrails and sandboxed execution runtimes",
+    "Inference economics: Quantization vs frontier API scaling",
+    "Vector embedding drift and real-time RAG cache invalidation",
+    "Security holes in autonomous multi-agent tool calling"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
