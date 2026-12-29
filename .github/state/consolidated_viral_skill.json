@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-28T23:54:29.746546+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "GPT-6.4 Astra Very Soon: Sam Altman Confirms + Claude Model-8 Big Update",
+  "acquired_at_utc": "2026-12-29T00:21:01.344920+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "BLOCK CRAFTER AI explains AI Spider Learns to Run Hurdles (Gen 1 vs Gen 193)",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,48 +9,45 @@
     "Rebecca Bellan",
     "Anthony Ha"
   ],
-  "hook_formula": "Drop an imminent timeline warning combined with a high-stakes leadership confirmation to trigger immediate curiosity.",
+  "hook_formula": "Block-world simulation fails instantly, forcing the viewer to watch the evolution from clumsy Gen 1 to hyper-intelligent Gen 193 hurdles.",
   "narrative_arc": [
-    "Immediate shocking confirmation from industry leaders regarding upcoming major version drops",
-    "Deep dive into the specific capabilities and architectural shifts of the new models",
-    "Actionable breakdown of what this means for founders, developers, and everyday workflows",
-    "Future projection warning about security, geopolitics, or industry disruption"
+    "Introduction to the block-world physics engine and the initial clumsy spider attempting the hurdles.",
+    "Rapid progression showing exponential generation failures and hilarious glitches.",
+    "The breakthrough moment where Gen 193 achieves sentient-level running techniques, concluding with a futuristic tech warning."
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 150,
+    "scene_duration_sec": 12,
+    "pattern_interrupt_every_sec": 8
   },
   "title_patterns": [
-    "GPT-6.4 Astra Confirmed: Why Everything Changes in 2027",
-    "Sam Altman Just Leaked This: The Truth About Model-8",
-    "When OpenAI Ships Your Roadmap: Surviving the Next Big Update"
+    "AI Spider Learns to Run Hurdles (Gen 1 vs Gen 193)",
+    "Watching AI Spiders Attempt Hurdles Broke My Brain",
+    "Gen 193 AI Spider vs The Ultimate Hurdle Course"
   ],
   "power_words": [
-    "Confirmed",
-    "Inevitable",
-    "Security",
-    "Roadmap",
-    "Update",
-    "Warning",
-    "Massive"
+    "Gen 193",
+    "Spiders",
+    "Hurdles",
+    "Evolution",
+    "Crashing",
+    "Sentient"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High neon contrast against dark technical backgrounds with glowing accent highlights",
-    "focal_subject": "Futuristic AI interface overlay with striking executive or system architecture silhouette"
+    "contrast_rule": "High-saturation neon voxel colors against a stark, minimalist hurdle arena background",
+    "focal_subject": "A massive block-world spider mid-crash over a burning futuristic hurdle"
   },
   "retention_triggers": [
-    "Open loops regarding unreleased features",
-    "Visual text overlays highlighting leaked roadmap dates",
-    "Rapid technical transitions matching audio beat drops"
+    "Visual progression counters showing generational leaps in real time",
+    "Surprise physics glitches interrupting expected outcomes",
+    "Direct presenter callouts asking if Gen 193 is going too far"
   ],
   "high_demand_subtopics": [
-    "GPT-6.4 Astra capabilities",
-    "Claude Model-8 architecture updates",
-    "Sam Altman announcements",
-    "AI founder survival strategies",
-    "Geopolitical chip export impacts"
+    "Reinforcement learning evolution",
+    "Block-style game physics engines",
+    "AI hardware scaling and generation leaps",
+    "Autonomous agent motor skills"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
