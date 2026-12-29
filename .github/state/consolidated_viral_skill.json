@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T21:58:03.099631+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+  "acquired_at_utc": "2026-12-29T22:56:15.131481+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "Claude Desktop Silently Collected Data on Users&#39; Computers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Kate Park",
@@ -9,46 +9,47 @@
     "Rebecca Bellan",
     "Connie Loizos"
   ],
-  "hook_formula": "Unleash a high-stakes survival challenge combining advanced material science with an absurdly fragile object in the first 3 seconds.",
+  "hook_formula": "Expose an alarming, hidden tech development in the first 3 seconds followed by why it impacts the viewer's personal data or security immediately.",
   "narrative_arc": [
-    "Present the impossible survival challenge involving extreme physics and an ordinary object.",
-    "Introduce the breakthrough futuristic material as the secret high-tech solution.",
-    "Execute the high-risk demonstration with countdowns and physics breakdowns.",
-    "Deliver the ultimate dramatic reveal and summarize the real-world engineering implications."
+    "Shocking discovery or hidden background collection hook",
+    "Evidence presentation with technical proof and logs",
+    "Broader industry implications and risk assessment",
+    "Actionable defense or conclusion for the viewer"
   ],
   "pacing_profile": {
     "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "scene_duration_sec": 8,
+    "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "How We Survived a [Number]-Meter Drop Using [Material]",
-    "We Tested [Object] vs [Extreme Force] Using Future Tech",
-    "The Science Behind Making [Fragile Item] Indestructible"
+    "Why [Company] Is Silently Collecting Your Data",
+    "The Dark Reality Behind [AI Tool]'s Data Collection",
+    "What [Company] Isn't Telling You About Your Privacy"
   ],
   "power_words": [
-    "Indestructible",
-    "Survives",
-    "Impossible",
-    "Hydrogel",
-    "Extreme",
-    "FutureTech"
+    "Silently",
+    "Exposed",
+    "Collected",
+    "Danger",
+    "Hidden",
+    "Secret",
+    "Trap"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon glow against a dark industrial drop-test background",
-    "focal_subject": "Close-up of a cracked or hyper-reinforced object mid-air during a high-altitude fall"
+    "contrast_rule": "High-contrast bright red or neon green text against a dark dark-mode IDE or warning interface background",
+    "focal_subject": "Exaggerated tech logo, code logs highlighted in red, or warning shield icon"
   },
   "retention_triggers": [
-    "On-screen countdown timers during the drop sequence",
-    "Micro-zoom physics visualizer overlays",
-    "Surprise failure branches before the ultimate success reveal"
+    "Uncovering hidden files live on screen",
+    "Revealing official policy loopholes",
+    "Step-by-step breakdown of the data trail"
   ],
   "high_demand_subtopics": [
-    "Hydrogel material science",
-    "Extreme shock absorption engineering",
-    "Future materials survival tests",
-    "AI-optimized impact simulation"
+    "AI data privacy breaches",
+    "Desktop app surveillance risks",
+    "Local file scanning by AI models",
+    "Securing your computer from AI software"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
