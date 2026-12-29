@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T11:49:19.490900+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "CYBER KNIGHT AI explains Trump's attempts to prop up coal aren't working",
+  "acquired_at_utc": "2026-12-29T14:09:48.509018+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "Scientists turned fish cells into lasers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,46 +9,49 @@
     "Rebecca Bellan",
     "Anthony Ha"
   ],
-  "hook_formula": "CYBER KNIGHT AI drops an urgent high-stakes reality check: exposing how old power systems are crashing against algorithmic inevitability.",
+  "hook_formula": "Confront the audience with a bizarre, high-stakes biological paradox within the first 3 seconds, challenging their fundamental assumptions about living matter and technology.",
   "narrative_arc": [
-    "Introduction: CYBER KNIGHT AI appears in a retro-futuristic arcade game interface, flashing a high-stakes warning about dying energy grids.",
-    "Rising Action: Breakdown of the political maneuvers to save coal and why macroeconomic math makes the effort obsolete.",
-    "Climax: The hard collision between legacy political promises and automated efficiency demands.",
-    "Resolution/CTA: Engaging the viewer to upgrade their survival strategy before the grid shifts permanently."
+    "Shocking biological anomaly introduction",
+    "The counter-intuitive scientific mechanism breakdown",
+    "Real-world futuristic applications and manufacturing implications",
+    "Unresolved systemic risk or ethical boundary crossed",
+    "Mind-expanding closing thought on bio-tech convergence"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "target_wpm": 165,
+    "scene_duration_sec": 6,
+    "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Why Trump's Coal Rescue is Failing the AI Era",
-    "CYBER KNIGHT AI: The Fatal Flaw in Propping Up Coal",
-    "Can Coal Survive the Algorithmic Future? Inside Trump's Failed Bet"
+    "Why scientists just turned [organic matter] into [advanced technology]",
+    "The terrifying truth about living [cells] becoming [machines]",
+    "When biology becomes hardware: Inside the fish cell laser breakthrough"
   ],
   "power_words": [
-    "Inevitable",
-    "Crash",
-    "Exposed",
-    "Obsolete",
-    "Trap",
-    "Failure",
-    "Grid"
+    "Living laser",
+    "Biological",
+    "Forbidden",
+    "Breakthrough",
+    "Paradox",
+    "Mutated",
+    "FutureTech"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Neon cyber red and green HUD overlays contrasting against dark, archaic coal mine imagery",
-    "focal_subject": "CYBER KNIGHT AI avatar holding a glowing red error sign over a collapsing coal turbine"
+    "contrast_rule": "Neon laser glow against microscopic biological tissue background with maximum saturation.",
+    "focal_subject": "Glowing fish cells firing a concentrated optical laser beam."
   },
   "retention_triggers": [
-    "Retro game UI asset transitions every 6 seconds",
-    "Glitch sound effects emphasizing political and economic contradictions",
-    "Live ticker elements counting down grid failures"
+    "Visual transformation loops of cells emitting light",
+    "Mid-video cliffhangers on the weaponization potential of bio-lasers",
+    "Text overlays highlighting impossible physics terminology"
   ],
   "high_demand_subtopics": [
-    "Energy grid constraints on AI data centers",
-    "Political fossil fuel subsidies vs clean tech acceleration",
-    "Economic realities of dying legacy industries"
+    "Biocomputing",
+    "Optogenetics",
+    "Living lasers",
+    "Synthetic biology",
+    "Future tech convergence"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
