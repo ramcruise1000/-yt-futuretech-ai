@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T14:09:48.509018+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Scientists turned fish cells into lasers",
+  "acquired_at_utc": "2026-12-29T14:32:23.428009+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "CYBER KNIGHT AI explains 1,000 AIs Learned to Putt. They Aim Past the Hole \u26f3 #shorts",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,49 +9,53 @@
     "Rebecca Bellan",
     "Anthony Ha"
   ],
-  "hook_formula": "Confront the audience with a bizarre, high-stakes biological paradox within the first 3 seconds, challenging their fundamental assumptions about living matter and technology.",
+  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
   "narrative_arc": [
-    "Shocking biological anomaly introduction",
-    "The counter-intuitive scientific mechanism breakdown",
-    "Real-world futuristic applications and manufacturing implications",
-    "Unresolved systemic risk or ethical boundary crossed",
-    "Mind-expanding closing thought on bio-tech convergence"
+    "1. Immediate Tension Hook (0-5s)",
+    "2. Real-World Problem or Stakes",
+    "3. Core Mechanism / Breakthrough Discovery",
+    "4. Visual Metaphor & Step-by-Step Breakdown",
+    "5. Practical Limit / Honest Caveat",
+    "6. Memorable Takeaway + CTA"
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 6,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 150,
+    "scene_duration_sec": 18,
+    "pattern_interrupt_every_sec": 8,
+    "observed_avg_competitor_duration_sec": 180
   },
   "title_patterns": [
-    "Why scientists just turned [organic matter] into [advanced technology]",
-    "The terrifying truth about living [cells] becoming [machines]",
-    "When biology becomes hardware: Inside the fish cell laser breakthrough"
+    "Why [Mechanism] Changes [Outcome] (Without Hype)",
+    "How [AI Concept] Actually Works Under the Hood",
+    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
   ],
   "power_words": [
-    "Living laser",
-    "Biological",
-    "Forbidden",
-    "Breakthrough",
-    "Paradox",
-    "Mutated",
-    "FutureTech"
+    "2027",
+    "gift",
+    "workers",
+    "could",
+    "security",
+    "holes"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "Neon laser glow against microscopic biological tissue background with maximum saturation.",
-    "focal_subject": "Glowing fish cells firing a concentrated optical laser beam."
+    "word_count_target": "2-4 bold words",
+    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
+    "focal_subject": "Expressive character + visual metaphor icon"
   },
   "retention_triggers": [
-    "Visual transformation loops of cells emitting light",
-    "Mid-video cliffhangers on the weaponization potential of bio-lasers",
-    "Text overlays highlighting impossible physics terminology"
+    "Open a curiosity loop in scene 1 and resolve it in scene 4",
+    "Show animated information flow or state transition every scene",
+    "Highlight active spoken keywords for mobile/desktop readability"
   ],
   "high_demand_subtopics": [
-    "Biocomputing",
-    "Optogenetics",
-    "Living lasers",
-    "Synthetic biology",
-    "Future tech convergence"
+    "2027",
+    "gift",
+    "workers",
+    "could",
+    "security",
+    "holes",
+    "patch",
+    "can"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
