@@ -1,56 +1,54 @@
 {
-  "acquired_at_utc": "2026-12-29T05:19:23.852708+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-29T09:51:33.329391+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Your Gemini Plan Includes Cloud GPU Credits \ud83e\udd2f #shorts",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Bebar Bilim",
-    "Neon Man Shorts",
-    "Aleko Sokurashvili",
-    "CodeWithHarry",
-    "Huawei Mobile Indonesia"
+    "Connie Loizos",
+    "Aditya Mehta",
+    "Rebecca Bellan",
+    "Anthony Ha"
   ],
-  "hook_formula": "Start with a disruptive realization about Qwen4 harness adapters, frame single LoRA scaling as an impossible shortcut, and challenge standard agentic coding practices in the first 5 seconds.",
+  "hook_formula": "Drop an immediate high-stakes claim or platform perk in the first 3 seconds, followed by an urgent counter-intuitive warning.",
   "narrative_arc": [
-    "Hook the viewer by showcasing how traditional multi-adapter setups fail at reasoning scaling.",
-    "Introduce the architectural breakthrough of single LoRA adapters for universal agentic coding.",
-    "Demonstrate code-level implementation and harness optimization across varying reasoning tiers.",
-    "Conclude with an actionable deployment roadmap for engineering teams to transition immediately."
+    "Shocking capability reveal or free developer resource drop",
+    "Underlying hidden catch, security vulnerability, or strategic shift",
+    "Actionable framework or lesson for founders and developers",
+    "High-urgency call to action regarding compute and infrastructure"
   ],
   "pacing_profile": {
-    "target_wpm": 155,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 7
+    "target_wpm": 165,
+    "scene_duration_sec": 5,
+    "pattern_interrupt_every_sec": 4
   },
   "title_patterns": [
-    "Qwen4 Harness Adapters Are Wild: The Single LoRA Code Breakthrough",
-    "Stop Training Multiple ML Models: The Ultimate Qwen4 LoRA Adapter Guide",
-    "Why Every AI Engineer is Switching to Single LoRA Agentic Coding"
+    "Your {Platform} Plan Includes {Resource} \ud83e\udd2f",
+    "When {Entity} Ships Your Roadmap: {Number} Lessons",
+    "Why {Tech} Makes {Event} Inevitable"
   ],
   "power_words": [
-    "Wild",
-    "Insane",
-    "Breakthrough",
-    "Secret",
-    "Universal",
-    "Stop",
-    "Ultimate"
+    "Includes",
+    "Credits",
+    "Inevitable",
+    "Security",
+    "Roadmap",
+    "Warning"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon cyan text against dark metallic neural backgrounds with glowing architectural code lines.",
-    "focal_subject": "Split-screen or central animated presenter gesturing toward a floating single LoRA harness adapter schematic."
+    "contrast_rule": "Neon accent text against a dark mode IDE or high-contrast warning backdrop",
+    "focal_subject": "Surprised developer reacting to high-value resource dashboard or warning alert"
   },
   "retention_triggers": [
-    "Visual architecture diagrams showing multi-adapter bloat collapsing into a single streamlined Qwen4 LoRA pipeline.",
-    "Live terminal speed tests comparing standard reasoning tiers against the new adapter harness.",
-    "Open-loop technical teasers promising the complete deployment script before the final minute."
+    "Open loop regarding upcoming policy or chip export bottlenecks",
+    "Rapid text-on-screen highlighting free compute allocations",
+    "Sudden shift from consumer AI benefits to enterprise risks"
   ],
   "high_demand_subtopics": [
-    "Qwen4 architecture and adapter mechanics",
-    "Single LoRA efficiency in agentic workflows",
-    "Multi-tier reasoning level management",
-    "Code harness optimization for developers"
+    "Cloud GPU credits",
+    "AI developer roadmaps",
+    "Hardware security holes",
+    "Geopolitical chip export impacts"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
