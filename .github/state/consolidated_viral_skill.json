@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T21:01:03.532990+00:00",
-  "workflow_name": "pipeline.py",
-  "niche_focus": "North Korean crypto hacks are reportedly powered by AI and social engineering | Understanding Agentic AI & Autonomous Decision Loops",
+  "acquired_at_utc": "2026-12-29T21:28:29.222921+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Nvidia Open Source AI Models: Jensen Huang Takes On Anthropic",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Kate Park",
