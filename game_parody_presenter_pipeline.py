@@ -3,42 +3,26 @@
 # 100% Original Parody Avatars, Transformative Fair Use (17 U.S.C. § 107), 16:9 5+ Min Video
 # ==============================================================================
 import os
-
-try:
-    from viral_skill_engine import acquire_consolidated_viral_skill, format_skill_prompt_block
-except ImportError:
-    acquire_consolidated_viral_skill = None
-    format_skill_prompt_block = None
-
-
-def _acquire_workflow_viral_skill(workflow_name: str, niche_focus: str, youtube=None):
-    """Acquires and consolidates viral competitor skills before generating content."""
-    if not acquire_consolidated_viral_skill:
-        return {}, ""
-    try:
-        skill = acquire_consolidated_viral_skill(
-            workflow_name=workflow_name,
-            niche_focus=niche_focus,
-            youtube=youtube,
-        )
-        block = format_skill_prompt_block(skill) if format_skill_prompt_block else ""
-        return skill, block
-    except Exception as e:
-        print(f"   ⚠️ Viral skill acquisition note ({workflow_name}): {e}")
-        return {}, ""
-
 import re
+import html
 import json
 import time
 import math
 import random
+import shutil
+import socket
 import hashlib
 import asyncio
 import warnings
+import subprocess
+import unicodedata
 import requests
 import urllib.parse
+import imageio
 import numpy as np
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+socket.setdefaulttimeout(30)
 
 # Explicit PIL imports & deprecation warning fix
 import PIL.Image
@@ -88,8 +72,43 @@ try:
 except ImportError:
     build = MediaFileUpload = Credentials = Request = HttpError = None
 
+try:
+    from viral_skill_engine import acquire_consolidated_viral_skill, format_skill_prompt_block
+except ImportError:
+    acquire_consolidated_viral_skill = None
+    format_skill_prompt_block = None
+
+GEMINI_MODELS = [
+    m.strip()
+    for m in os.environ.get("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.8-flash").split(",")
+    if m.strip()
+]
+GROQ_MODELS = [
+    m.strip()
+    for m in os.environ.get("GROQ_MODELS", "llama-3.3-70b-versatile,llama-3.1-8b-instant").split(",")
+    if m.strip()
+]
+
+
+def _acquire_workflow_viral_skill(workflow_name: str, niche_focus: str, youtube=None):
+    if acquire_consolidated_viral_skill and format_skill_prompt_block:
+        try:
+            skill = acquire_consolidated_viral_skill(
+                workflow_name=workflow_name,
+                niche_focus=niche_focus,
+                youtube=youtube,
+            )
+            return skill, format_skill_prompt_block(skill)
+        except Exception as e:
+            print(f"   ⚠️ Viral Skill Engine note: {e}")
+    return {}, ""
+
+_FONT_CACHE = {}
+
 # Helper function to load crisp system TTF fonts
 def get_font(size):
+    if size in _FONT_CACHE:
+        return _FONT_CACHE[size]
     font_paths = [
         '/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf',
         '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
@@ -98,10 +117,14 @@ def get_font(size):
     for p in font_paths:
         if os.path.exists(p):
             try:
-                return PIL.ImageFont.truetype(p, size)
+                f = PIL.ImageFont.truetype(p, size)
+                _FONT_CACHE[size] = f
+                return f
             except Exception:
                 pass
-    return PIL.ImageFont.load_default()
+    f = PIL.ImageFont.load_default()
+    _FONT_CACHE[size] = f
+    return f
 
 # Helper function to calculate text width safely
 def get_text_width(font, text):
@@ -111,13 +134,46 @@ def get_text_width(font, text):
     return bbox[2] - bbox[0]
 
 # Helper function to sanitize text strictly for PIL & YouTube API
+def strip_html_and_angles(text):
+    if not text:
+        return ""
+    s = html.unescape(str(text))
+    s = re.sub(r"<[^>]+>", " ", s)
+    return s.replace("<", " ").replace(">", " ")
+
+
 def sanitize_text(text):
     if not text:
         return ""
-    clean = re.sub(r'\b(?:Ed|Edition)\.?\s*#?\s*\d+\b', '', str(text), flags=re.IGNORECASE)
+    clean = strip_html_and_angles(str(text))
+    clean = re.sub(r'\b(?:Ed|Edition)\.?\s*#?\s*\d+\b', '', clean, flags=re.IGNORECASE)
     clean = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', clean).strip()
     clean = re.sub(r'\s+', ' ', clean)
     return clean
+
+
+def sanitize_youtube_description(text):
+    if not text:
+        return ""
+    lines = []
+    for line in strip_html_and_angles(str(text)).splitlines():
+        cleaned = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', line).strip()
+        lines.append(cleaned)
+    return "\n".join(lines).strip()
+
+
+def is_english_text(text):
+    if not text:
+        return False
+    s = html.unescape(str(text))
+    non_ascii_letters = 0
+    for ch in s:
+        cp = ord(ch)
+        if cp > 0x00FF and unicodedata.category(ch).startswith("L"):
+            non_ascii_letters += 1
+        elif 0x00C0 <= cp <= 0x00FF and unicodedata.category(ch).startswith("L"):
+            non_ascii_letters += 1
+    return non_ascii_letters <= 1
 
 # Anti-Duplicate Check
 def is_duplicate_topic(topic_title, channel_titles, local_history):
@@ -217,8 +273,9 @@ def fetch_gaming_ai_trends():
             for item in yt_response.get("items", []):
                 snippet = item.get("snippet", {})
                 vid_id = item.get("id", {}).get("videoId")
-                title = snippet.get("title", "")
-                if vid_id and not is_duplicate_topic(title, uploaded_titles, local_history):
+                raw_title = sanitize_text(snippet.get("title", ""))
+                title = re.sub(r"#shorts?\b", "", raw_title, flags=re.IGNORECASE).strip()
+                if vid_id and len(title) >= 12 and is_english_text(title) and not is_duplicate_topic(title, uploaded_titles, local_history):
                     news_items.append({
                         "title": title,
                         "channel": snippet.get("channelTitle", "AI Gaming Lab"),
@@ -286,15 +343,15 @@ def generate_gaming_script(bundle):
     print(f"📝 Step 2: Generating 14-slide Educational Parody Script for {persona['name']} (~5-6 minutes runtime)...")
     
     clean_title = sanitize_text(news["title"])
-    source_channel = news["channel"]
-    _, skill_block = _acquire_workflow_viral_skill("game_parody_presenter_pipeline.py", f"{persona['name']} explains {clean_title}")
+    source_channel = sanitize_text(news["channel"])
+    _, skill_block = _acquire_workflow_viral_skill("game_parody_presenter_pipeline.py", clean_title)
 
     prompt_lines = [
+        skill_block,
         f"You are the host of a fun, highly educational 16:9 YouTube show called '{persona['theme_badge']}'.",
         f"CHARACTER PERSONA: {persona['name']} ({persona['title_prefix']}).",
         f"TOPIC TO EXPLAIN: '{clean_title}'.",
         "",
-        skill_block,
         "RULES:",
         "1. Produce an original, exciting 14-slide educational script.",
         "2. CRITICAL: Each slide MUST contain 60 to 75 words of spoken commentary (~24 seconds per slide = ~5.5 minutes total runtime).",
@@ -308,7 +365,7 @@ def generate_gaming_script(bundle):
 
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key and genai:
-        for g_model in [m.strip() for m in os.environ.get("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.8-flash").split(",") if m.strip()]:
+        for g_model in GEMINI_MODELS:
             try:
                 client = genai.Client(api_key=gemini_key)
                 response = client.models.generate_content(model=g_model, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
@@ -322,7 +379,7 @@ def generate_gaming_script(bundle):
 
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key and Groq:
-        for q_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
+        for q_model in GROQ_MODELS:
             try:
                 client = Groq(api_key=groq_key)
                 completion = client.chat.completions.create(model=q_model, messages=[{"role": "user", "content": prompt}], response_format={"type": "json_object"})
@@ -364,18 +421,58 @@ def generate_gaming_script(bundle):
 # ==============================================================================
 # STEP 3: Multi-Voice Audio Synthesis
 # ==============================================================================
-async def synthesize_slide_audio(text, output_file):
-    voices = ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-EricNeural", "en-US-AriaNeural"]
+def prepare_speech_text(text):
+    if not text:
+        return ""
+    clean = str(text)
+    replacements = {
+        r'\bAI\b': 'A.I.',
+        r'\bOpenAI\b': 'Open A.I.',
+        r'\bAPI\b': 'A.P.I.',
+        r'\bAPIs\b': 'A.P.I.s',
+        r'\bGPU\b': 'G.P.U.',
+        r'\bGPUs\b': 'G.P.U.s',
+        r'\bLLM\b': 'L.L.M.',
+        r'\bLLMs\b': 'L.L.M.s',
+        r'\bGPT\b': 'G.P.T.',
+        r'\bTTS\b': 'T.T.S.',
+        r'\bUI\b': 'U.I.',
+        r'\bHUD\b': 'H.U.D.'
+    }
+    for pattern, repl in replacements.items():
+        clean = re.sub(pattern, repl, clean)
+    return clean
+
+async def synthesize_slide_audio(text, output_file, voice="en-US-AndrewMultilingualNeural"):
+    """
+    Synthesizes ultra-realistic human voiceover audio using edge-tts with voice modulation 
+    (speech rate +3%, pitch -1Hz), natural tech acronym prosody, and consistent single-narrator delivery.
+    """
+    speech_text = prepare_speech_text(text)
+    
+    neural_voices = [
+        voice,
+        "en-US-AndrewMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-BrianNeural",
+        "en-US-EmmaNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural"
+    ]
+    seen = set()
+    voice_candidates = [v for v in neural_voices if not (v in seen or seen.add(v))]
+
     if edge_tts:
-        for attempt in range(4):
-            voice = voices[attempt % len(voices)]
-            try:
-                communicate = edge_tts.Communicate(text, voice)
-                await communicate.save(output_file)
-                if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
-                    return output_file
-            except Exception:
-                await asyncio.sleep(1.0)
+        for candidate_voice in voice_candidates:
+            for attempt in range(2):
+                try:
+                    communicate = edge_tts.Communicate(speech_text, candidate_voice, rate="+3%", pitch="-1Hz")
+                    await communicate.save(output_file)
+                    if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
+                        return output_file
+                except Exception:
+                    await asyncio.sleep(0.8)
+
     try:
         from gtts import gTTS
         tts = gTTS(text=text, lang='en')
@@ -383,11 +480,12 @@ async def synthesize_slide_audio(text, output_file):
         if os.path.exists(output_file) and os.path.getsize(output_file) > 1000:
             return output_file
     except Exception as e:
-        print(f"   ⚠️ Audio TTS note: {e}")
+        print(f"   ⚠️ Audio synthesis fallback note: {e}")
 
     if os.path.exists(output_file) and os.path.getsize(output_file) > 100:
         return output_file
-    raise RuntimeError("Audio synthesis failed.")
+    raise RuntimeError("Voice synthesis failed across all neural TTS providers.")
+
 
 def get_background_music(output_file="bg_gaming_music.mp3"):
     if os.path.exists(output_file):
@@ -478,188 +576,234 @@ def generate_gaming_thumbnail(title_text, badge_text, persona, source_channel, o
 # ==============================================================================
 # STEP 5: 16:9 MoviePy Video Renderer with 2D Parody Presenter Avatar
 # ==============================================================================
+def get_audio_duration(audio_path):
+    ffprobe_bin = shutil.which("ffprobe")
+    if ffprobe_bin:
+        try:
+            proc = subprocess.run(
+                [ffprobe_bin, "-v", "error", "-show_entries", "format=duration",
+                 "-of", "default=noprint_wrappers=1:nokey=1", audio_path],
+                capture_output=True, text=True, check=True,
+            )
+            return max(3.5, float(proc.stdout.strip()))
+        except Exception:
+            pass
+    return 14.0
+
+
 def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
     persona = bundle["persona"]
     news = bundle["news"]
-    print(f"🎬 Step 5: Rendering 16:9 Gaming AI Academy video with {persona['name']} avatar (1920x1080)...")
-    
-    w, h = 1920, 1080
+    print(f"🎬 Step 5: Rendering 16:9 Gaming AI Academy video with {persona['name']} (1920x1080 @ 12fps)...")
+
+    w, h, fps = 1920, 1080, 12
     slides = script_data.get("slides", [])
     total_slides = len(slides)
-    source_channel = news.get("channel", "Gaming AI Digest")
+    source_channel = sanitize_text(news.get("channel", "Gaming AI Digest"))
 
     font_header = get_font(34)
     font_body = get_font(44)
     font_badge = get_font(28)
     font_credit = get_font(22)
     font_sticker = get_font(24)
+    font_name = get_font(22)
+    font_status = get_font(20)
+    font_hat = get_font(28)
 
     temp_files = []
-    slide_clips = []
+    audio_files = []
     base_bg_pil = generate_procedural_background(w, h, persona["bg_color"])
 
-    for idx, slide in enumerate(slides):
-        audio_file = f"gaming_audio_{idx}.mp3"
-        temp_files.append(audio_file)
-        slide_text = slide.get("text", "")
-        asyncio.run(synthesize_slide_audio(slide_text, audio_file))
+    silent_video = "gaming_silent_tmp.mp4"
+    voice_concat_mp3 = "gaming_voice_concat.mp3"
+    temp_files.extend([silent_video, voice_concat_mp3])
 
-        audio_clip = AudioFileClip(audio_file)
-        slide_duration = max(audio_clip.duration + 2.0, 28.0)
-        badge_str = slide.get("badge", f"LEVEL {idx+1} OF {total_slides}")
-        highlight_str = slide.get("highlight_word", "").lower()
-        sticker_str = slide.get("sticker", "🎮 GAMING AI!")
+    writer = imageio.get_writer(
+        silent_video,
+        fps=fps,
+        codec="libx264",
+        macro_block_size=8,
+        ffmpeg_params=["-preset", "ultrafast", "-pix_fmt", "yuv420p"],
+    )
 
-        frame_pil = base_bg_pil.copy()
-        draw = PIL.ImageDraw.Draw(frame_pil)
+    voice_map = {
+        "PIXEL PLUMBER AI": "en-US-BrianNeural",
+        "BLOCK CRAFTER AI": "en-US-GuyNeural",
+        "MONSTER PROFESSOR AI": "en-US-ChristopherNeural",
+        "CYBER KNIGHT AI": "en-US-AndrewMultilingualNeural",
+    }
+    persona_voice = voice_map.get(persona["name"].upper(), "en-US-AndrewMultilingualNeural")
 
-        # 1. Top Header Banner
-        draw.rectangle([0, 0, w, 110], fill=(15, 23, 42, 240))
-        draw.text((60, 35), f"GAMING AI ACADEMY  |  {persona['theme_badge']}", font=font_header, fill=persona["accent_color"])
-        draw.line([(0, 110), (w, 110)], fill=(250, 204, 21), width=4)
+    try:
+        for idx, slide in enumerate(slides):
+            audio_file = f"gaming_audio_{idx}.mp3"
+            temp_files.append(audio_file)
+            slide_text = sanitize_text(slide.get("text", ""))
+            if os.environ.get("ALLOW_SYNTHETIC_AUDIO") == "1":
+                ffmpeg_bin = shutil.which("ffmpeg")
+                dur = max(3.5, len(slide_text.split()) * 0.25)
+                subprocess.run(
+                    [ffmpeg_bin, "-y", "-f", "lavfi", "-i", "sine=frequency=220:sample_rate=24000",
+                     "-t", f"{dur:.2f}", "-q:a", "9", audio_file],
+                    check=True, capture_output=True,
+                )
+            else:
+                asyncio.run(synthesize_slide_audio(slide_text, audio_file, voice=persona_voice))
+            audio_files.append(audio_file)
 
-        # 2. Slide Counter Pill
-        counter_str = f"LEVEL {idx+1} / {total_slides}"
-        cw = get_text_width(font_header, counter_str)
-        draw.rectangle([w - cw - 80, 25, w - 40, 85], fill=(30, 41, 59, 220), outline=persona["accent_color"], width=2)
-        draw.text((w - cw - 60, 35), counter_str, font=font_header, fill=(250, 204, 21))
+            audio_dur = get_audio_duration(audio_file)
+            slide_duration = max(audio_dur + 0.4, 4.0)
+            num_frames = max(fps * 2, int(round(slide_duration * fps)))
 
-        # 3. Left Side Parody Character Card (480px wide)
-        draw.rectangle([60, 160, 520, h - 140], fill=(15, 23, 42, 240), outline=persona["accent_color"], width=3)
-        draw.rectangle([60, 160, 520, 220], fill=(30, 41, 59, 250))
-        draw.text((80, 175), persona["name"], font=get_font(22), fill=persona["accent_color"])
-        draw.text((120, h - 180), f"● LESSON {idx+1} IN PROGRESS", font=get_font(20), fill=(250, 204, 21))
+            badge_str = sanitize_text(slide.get("badge", f"LEVEL {idx+1} OF {total_slides}"))
+            highlight_str = sanitize_text(slide.get("highlight_word", "")).lower()
+            sticker_str = sanitize_text(slide.get("sticker", "GAMING AI!"))
 
-        # 4. Right Side Topic & Spoken Text Panel
-        draw.rectangle([560, 160, 960, 220], fill=persona["accent_color"])
-        draw.text((580, 175), badge_str.upper(), font=font_badge, fill=(255, 255, 255))
+            # Pre-render static slide layout AND static spoken text once per slide
+            frame_pil = base_bg_pil.copy()
+            draw = PIL.ImageDraw.Draw(frame_pil)
 
-        words = slide_text.split()
-        lines_list = []
-        curr = []
-        for word in words:
-            curr.append(word)
-            if get_text_width(font_body, " ".join(curr)) > w - 680:
-                curr.pop()
+            draw.rectangle([0, 0, w, 110], fill=(15, 23, 42))
+            draw.text((60, 35), f"GAMING AI ACADEMY  |  {persona['theme_badge']}", font=font_header, fill=persona["accent_color"])
+            draw.line([(0, 110), (w, 110)], fill=(250, 204, 21), width=4)
+
+            counter_str = f"LEVEL {idx+1} / {total_slides}"
+            cw = get_text_width(font_header, counter_str)
+            draw.rectangle([w - cw - 80, 25, w - 40, 85], fill=(30, 41, 59), outline=persona["accent_color"], width=2)
+            draw.text((w - cw - 60, 35), counter_str, font=font_header, fill=(250, 204, 21))
+
+            draw.rectangle([60, 160, 520, h - 140], fill=(15, 23, 42), outline=persona["accent_color"], width=3)
+            draw.rectangle([60, 160, 520, 220], fill=(30, 41, 59))
+            draw.text((80, 175), persona["name"], font=font_name, fill=persona["accent_color"])
+            draw.text((120, h - 180), f"LESSON {idx+1} IN PROGRESS", font=font_status, fill=(250, 204, 21))
+
+            draw.rectangle([560, 160, 960, 220], fill=persona["accent_color"])
+            draw.text((580, 175), badge_str.upper(), font=font_badge, fill=(255, 255, 255))
+
+            words = slide_text.split()
+            lines_list = []
+            curr = []
+            for word in words:
+                curr.append(word)
+                if get_text_width(font_body, " ".join(curr)) > w - 680:
+                    curr.pop()
+                    if curr:
+                        lines_list.append(" ".join(curr))
+                    curr = [word]
+            if curr:
                 lines_list.append(" ".join(curr))
-                curr = [word]
-        if curr:
-            lines_list.append(" ".join(curr))
 
-        panel_h = len(lines_list) * 75 + 80
-        y_center = (h // 2) - (panel_h // 2) + 20
-        draw.rectangle([560, y_center, w - 60, y_center + panel_h], fill=(10, 15, 30, 230), outline=(168, 85, 247), width=3)
+            panel_h = len(lines_list) * 75 + 80
+            y_center = (h // 2) - (panel_h // 2) + 20
+            draw.rectangle([560, y_center, w - 60, y_center + panel_h], fill=(10, 15, 30), outline=(168, 85, 247), width=3)
 
-        # 5. Lower-Third Attribution Line & Parody Disclaimer
-        attr_str = f"PARODY & EDUCATIONAL AI SHOW • SOURCE: {source_channel.upper()} • FAIR USE (17 U.S.C. § 107)"
-        aw = get_text_width(font_credit, attr_str)
-        draw.rectangle([(w - aw)//2 - 20, h - 110, (w + aw)//2 + 20, h - 55], fill=(30, 41, 59, 235), outline=persona["accent_color"], width=2)
-        draw.text(((w - aw)//2, h - 98), attr_str, font=font_credit, fill=(250, 204, 21))
-
-        base_img_np = np.array(frame_pil)
-
-        # Frame Animation Function (2D Parody Character Lipsync, Eyes, Speech Bubbles, Scanlines)
-        def make_frame(t, base_np=base_img_np, dur=slide_duration, text_lines=lines_list, y_start=y_center+40, hl=highlight_str, sticker=sticker_str):
-            frame = PIL.Image.fromarray(base_np).copy()
-            draw_anim = PIL.ImageDraw.Draw(frame)
-
-            # Laser Scanline & Top Progress Bar
-            scan_y = int((t / dur) * h)
-            draw_anim.line([(0, scan_y), (w, scan_y)], fill=(56, 189, 248, 160), width=3)
-            prog_w = int((t / dur) * w)
-            draw_anim.rectangle([0, 110, prog_w, 116], fill=(250, 204, 21))
-
-            # Render Animated Parody Character Avatar (Center: X=290, Y=400)
-            cx, cy = 290, 390
-            
-            # Head Circle & Body Box
-            draw_anim.rectangle([cx-110, cy+80, cx+110, cy+210], fill=(30, 41, 59), outline=persona["accent_color"], width=3)
-            draw_anim.ellipse([cx-90, cy-90, cx+90, cy+90], fill=(254, 215, 170), outline=persona["accent_color"], width=4)
-            
-            # Parody Character Cap / Hat
-            draw_anim.rectangle([cx-100, cy-110, cx+100, cy-65], fill=persona["hat_color"])
-            draw_anim.polygon([(cx-100, cy-65), (cx+110, cy-65), (cx+90, cy-50), (cx-90, cy-50)], fill=persona["hat_color"])
-            draw_anim.text((cx-18, cy-105), "AI", font=get_font(28), fill=(255, 255, 255))
-
-            # Eyes with Pupil Tracking & Blinking Eyelids
-            eye_y = cy - 20
-            is_blinking = abs(math.sin(t * 0.8)) > 0.94
-            if is_blinking:
-                draw_anim.line([(cx-55, eye_y), (cx-15, eye_y)], fill=(0, 0, 0), width=4)
-                draw_anim.line([(cx+15, eye_y), (cx+55, eye_y)], fill=(0, 0, 0), width=4)
-            else:
-                draw_anim.ellipse([cx-55, eye_y-20, cx-15, eye_y+20], fill=(255, 255, 255), outline=(0,0,0), width=2)
-                draw_anim.ellipse([cx+15, eye_y-20, cx+55, eye_y+20], fill=(255, 255, 255), outline=(0,0,0), width=2)
-                pupil_shift = int(10 * math.sin(t * 2.2))
-                draw_anim.ellipse([cx-40+pupil_shift, eye_y-10, cx-30+pupil_shift, eye_y+10], fill=(0, 0, 0))
-                draw_anim.ellipse([cx+30+pupil_shift, eye_y-10, cx+40+pupil_shift, eye_y+10], fill=(0, 0, 0))
-
-            # Expressive Eyebrows
-            brow_tilt = int(6 * math.sin(t * 1.5))
-            draw_anim.line([(cx-60, eye_y-30 - brow_tilt), (cx-15, eye_y-30 + brow_tilt)], fill=(0, 0, 0), width=4)
-            draw_anim.line([(cx+15, eye_y-30 + brow_tilt), (cx+60, eye_y-30 - brow_tilt)], fill=(0, 0, 0), width=4)
-
-            # Dynamic Lip-Sync Mouth Movement
-            mouth_y = cy + 30
-            mouth_open = int(14 * abs(math.sin(t * 15.0)))
-            if mouth_open > 3:
-                draw_anim.ellipse([cx-35, mouth_y - 2, cx+35, mouth_y + mouth_open + 4], fill=(185, 28, 28), outline=(0,0,0), width=2)
-                draw_anim.line([(cx-25, mouth_y + 3), (cx+25, mouth_y + 3)], fill=(255, 255, 255), width=3)
-            else:
-                draw_anim.arc([cx-30, mouth_y-10, cx+30, mouth_y+15], start=10, end=170, fill=(0, 0, 0), width=4)
-
-            # Headset & Cyber Mic
-            draw_anim.line([(cx-95, cy-40), (cx-115, cy+30)], fill=(56, 189, 248), width=5)
-            draw_anim.ellipse([cx-125, cy+20, cx-105, cy+40], fill=(239, 68, 68))
-
-            # Bouncing Cartoon Speech Callout Sticker
-            callout_y = int(cy - 170 + 8 * math.sin(t * 3.0))
-            sw = get_text_width(font_sticker, sticker)
-            draw_anim.rectangle([cx - sw//2 - 15, callout_y, cx + sw//2 + 15, callout_y + 45], fill=(250, 204, 21), outline=(0,0,0), width=3)
-            draw_anim.text((cx - sw//2, callout_y + 8), sticker, font=font_sticker, fill=(15, 23, 42))
-
-            # Animated Audio Equalizer Bars (10 Bands)
-            eq_x = 90
-            for eq_i in range(10):
-                bar_h = int(28 + 22 * math.sin(t * 9 + eq_i * 0.8))
-                draw_anim.rectangle([eq_x, 620 - bar_h, eq_x + 28, 620], fill=persona["accent_color"])
-                eq_x += 42
-
-            # Spoken Text Rendering with Highlight Words
-            line_y = y_start
-            for line in text_lines:
+            line_y = y_center + 40
+            for line in lines_list:
                 lw = get_text_width(font_body, line)
                 x_pos = 600 + ((w - 680 - lw) // 2) if (w - 680 > lw) else 580
                 for word in line.split():
-                    clean_w = re.sub(r'[^\w]', '', word).lower()
-                    color = (250, 204, 21) if (hl and hl in clean_w) else (255, 255, 255)
-                    draw_anim.text((x_pos, line_y), word + " ", font=font_body, fill=color)
+                    clean_w = re.sub(r"[^\w]", "", word).lower()
+                    color = (250, 204, 21) if (highlight_str and highlight_str in clean_w) else (255, 255, 255)
+                    draw.text((x_pos, line_y), word + " ", font=font_body, fill=color)
                     x_pos += get_text_width(font_body, word + " ")
                 line_y += 75
 
-            return np.array(frame)
+            attr_str = f"PARODY & EDUCATIONAL AI SHOW • SOURCE: {source_channel.upper()[:35]} • FAIR USE (17 U.S.C. § 107)"
+            aw = get_text_width(font_credit, attr_str)
+            draw.rectangle([(w - aw)//2 - 20, h - 110, (w + aw)//2 + 20, h - 55], fill=(30, 41, 59), outline=persona["accent_color"], width=2)
+            draw.text(((w - aw)//2, h - 98), attr_str, font=font_credit, fill=(250, 204, 21))
 
-        if VideoClip:
-            clip = VideoClip(make_frame, duration=slide_duration)
-            clip = clip.set_audio(audio_clip)
-            slide_clips.append(clip)
+            sw = get_text_width(font_sticker, sticker_str)
 
-    if concatenate_videoclips and slide_clips:
-        final_video = concatenate_videoclips(slide_clips, method="compose")
-        music_path = get_background_music()
-        if music_path and os.path.exists(music_path):
-            try:
-                bg_music = AudioFileClip(music_path).filter(lambda gf, t: 0.10 * gf(t)).set_duration(final_video.duration)
-                comp_audio = CompositeAudioClip([final_video.audio, bg_music])
-                final_video = final_video.set_audio(comp_audio)
-            except Exception as e:
-                print(f"   ⚠️ Background music note: {e}")
+            for f_idx in range(num_frames):
+                t = f_idx / fps
+                frame = frame_pil.copy()
+                draw_anim = PIL.ImageDraw.Draw(frame)
 
-        final_video.write_videofile(
-            output_file, fps=24, codec="libx264", audio_codec="aac", preset="ultrafast", threads=4
+                prog_w = int(((f_idx + 1) / num_frames) * w)
+                draw_anim.rectangle([0, 110, prog_w, 116], fill=(250, 204, 21))
+
+                cx, cy = 290, 390
+                draw_anim.rectangle([cx-110, cy+80, cx+110, cy+210], fill=(30, 41, 59), outline=persona["accent_color"], width=3)
+                draw_anim.ellipse([cx-90, cy-90, cx+90, cy+90], fill=(254, 215, 170), outline=persona["accent_color"], width=4)
+
+                draw_anim.rectangle([cx-100, cy-110, cx+100, cy-65], fill=persona["hat_color"])
+                draw_anim.polygon([(cx-100, cy-65), (cx+110, cy-65), (cx+90, cy-50), (cx-90, cy-50)], fill=persona["hat_color"])
+                draw_anim.text((cx-18, cy-105), "AI", font=font_hat, fill=(255, 255, 255))
+
+                eye_y = cy - 20
+                is_blinking = abs(math.sin(t * 0.8)) > 0.94
+                if is_blinking:
+                    draw_anim.line([(cx-55, eye_y), (cx-15, eye_y)], fill=(0, 0, 0), width=4)
+                    draw_anim.line([(cx+15, eye_y), (cx+55, eye_y)], fill=(0, 0, 0), width=4)
+                else:
+                    draw_anim.ellipse([cx-55, eye_y-20, cx-15, eye_y+20], fill=(255, 255, 255), outline=(0,0,0), width=2)
+                    draw_anim.ellipse([cx+15, eye_y-20, cx+55, eye_y+20], fill=(255, 255, 255), outline=(0,0,0), width=2)
+                    pupil_shift = int(10 * math.sin(t * 2.2))
+                    draw_anim.ellipse([cx-40+pupil_shift, eye_y-10, cx-30+pupil_shift, eye_y+10], fill=(0, 0, 0))
+                    draw_anim.ellipse([cx+30+pupil_shift, eye_y-10, cx+40+pupil_shift, eye_y+10], fill=(0, 0, 0))
+
+                brow_tilt = int(6 * math.sin(t * 1.5))
+                draw_anim.line([(cx-60, eye_y-30 - brow_tilt), (cx-15, eye_y-30 + brow_tilt)], fill=(0, 0, 0), width=4)
+                draw_anim.line([(cx+15, eye_y-30 + brow_tilt), (cx+60, eye_y-30 - brow_tilt)], fill=(0, 0, 0), width=4)
+
+                mouth_y = cy + 30
+                mouth_open = int(14 * abs(math.sin(t * 15.0)))
+                if mouth_open > 3:
+                    draw_anim.ellipse([cx-35, mouth_y - 2, cx+35, mouth_y + mouth_open + 4], fill=(185, 28, 28), outline=(0,0,0), width=2)
+                    draw_anim.line([(cx-25, mouth_y + 3), (cx+25, mouth_y + 3)], fill=(255, 255, 255), width=3)
+                else:
+                    draw_anim.arc([cx-30, mouth_y-10, cx+30, mouth_y+15], start=10, end=170, fill=(0, 0, 0), width=4)
+
+                draw_anim.line([(cx-95, cy-40), (cx-115, cy+30)], fill=(56, 189, 248), width=5)
+                draw_anim.ellipse([cx-125, cy+20, cx-105, cy+40], fill=(239, 68, 68))
+
+                callout_y = int(cy - 170 + 8 * math.sin(t * 3.0))
+                draw_anim.rectangle([cx - sw//2 - 15, callout_y, cx + sw//2 + 15, callout_y + 45], fill=(250, 204, 21), outline=(0,0,0), width=3)
+                draw_anim.text((cx - sw//2, callout_y + 8), sticker_str, font=font_sticker, fill=(15, 23, 42))
+
+                eq_x = 90
+                for eq_i in range(10):
+                    bar_h = int(28 + 22 * math.sin(t * 9 + eq_i * 0.8))
+                    draw_anim.rectangle([eq_x, 620 - bar_h, eq_x + 28, 620], fill=persona["accent_color"])
+                    eq_x += 42
+
+                writer.append_data(np.asarray(frame, dtype=np.uint8))
+    finally:
+        writer.close()
+
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg not found on PATH; cannot mux gaming audio.")
+
+    concat_list = "gaming_concat_list.txt"
+    temp_files.append(concat_list)
+    with open(concat_list, "w", encoding="utf-8") as cf:
+        for af in audio_files:
+            cf.write(f"file '{os.path.abspath(af)}'\n")
+
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", concat_list,
+         "-c:a", "libmp3lame", "-q:a", "4", voice_concat_mp3],
+        check=True, capture_output=True,
+    )
+
+    music_path = get_background_music()
+    if music_path and os.path.exists(music_path):
+        subprocess.run(
+            [ffmpeg_bin, "-y", "-i", silent_video, "-i", voice_concat_mp3,
+             "-stream_loop", "-1", "-i", music_path,
+             "-filter_complex", "[1:a]volume=1.0[v];[2:a]volume=0.08[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+             "-map", "0:v:0", "-map", "[aout]",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", output_file],
+            check=True, capture_output=True,
         )
     else:
-        print(f"   💡 MoviePy dry-run skipped rendering {output_file}.")
+        subprocess.run(
+            [ffmpeg_bin, "-y", "-i", silent_video, "-i", voice_concat_mp3,
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", output_file],
+            check=True, capture_output=True,
+        )
 
     for f in temp_files:
         if os.path.exists(f):
@@ -671,12 +815,13 @@ def render_gaming_video(script_data, bundle, output_file="gaming_ai_video.mp4"):
     print(f"   ✅ 16:9 Gaming AI Academy video rendered: {output_file}")
     return output_file
 
+
 # ==============================================================================
 # STEP 6: YouTube Upload & Persistent History Logging
 # ==============================================================================
 def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumbnail_file=None):
-    clean_title = sanitize_text(title)
-    clean_desc = sanitize_text(description)
+    clean_title = re.sub(r"#shorts?\b", "", sanitize_text(title), flags=re.IGNORECASE).strip()
+    clean_desc = sanitize_youtube_description(description)
     persona = bundle["persona"]
     news = bundle["news"]
     print(f"🚀 Step 6: Uploading Gaming AI Academy video '{clean_title}' to YouTube...")
@@ -706,12 +851,21 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
         "Hosted by synthetic AI persona using automated technical visual academy tools for education and research."
     )
 
-    full_description = clean_desc[:3500] + "\n\n" + legal_attribution
+    affiliate_footer = (
+        "\n\n🎁 FREE AI & CREATOR TOOLS (RECOMMENDED):\n"
+        "🎙️ ElevenLabs Free AI Voice Synthesizer: https://try.elevenlabs.io/5xzncktwaquj\n"
+        "📈 VidIQ Free YouTube Growth & Keyword Tool: https://vidiq.com/FuturetechAI\n\n"
+        "--------------------------------------------------\n"
+        "⚖️ AFFILIATE & LEGAL DISCLOSURE:\n"
+        "Some links above are affiliate links. If you register or subscribe through them, this channel may earn a small commission at zero extra cost to you. Thank you for supporting FutureTech AI!"
+    )
+
+    full_description = sanitize_youtube_description(clean_desc[:3000] + affiliate_footer + "\n\n" + legal_attribution)[:5000]
     body = {
         "snippet": {
             "title": clean_title[:100],
             "description": full_description,
-            "tags": [sanitize_text(t) for t in tags],
+            "tags": [sanitize_text(t) for t in tags if sanitize_text(t).lower() not in {"shorts", "#shorts"}][:15],
             "categoryId": "20" # Gaming category
         },
         "status": {
@@ -720,7 +874,7 @@ def upload_gaming_to_youtube(video_file, title, description, tags, bundle, thumb
         }
     }
 
-    media = MediaFileUpload(video_file, chunksize=-1, resumable=True, mimetype="video/mp4")
+    media = MediaFileUpload(video_file, chunksize=4 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
     response = None
