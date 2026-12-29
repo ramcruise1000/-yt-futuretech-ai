@@ -1,27 +1,33 @@
 {
   "hashes": [
     "077063725ba8ffbe739c66b0f78c5b3b",
-    "ce3a3815ef859b1c22bfa17d36cf0112"
+    "ce3a3815ef859b1c22bfa17d36cf0112",
+    "ca06f040acf9cc0c8021c08038d651e9"
   ],
   "fingerprints": [
     "5afbccd5b79770ed",
-    "eedaf9c3395de085"
+    "eedaf9c3395de085",
+    "f77b7a971c25f9fe"
   ],
   "titles": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
-    "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+    "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East"
   ],
   "concepts": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
-    "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+    "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East"
   ],
   "analogies": [
     "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race.",
-    "Deploying a single Qwen4 LoRA harness adapter for multi-tier reasoning is like fitting a universal master key that instantly unlocks every secure level of an intelligent coding fortress."
+    "Deploying a single Qwen4 LoRA harness adapter for multi-tier reasoning is like fitting a universal master key that instantly unlocks every secure level of an intelligent coding fortress.",
+    "Adjusting safety guardrails right before a massive AI flagship launch is like trimming the parachutes down to save precious seconds right before hurtling down a supersonic speed run."
   ],
   "styles": [
     "Mystery Investigation",
-    "Myth-Buster Quest"
+    "Myth-Buster Quest",
+    "Time-Traveler's Guide"
   ],
   "entries": [
     {
@@ -41,6 +47,15 @@
       "topic_fingerprint": "eedaf9c3395de085",
       "long_youtube_id": "Zl-qJH-R0z4",
       "short_youtube_id": "25s9UffxRMk"
+    },
+    {
+      "timestamp": "2026-12-29T19:31:52.729934+00:00",
+      "topic": "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
+      "concept": "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
+      "selected_style": "Time-Traveler's Guide",
+      "topic_fingerprint": "f77b7a971c25f9fe",
+      "long_youtube_id": "aAxTzOz9C8w",
+      "short_youtube_id": "JBlaSXKpOxE"
     }
   ]
 }

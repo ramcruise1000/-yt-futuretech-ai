@@ -1,59 +1,57 @@
 {
-  "acquired_at_utc": "2026-12-29T16:44:10.244942+00:00",
-  "workflow_name": "generate_daily_video.py",
-  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2026-12-29T19:25:27.115207+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Marina Temkin",
-    "Rebecca Bellan",
-    "Connie Loizos",
-    "Aditya Mehta"
+    "Bebar Bilim",
+    "Huawei Mobile Indonesia",
+    "Eigi and AI",
+    "Droider",
+    "DHIARCOM"
   ],
-  "hook_formula": "Bold Future Projection + Counterintuitive Cost/Security Paradox + Tangible Anchor within 3 seconds",
+  "hook_formula": "Open with an alarming, high-stakes curiosity gap linking policy manipulation or silent corporate rule changes directly to an imminent flagship product launch.",
   "narrative_arc": [
-    "0:00-0:15 - Provocative Paradigm Shift (State an unexpected industry flip or impending architectural crisis)",
-    "0:15-0:45 - Mechanism Breakdown (Deconstruct the engineering reality: why current approaches fail or shift)",
-    "0:45-1:45 - The Tech Deep-Dive (Code, architecture diagram, latency/cost trade-offs, and agentic workflows)",
-    "1:45-2:30 - Real-World Fallout & Production Risks (Security vulnerabilities, inference vs training costs, edge deployment)",
-    "2:30-3:00 - Engineering Verdict & Actionable Takeaway (How to future-proof your stack today)"
+    "Expose the quiet policy modification or security rule narrowing by the AI lab 8 days prior.",
+    "Unpack the timeline and contrast the hidden corporate maneuver with the upcoming massive model launch.",
+    "Analyze the potential safety versus capability tradeoffs driving this sudden shift.",
+    "Conclude with the broader industry implications for enterprise deployment and developer safety standards."
   ],
   "pacing_profile": {
     "target_wpm": 165,
-    "scene_duration_sec": 6,
-    "pattern_interrupt_every_sec": 9
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why [Architecture/Agent] Will Get Cheaper to Use, but Fatal to Deploy by [Year]",
-    "Nvidia's Hidden Bet on [AI Tech/Framework]: What Engineers Missed",
-    "Can [Novel Constraint/Method] Actually Keep Autonomous Agents Under Control?",
-    "The [Metric/Component] Paradox: Why [Year] AI Stacks Are Silently Breaking"
+    "Why Anthropic Changed Its Rules Right Before the Claude Opus 4 Launch",
+    "They Narrowed the Rules 8 Days Before Launch (Inside Anthropic)",
+    "The Hidden Policy Shift Behind the Claude Opus 4 Release"
   ],
   "power_words": [
-    "Paradox",
-    "Vulnerability",
-    "Zero-Shot",
-    "Latency",
-    "Under Control",
-    "Hidden Bet",
-    "Expensive",
-    "Deterministic"
+    "Narrowed",
+    "Secret",
+    "Launch",
+    "Rules",
+    "Security",
+    "Exposed",
+    "Inside",
+    "Urgent"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Deep slate/black (#0A0F1D) background with neon phosphor accent (#00FFA3 or #FF3366) against high-exposure architectural diagram",
-    "focal_subject": "Split comparison visual: Sleek code/agent flow diagram dissolving into hazard warning or diverging cost chart"
+    "contrast_rule": "High-contrast neon orange and corporate dark slate background with striking warning iconography",
+    "focal_subject": "Split image showing a redacted security document juxtaposed with an ominous AI model branding interface"
   },
   "retention_triggers": [
-    "On-screen syntax highlighting changes at critical logic jumps",
-    "Animated benchmark deltas comparing 2024 baselines to projected 2027 hardware curves",
-    "Sudden audio drop right before revealing the architecture exploit/bottleneck",
-    "Visual callouts highlighting line-of-code vulnerabilities or vector database leaks"
+    "Flash on-screen policy timestamps counting down the exact 8-day window before launch",
+    "Rapid text transitions revealing exact clauses altered in the security guidelines",
+    "Open loops questioning what safety protocols were sacrificed for the new capability tier"
   ],
   "high_demand_subtopics": [
-    "Agentic guardrails and sandboxed execution runtimes",
-    "Inference economics: Quantization vs frontier API scaling",
-    "Vector embedding drift and real-time RAG cache invalidation",
-    "Security holes in autonomous multi-agent tool calling"
+    "Anthropic security policy changes",
+    "Claude Opus 4 release timeline",
+    "AI safety vs capability race",
+    "LLM deployment guardrails and corporate ethics"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
