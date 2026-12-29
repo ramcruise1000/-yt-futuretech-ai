@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T21:28:29.222921+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Nvidia Open Source AI Models: Jensen Huang Takes On Anthropic",
+  "acquired_at_utc": "2026-12-29T21:58:03.099631+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Kate Park",
@@ -9,53 +9,46 @@
     "Rebecca Bellan",
     "Connie Loizos"
   ],
-  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
+  "hook_formula": "Unleash a high-stakes survival challenge combining advanced material science with an absurdly fragile object in the first 3 seconds.",
   "narrative_arc": [
-    "1. Immediate Tension Hook (0-5s)",
-    "2. Real-World Problem or Stakes",
-    "3. Core Mechanism / Breakthrough Discovery",
-    "4. Visual Metaphor & Step-by-Step Breakdown",
-    "5. Practical Limit / Honest Caveat",
-    "6. Memorable Takeaway + CTA"
+    "Present the impossible survival challenge involving extreme physics and an ordinary object.",
+    "Introduce the breakthrough futuristic material as the secret high-tech solution.",
+    "Execute the high-risk demonstration with countdowns and physics breakdowns.",
+    "Deliver the ultimate dramatic reveal and summarize the real-world engineering implications."
   ],
   "pacing_profile": {
-    "target_wpm": 150,
-    "scene_duration_sec": 18,
-    "pattern_interrupt_every_sec": 8,
-    "observed_avg_competitor_duration_sec": 180
+    "target_wpm": 160,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why [Mechanism] Changes [Outcome] (Without Hype)",
-    "How [AI Concept] Actually Works Under the Hood",
-    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
+    "How We Survived a [Number]-Meter Drop Using [Material]",
+    "We Tested [Object] vs [Extreme Force] Using Future Tech",
+    "The Science Behind Making [Fragile Item] Indestructible"
   ],
   "power_words": [
-    "robots",
-    "could",
-    "2027",
-    "xpeng",
-    "ceo",
-    "says"
+    "Indestructible",
+    "Survives",
+    "Impossible",
+    "Hydrogel",
+    "Extreme",
+    "FutureTech"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
-    "focal_subject": "Expressive character + visual metaphor icon"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High contrast neon glow against a dark industrial drop-test background",
+    "focal_subject": "Close-up of a cracked or hyper-reinforced object mid-air during a high-altitude fall"
   },
   "retention_triggers": [
-    "Open a curiosity loop in scene 1 and resolve it in scene 4",
-    "Show animated information flow or state transition every scene",
-    "Highlight active spoken keywords for mobile/desktop readability"
+    "On-screen countdown timers during the drop sequence",
+    "Micro-zoom physics visualizer overlays",
+    "Surprise failure branches before the ultimate success reveal"
   ],
   "high_demand_subtopics": [
-    "robots",
-    "could",
-    "2027",
-    "xpeng",
-    "ceo",
-    "says",
-    "humanoid",
-    "become"
+    "Hydrogel material science",
+    "Extreme shock absorption engineering",
+    "Future materials survival tests",
+    "AI-optimized impact simulation"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
