@@ -1,61 +1,56 @@
 {
-  "acquired_at_utc": "2026-12-29T01:21:04.202023+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "New 2027 Changes Everything for HUMANITY - The New AI ERA ",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2026-12-29T05:19:23.852708+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Connie Loizos",
-    "Aditya Mehta",
-    "Rebecca Bellan",
-    "Anthony Ha"
+    "Bebar Bilim",
+    "Neon Man Shorts",
+    "Aleko Sokurashvili",
+    "CodeWithHarry",
+    "Huawei Mobile Indonesia"
   ],
-  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
+  "hook_formula": "Start with a disruptive realization about Qwen4 harness adapters, frame single LoRA scaling as an impossible shortcut, and challenge standard agentic coding practices in the first 5 seconds.",
   "narrative_arc": [
-    "1. Immediate Tension Hook (0-5s)",
-    "2. Real-World Problem or Stakes",
-    "3. Core Mechanism / Breakthrough Discovery",
-    "4. Visual Metaphor & Step-by-Step Breakdown",
-    "5. Practical Limit / Honest Caveat",
-    "6. Memorable Takeaway + CTA"
+    "Hook the viewer by showcasing how traditional multi-adapter setups fail at reasoning scaling.",
+    "Introduce the architectural breakthrough of single LoRA adapters for universal agentic coding.",
+    "Demonstrate code-level implementation and harness optimization across varying reasoning tiers.",
+    "Conclude with an actionable deployment roadmap for engineering teams to transition immediately."
   ],
   "pacing_profile": {
-    "target_wpm": 150,
-    "scene_duration_sec": 18,
-    "pattern_interrupt_every_sec": 8,
-    "observed_avg_competitor_duration_sec": 180
+    "target_wpm": 155,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 7
   },
   "title_patterns": [
-    "Why [Mechanism] Changes [Outcome] (Without Hype)",
-    "How [AI Concept] Actually Works Under the Hood",
-    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
+    "Qwen4 Harness Adapters Are Wild: The Single LoRA Code Breakthrough",
+    "Stop Training Multiple ML Models: The Ultimate Qwen4 LoRA Adapter Guide",
+    "Why Every AI Engineer is Switching to Single LoRA Agentic Coding"
   ],
   "power_words": [
-    "2027",
-    "gift",
-    "workers",
-    "could",
-    "security",
-    "holes"
+    "Wild",
+    "Insane",
+    "Breakthrough",
+    "Secret",
+    "Universal",
+    "Stop",
+    "Ultimate"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
-    "focal_subject": "Expressive character + visual metaphor icon"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High contrast neon cyan text against dark metallic neural backgrounds with glowing architectural code lines.",
+    "focal_subject": "Split-screen or central animated presenter gesturing toward a floating single LoRA harness adapter schematic."
   },
   "retention_triggers": [
-    "Open a curiosity loop in scene 1 and resolve it in scene 4",
-    "Show animated information flow or state transition every scene",
-    "Highlight active spoken keywords for mobile/desktop readability"
+    "Visual architecture diagrams showing multi-adapter bloat collapsing into a single streamlined Qwen4 LoRA pipeline.",
+    "Live terminal speed tests comparing standard reasoning tiers against the new adapter harness.",
+    "Open-loop technical teasers promising the complete deployment script before the final minute."
   ],
   "high_demand_subtopics": [
-    "2027",
-    "gift",
-    "workers",
-    "could",
-    "security",
-    "holes",
-    "patch",
-    "can"
+    "Qwen4 architecture and adapter mechanics",
+    "Single LoRA efficiency in agentic workflows",
+    "Multi-tier reasoning level management",
+    "Code harness optimization for developers"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }

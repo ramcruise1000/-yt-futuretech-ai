@@ -1,21 +1,27 @@
 {
   "hashes": [
-    "077063725ba8ffbe739c66b0f78c5b3b"
+    "077063725ba8ffbe739c66b0f78c5b3b",
+    "ce3a3815ef859b1c22bfa17d36cf0112"
   ],
   "fingerprints": [
-    "5afbccd5b79770ed"
+    "5afbccd5b79770ed",
+    "eedaf9c3395de085"
   ],
   "titles": [
-    "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia"
+    "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
+    "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
   ],
   "concepts": [
-    "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia"
+    "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
+    "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
   ],
   "analogies": [
-    "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race."
+    "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race.",
+    "Deploying a single Qwen4 LoRA harness adapter for multi-tier reasoning is like fitting a universal master key that instantly unlocks every secure level of an intelligent coding fortress."
   ],
   "styles": [
-    "Mystery Investigation"
+    "Mystery Investigation",
+    "Myth-Buster Quest"
   ],
   "entries": [
     {
@@ -26,6 +32,15 @@
       "topic_fingerprint": "5afbccd5b79770ed",
       "long_youtube_id": "TKyOJpkbJq4",
       "short_youtube_id": "Yp1pkx4aIII"
+    },
+    {
+      "timestamp": "2026-12-29T05:25:58.580130+00:00",
+      "topic": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "concept": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "selected_style": "Myth-Buster Quest",
+      "topic_fingerprint": "eedaf9c3395de085",
+      "long_youtube_id": "Zl-qJH-R0z4",
+      "short_youtube_id": "25s9UffxRMk"
     }
   ]
 }
