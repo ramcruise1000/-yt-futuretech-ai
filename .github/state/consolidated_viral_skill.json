@@ -1,57 +1,61 @@
 {
-  "acquired_at_utc": "2026-12-29T19:25:27.115207+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-29T21:01:03.532990+00:00",
+  "workflow_name": "pipeline.py",
+  "niche_focus": "North Korean crypto hacks are reportedly powered by AI and social engineering | Understanding Agentic AI & Autonomous Decision Loops",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Bebar Bilim",
-    "Huawei Mobile Indonesia",
-    "Eigi and AI",
-    "Droider",
-    "DHIARCOM"
+    "Kate Park",
+    "Marina Temkin",
+    "Rebecca Bellan",
+    "Connie Loizos"
   ],
-  "hook_formula": "Open with an alarming, high-stakes curiosity gap linking policy manipulation or silent corporate rule changes directly to an imminent flagship product launch.",
+  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
   "narrative_arc": [
-    "Expose the quiet policy modification or security rule narrowing by the AI lab 8 days prior.",
-    "Unpack the timeline and contrast the hidden corporate maneuver with the upcoming massive model launch.",
-    "Analyze the potential safety versus capability tradeoffs driving this sudden shift.",
-    "Conclude with the broader industry implications for enterprise deployment and developer safety standards."
+    "1. Immediate Tension Hook (0-5s)",
+    "2. Real-World Problem or Stakes",
+    "3. Core Mechanism / Breakthrough Discovery",
+    "4. Visual Metaphor & Step-by-Step Breakdown",
+    "5. Practical Limit / Honest Caveat",
+    "6. Memorable Takeaway + CTA"
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "target_wpm": 150,
+    "scene_duration_sec": 18,
+    "pattern_interrupt_every_sec": 8,
+    "observed_avg_competitor_duration_sec": 180
   },
   "title_patterns": [
-    "Why Anthropic Changed Its Rules Right Before the Claude Opus 4 Launch",
-    "They Narrowed the Rules 8 Days Before Launch (Inside Anthropic)",
-    "The Hidden Policy Shift Behind the Claude Opus 4 Release"
+    "Why [Mechanism] Changes [Outcome] (Without Hype)",
+    "How [AI Concept] Actually Works Under the Hood",
+    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
   ],
   "power_words": [
-    "Narrowed",
-    "Secret",
-    "Launch",
-    "Rules",
-    "Security",
-    "Exposed",
-    "Inside",
-    "Urgent"
+    "robots",
+    "could",
+    "2027",
+    "xpeng",
+    "ceo",
+    "says"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon orange and corporate dark slate background with striking warning iconography",
-    "focal_subject": "Split image showing a redacted security document juxtaposed with an ominous AI model branding interface"
+    "word_count_target": "2-4 bold words",
+    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
+    "focal_subject": "Expressive character + visual metaphor icon"
   },
   "retention_triggers": [
-    "Flash on-screen policy timestamps counting down the exact 8-day window before launch",
-    "Rapid text transitions revealing exact clauses altered in the security guidelines",
-    "Open loops questioning what safety protocols were sacrificed for the new capability tier"
+    "Open a curiosity loop in scene 1 and resolve it in scene 4",
+    "Show animated information flow or state transition every scene",
+    "Highlight active spoken keywords for mobile/desktop readability"
   ],
   "high_demand_subtopics": [
-    "Anthropic security policy changes",
-    "Claude Opus 4 release timeline",
-    "AI safety vs capability race",
-    "LLM deployment guardrails and corporate ethics"
+    "robots",
+    "could",
+    "2027",
+    "xpeng",
+    "ceo",
+    "says",
+    "humanoid",
+    "become"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
