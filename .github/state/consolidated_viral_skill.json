@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T00:21:01.344920+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "BLOCK CRAFTER AI explains AI Spider Learns to Run Hurdles (Gen 1 vs Gen 193)",
+  "acquired_at_utc": "2026-12-29T01:21:04.202023+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "New 2027 Changes Everything for HUMANITY - The New AI ERA ",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,45 +9,53 @@
     "Rebecca Bellan",
     "Anthony Ha"
   ],
-  "hook_formula": "Block-world simulation fails instantly, forcing the viewer to watch the evolution from clumsy Gen 1 to hyper-intelligent Gen 193 hurdles.",
+  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
   "narrative_arc": [
-    "Introduction to the block-world physics engine and the initial clumsy spider attempting the hurdles.",
-    "Rapid progression showing exponential generation failures and hilarious glitches.",
-    "The breakthrough moment where Gen 193 achieves sentient-level running techniques, concluding with a futuristic tech warning."
+    "1. Immediate Tension Hook (0-5s)",
+    "2. Real-World Problem or Stakes",
+    "3. Core Mechanism / Breakthrough Discovery",
+    "4. Visual Metaphor & Step-by-Step Breakdown",
+    "5. Practical Limit / Honest Caveat",
+    "6. Memorable Takeaway + CTA"
   ],
   "pacing_profile": {
     "target_wpm": 150,
-    "scene_duration_sec": 12,
-    "pattern_interrupt_every_sec": 8
+    "scene_duration_sec": 18,
+    "pattern_interrupt_every_sec": 8,
+    "observed_avg_competitor_duration_sec": 180
   },
   "title_patterns": [
-    "AI Spider Learns to Run Hurdles (Gen 1 vs Gen 193)",
-    "Watching AI Spiders Attempt Hurdles Broke My Brain",
-    "Gen 193 AI Spider vs The Ultimate Hurdle Course"
+    "Why [Mechanism] Changes [Outcome] (Without Hype)",
+    "How [AI Concept] Actually Works Under the Hood",
+    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
   ],
   "power_words": [
-    "Gen 193",
-    "Spiders",
-    "Hurdles",
-    "Evolution",
-    "Crashing",
-    "Sentient"
+    "2027",
+    "gift",
+    "workers",
+    "could",
+    "security",
+    "holes"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High-saturation neon voxel colors against a stark, minimalist hurdle arena background",
-    "focal_subject": "A massive block-world spider mid-crash over a burning futuristic hurdle"
+    "word_count_target": "2-4 bold words",
+    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
+    "focal_subject": "Expressive character + visual metaphor icon"
   },
   "retention_triggers": [
-    "Visual progression counters showing generational leaps in real time",
-    "Surprise physics glitches interrupting expected outcomes",
-    "Direct presenter callouts asking if Gen 193 is going too far"
+    "Open a curiosity loop in scene 1 and resolve it in scene 4",
+    "Show animated information flow or state transition every scene",
+    "Highlight active spoken keywords for mobile/desktop readability"
   ],
   "high_demand_subtopics": [
-    "Reinforcement learning evolution",
-    "Block-style game physics engines",
-    "AI hardware scaling and generation leaps",
-    "Autonomous agent motor skills"
+    "2027",
+    "gift",
+    "workers",
+    "could",
+    "security",
+    "holes",
+    "patch",
+    "can"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
