@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-29T09:51:33.329391+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Your Gemini Plan Includes Cloud GPU Credits \ud83e\udd2f #shorts",
+  "acquired_at_utc": "2026-12-29T11:49:19.490900+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "CYBER KNIGHT AI explains Trump's attempts to prop up coal aren't working",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,46 +9,46 @@
     "Rebecca Bellan",
     "Anthony Ha"
   ],
-  "hook_formula": "Drop an immediate high-stakes claim or platform perk in the first 3 seconds, followed by an urgent counter-intuitive warning.",
+  "hook_formula": "CYBER KNIGHT AI drops an urgent high-stakes reality check: exposing how old power systems are crashing against algorithmic inevitability.",
   "narrative_arc": [
-    "Shocking capability reveal or free developer resource drop",
-    "Underlying hidden catch, security vulnerability, or strategic shift",
-    "Actionable framework or lesson for founders and developers",
-    "High-urgency call to action regarding compute and infrastructure"
+    "Introduction: CYBER KNIGHT AI appears in a retro-futuristic arcade game interface, flashing a high-stakes warning about dying energy grids.",
+    "Rising Action: Breakdown of the political maneuvers to save coal and why macroeconomic math makes the effort obsolete.",
+    "Climax: The hard collision between legacy political promises and automated efficiency demands.",
+    "Resolution/CTA: Engaging the viewer to upgrade their survival strategy before the grid shifts permanently."
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 5,
-    "pattern_interrupt_every_sec": 4
+    "target_wpm": 160,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Your {Platform} Plan Includes {Resource} \ud83e\udd2f",
-    "When {Entity} Ships Your Roadmap: {Number} Lessons",
-    "Why {Tech} Makes {Event} Inevitable"
+    "Why Trump's Coal Rescue is Failing the AI Era",
+    "CYBER KNIGHT AI: The Fatal Flaw in Propping Up Coal",
+    "Can Coal Survive the Algorithmic Future? Inside Trump's Failed Bet"
   ],
   "power_words": [
-    "Includes",
-    "Credits",
     "Inevitable",
-    "Security",
-    "Roadmap",
-    "Warning"
+    "Crash",
+    "Exposed",
+    "Obsolete",
+    "Trap",
+    "Failure",
+    "Grid"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Neon accent text against a dark mode IDE or high-contrast warning backdrop",
-    "focal_subject": "Surprised developer reacting to high-value resource dashboard or warning alert"
+    "contrast_rule": "Neon cyber red and green HUD overlays contrasting against dark, archaic coal mine imagery",
+    "focal_subject": "CYBER KNIGHT AI avatar holding a glowing red error sign over a collapsing coal turbine"
   },
   "retention_triggers": [
-    "Open loop regarding upcoming policy or chip export bottlenecks",
-    "Rapid text-on-screen highlighting free compute allocations",
-    "Sudden shift from consumer AI benefits to enterprise risks"
+    "Retro game UI asset transitions every 6 seconds",
+    "Glitch sound effects emphasizing political and economic contradictions",
+    "Live ticker elements counting down grid failures"
   ],
   "high_demand_subtopics": [
-    "Cloud GPU credits",
-    "AI developer roadmaps",
-    "Hardware security holes",
-    "Geopolitical chip export impacts"
+    "Energy grid constraints on AI data centers",
+    "Political fossil fuel subsidies vs clean tech acceleration",
+    "Economic realities of dying legacy industries"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
