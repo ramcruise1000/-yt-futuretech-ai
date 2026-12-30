@@ -1,62 +1,56 @@
 {
-  "acquired_at_utc": "2026-12-30T18:53:09.211953+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-30T20:29:31.655316+00:00",
+  "workflow_name": "pipeline.py",
+  "niche_focus": "AIs gift to workers in 2027 could be more security holes to patch | Diffusion Models & Generative AI Image Synthesis Step-by-Step",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "speedy",
-    "KEPLER AI",
-    "Bebar Bilim",
-    "Huawei Mobile Indonesia",
-    "Stella Widjaja"
+    "Amanda Silberling",
+    "Connie Loizos",
+    "Zack Whittaker",
+    "Kate Park"
   ],
-  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
+  "hook_formula": "Expose an immediate enterprise danger or hidden paradox in current AI adoption within the first 3 seconds.",
   "narrative_arc": [
-    "1. Immediate Tension Hook (0-5s)",
-    "2. Real-World Problem or Stakes",
-    "3. Core Mechanism / Breakthrough Discovery",
-    "4. Visual Metaphor & Step-by-Step Breakdown",
-    "5. Practical Limit / Honest Caveat",
-    "6. Memorable Takeaway + CTA"
+    "Present the seductive promise of the new AI tool or automated workplace capability.",
+    "Uncover the hidden vulnerability, security flaw, or patch requirement using insider perspectives.",
+    "Demonstrate a technical step-by-step breakdown using diffusion and generative synthesis models.",
+    "Conclude with a high-stakes actionable security framework for workers and engineers."
   ],
   "pacing_profile": {
-    "target_wpm": 150,
-    "scene_duration_sec": 18,
-    "pattern_interrupt_every_sec": 8,
-    "observed_avg_competitor_duration_sec": 487
+    "target_wpm": 155,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why [Mechanism] Changes [Outcome] (Without Hype)",
-    "How [AI Concept] Actually Works Under the Hood",
-    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
+    "Why [AI Tool] is secretly a massive security nightmare for 2027",
+    "The hidden flaw in generative AI integration nobody is talking about",
+    "Step-by-Step: Securing your workflow against automated AI image synthesis risks"
   ],
   "power_words": [
-    "agent",
-    "tablet",
-    "huawei",
-    "matepad",
-    "air",
-    "dengan"
+    "Security",
+    "Vulnerability",
+    "Secretly",
+    "Exposed",
+    "Patch",
+    "Diffusion",
+    "Trap",
+    "Warning"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
-    "focal_subject": "Expressive character + visual metaphor icon"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High-contrast neon red warning overlays against dark corporate UI backgrounds",
+    "focal_subject": "Split screen showing a glowing generative AI interface on one side and a red alert security terminal on the other"
   },
   "retention_triggers": [
-    "Open a curiosity loop in scene 1 and resolve it in scene 4",
-    "Show animated information flow or state transition every scene",
-    "Highlight active spoken keywords for mobile/desktop readability"
+    "Tease an unpatched exploit halfway through the video",
+    "Use rapid zooming on technical code or diffusion parameters to sustain visual curiosity",
+    "Deliver a shocking insider quote or industry secret just before the midpoint"
   ],
   "high_demand_subtopics": [
-    "agent",
-    "tablet",
-    "huawei",
-    "matepad",
-    "air",
-    "dengan",
-    "agents",
-    "first"
+    "Generative AI image synthesis vulnerabilities",
+    "Enterprise workplace security holes",
+    "Diffusion model patch management",
+    "AI productivity vs cybersecurity trade-offs"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
