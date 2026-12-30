@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-30T21:43:37.386508+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "How Does AI Actually Finish Your Sentences? \ud83c\udf55\ud83e\udd16 #machinelearning #tokenization #howitworks",
+  "acquired_at_utc": "2026-12-30T23:04:07.935236+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "Customers paid the price for smart gadget companies\u2019 growing pains in 2026",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Amanda Silberling",
@@ -9,47 +9,53 @@
     "Zack Whittaker",
     "Kate Park"
   ],
-  "hook_formula": "Start with an immediate, high-friction tech annoyance or massive future financial contradiction within the first 3 seconds, followed by the definitive reason why viewers must care right now.",
+  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
   "narrative_arc": [
-    "Present a relatable, high-friction daily tech frustration or massive industry hidden truth as the opening hook",
-    "Expose the underlying technical mechanism or corporate secret driving the issue using ultra-clear analogies",
-    "Deliver the high-stakes future impact or immediate workaround actionable insight"
+    "1. Immediate Tension Hook (0-5s)",
+    "2. Real-World Problem or Stakes",
+    "3. Core Mechanism / Breakthrough Discovery",
+    "4. Visual Metaphor & Step-by-Step Breakdown",
+    "5. Practical Limit / Honest Caveat",
+    "6. Memorable Takeaway + CTA"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "target_wpm": 150,
+    "scene_duration_sec": 18,
+    "pattern_interrupt_every_sec": 8,
+    "observed_avg_competitor_duration_sec": 180
   },
   "title_patterns": [
-    "How to make [Annoying AI Feature] go away forever",
-    "What [Tech Giant] isn't telling you about their AI strategy",
-    "Why [AI Hardware/Robot] is about to change everything"
+    "Why [Mechanism] Changes [Outcome] (Without Hype)",
+    "How [AI Concept] Actually Works Under the Hood",
+    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
   ],
   "power_words": [
-    "secret",
-    "stop",
-    "hidden",
-    "truth",
-    "finally",
-    "exposed",
-    "profitable",
+    "its",
+    "get",
+    "pop-ups",
+    "google",
+    "docs",
     "away"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon green or warning red typography against a dark mode software UI or corporate tech background",
-    "focal_subject": "Expressive human reaction juxtaposed directly against an intrusive AI interface or futuristic humanoid robot"
+    "word_count_target": "2-4 bold words",
+    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
+    "focal_subject": "Expressive character + visual metaphor icon"
   },
   "retention_triggers": [
-    "Mid-video reveal of private industry documents or hidden settings",
-    "Rapid visual transitions demonstrating code or token prediction mechanics",
-    "Direct call-outs addressing viewer frustrations with modern software defaults"
+    "Open a curiosity loop in scene 1 and resolve it in scene 4",
+    "Show animated information flow or state transition every scene",
+    "Highlight active spoken keywords for mobile/desktop readability"
   ],
   "high_demand_subtopics": [
-    "AI tokenization and sentence completion mechanics",
-    "Disabling intrusive software AI features",
-    "Corporate AI strategy vs internal reality",
-    "Humanoid robotics commercial profitability"
+    "its",
+    "get",
+    "pop-ups",
+    "google",
+    "docs",
+    "away",
+    "meta",
+    "has"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
