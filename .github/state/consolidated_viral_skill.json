@@ -1,56 +1,57 @@
 {
-  "acquired_at_utc": "2026-12-30T04:13:08.655047+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-30T09:42:02.720704+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Hackers Target Google Gemini, Claude Privacy Row &amp; China&#39;s NVIDIA   AI Vidya Dec 30 2026 | EP 08",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "KEPLER AI",
-    "Bebar Bilim",
-    "Huawei Mobile Indonesia",
-    "CNN",
-    "Eigi and AI"
+    "Connie Loizos",
+    "Zack Whittaker",
+    "Kate Park",
+    "Marina Temkin"
   ],
-  "hook_formula": "Start with a direct, high-stakes question or shocking security revelation directly addressing the viewer's immediate digital vulnerability.",
+  "hook_formula": "Expose a high-stakes contradiction between public corporate narrative and private insider reality within the first 5 seconds.",
   "narrative_arc": [
-    "Expose the breach incident involving Google's Gemini models immediately.",
-    "Unpack how the breach happened and the scale of the stolen code.",
-    "Analyze the broader security implications for the AI industry.",
-    "Provide a high-urgency call to action on tracking data safety."
+    "Present a shocking private quote or investigative scoop that contradicts public tech messaging",
+    "Break down the technical or market implications of the internal reality",
+    "Highlight massive financial stakes, pivot strategies, or hardware bottlenecks",
+    "Deliver a forward-looking conclusion on how this impacts the broader AI ecosystem"
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 160,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Google Just Confirmed: Gemini AI Code Stolen in Major Breach",
-    "They Stole Google\u2019s Gemini: Inside the Massive AI Data Heist",
-    "Wait\u2014Someone Stole Google's Core AI Models?"
+    "The Dark Reality Behind [Tech Giant]'s AI Strategy",
+    "Inside [Company]'s Secret Pivot to [Technology]",
+    "Why [Leader] Admits [Technology] Will Change Everything",
+    "The Untold Story of [Company]'s Biggest AI Bets"
   ],
   "power_words": [
-    "Stolen",
-    "Breach",
-    "Exposed",
     "Secret",
-    "Hacked",
-    "Warning",
-    "Vulnerable"
+    "Exposed",
+    "Private",
+    "Dark Reality",
+    "Inside",
+    "Untold",
+    "Profitable",
+    "Scandals"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon red and electric blue against a dark, glitching terminal background",
-    "focal_subject": "Animated presenter looking shocked next to a cracked Google Gemini logo with warning text"
+    "contrast_rule": "High-contrast split screen showing corporate PR smiling on one side and stark investigative data or hardware on the other.",
+    "focal_subject": "Expressive tech leader or high-end hardware with a dramatic red warning highlight."
   },
   "retention_triggers": [
-    "Mid-roll visual code-stream breakdowns",
-    "Sudden zoom-ins on leaked document highlights",
-    "Direct rhetorical questions targeting viewer data security"
+    "Dropping internal document references early in the script",
+    "Teasing a massive financial valuation or profitability pivot halfway through",
+    "Rapid visual zooms on confidential memos, leaked quotes, or architectural schematics"
   ],
   "high_demand_subtopics": [
-    "Google Gemini data breach",
-    "AI model code security",
-    "Hacker attacks on big tech",
-    "Future of LLM intellectual property protection"
+    "AI Security & Model Vulnerabilities",
+    "Data Privacy & Regulatory Crackdowns",
+    "Semiconductor Supply Chains & NVIDIA Dominance",
+    "Humanoid Robotics Commercialization"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
