@@ -1,0 +1,74 @@
+{
+  "updated_videos": {
+    "yomvwjJqDjM": {
+      "title": "Multi-Head Latent Attention: What Changed, Who Benefits, What to Ignore | FutureTech AI Pulse",
+      "hook": "WHY SWITCH",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2026-12-30T18:01:18.618363+00:00"
+    },
+    "5CFUpEpLvn8": {
+      "title": "Meta Claims AI Is Thriving, But Private Leaks Reveal An Entirely Different Reality",
+      "hook": "META LIES",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-30T18:01:23.813019+00:00"
+    },
+    "uF9owKHFYLY": {
+      "title": "CYBER KNIGHT EXPLAINS: How AI Learns to Park (5,107 Cars Hit)",
+      "hook": "AI CARS CRASH",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2026-12-30T18:01:27.000320+00:00"
+    },
+    "sZA6I9gLRF0": {
+      "title": "They Stole Google's Gemini: Inside the Massive AI Data Heist",
+      "hook": "GEMINI STOLEN",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-30T18:01:30.231491+00:00"
+    },
+    "b0kvqDrgmi0": {
+      "title": "Why Anthropic Is Silently Collecting Your Data | The Dark Reality Behind Claude's Data Collection",
+      "hook": "CLAUDE WATCHES",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-30T18:01:37.284939+00:00"
+    },
+    "I4qGHAp8L14": {
+      "title": "Block Builder Explains Eggs survive 13-meter drop thanks to sponge soaked: How AI Works! #AINews",
+      "hook": "EGG DROP AI TRICK",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2026-12-30T18:01:41.870000+00:00"
+    },
+    "zO2ksFKMNFo": {
+      "title": "AI EXPLAINED: Understanding Agentic AI & Autonomous Decision Loops (3-Min Masterclass) | FutureTech",
+      "hook": "AGENTIC AI",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2026-12-30T18:01:48.988498+00:00"
+    },
+    "9kTvjaZ-9vk": {
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering | FutureTech Pulse",
+      "hook": "AI HACKS EXPOSED",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-30T18:01:53.477187+00:00"
+    },
+    "aAxTzOz9C8w": {
+      "title": "Why Anthropic Changed Its Rules Right Before the Claude Opus 4 Launch | FutureTech AI Pulse",
+      "hook": "THIS CHANGES AI FAST",
+      "palette": "cyber_cyan",
+      "focal_type": "versus_split",
+      "updated_at": "2026-12-30T18:03:32.537045+00:00"
+    },
+    "iu0mOSXLeyU": {
+      "title": "Context Engineering Explained: Better AI Outputs | FutureTech AI Pulse",
+      "hook": "STOP PROMPTING",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2026-12-30T18:03:37.768959+00:00"
+    }
+  }
+}
