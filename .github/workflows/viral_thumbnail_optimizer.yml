@@ -1,0 +1,95 @@
+name: 🎨 Viral Thumbnail Skill Learner & Auto-Updater
+
+on:
+  workflow_dispatch:
+    inputs:
+      backfill_existing:
+        description: "Scan ALL existing channel videos (true = backfill, false = latest 30)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      dry_run:
+        description: "Learn skill and render preview thumbnails without uploading to YouTube"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      include_shorts:
+        description: "Also attempt custom thumbnail updates on Shorts (default false = 16:9 videos)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+  schedule:
+    # Runs twice daily at 10:30 UTC and 22:30 UTC (after upload workflows finish)
+    - cron: '30 10,22 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-thumbnails:
+    name: Learn Viral Thumbnail Skill & Update New Videos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install System & Python Dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install pillow numpy requests google-genai groq google-api-python-client google-auth-oauthlib google-auth-httplib2
+
+      - name: Cache Viral Skill & Thumbnail State
+        uses: actions/cache@v4
+        with:
+          path: .github/state
+          key: viral-thumb-skill-${{ github.run_id }}
+          restore-keys: |
+            viral-thumb-skill-
+            viral-skill-
+
+      - name: Learn Viral Thumbnail Skill & Update New Videos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YT_CLIENT_SECRETS_JSON: ${{ secrets.YT_CLIENT_SECRETS_JSON }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          BACKFILL_EXISTING: ${{ inputs.backfill_existing || 'false' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          INCLUDE_SHORTS: ${{ inputs.include_shorts || 'false' }}
+          MAX_THUMBNAIL_UPDATES: "10"
+        run: python viral_thumbnail_optimizer.py
+
+      - name: Commit Viral Thumbnail Skill & History
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p .github/state
+          git add -f .github/state/viral_thumbnail_skill.json .github/state/thumbnail_sync_history.json .github/state/consolidated_viral_skill.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(thumbnails): update viral thumbnail skill & sync history [skip ci]"
+            git pull --rebase --autostash || true
+            git push || true
+          fi
