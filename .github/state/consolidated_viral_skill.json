@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-30T09:42:02.720704+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Hackers Target Google Gemini, Claude Privacy Row &amp; China&#39;s NVIDIA   AI Vidya Dec 30 2026 | EP 08",
+  "acquired_at_utc": "2026-12-30T11:27:45.468653+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "How does AI learn to park? (5,107 cars hit)",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
@@ -9,49 +9,53 @@
     "Kate Park",
     "Marina Temkin"
   ],
-  "hook_formula": "Expose a high-stakes contradiction between public corporate narrative and private insider reality within the first 5 seconds.",
+  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
   "narrative_arc": [
-    "Present a shocking private quote or investigative scoop that contradicts public tech messaging",
-    "Break down the technical or market implications of the internal reality",
-    "Highlight massive financial stakes, pivot strategies, or hardware bottlenecks",
-    "Deliver a forward-looking conclusion on how this impacts the broader AI ecosystem"
+    "1. Immediate Tension Hook (0-5s)",
+    "2. Real-World Problem or Stakes",
+    "3. Core Mechanism / Breakthrough Discovery",
+    "4. Visual Metaphor & Step-by-Step Breakdown",
+    "5. Practical Limit / Honest Caveat",
+    "6. Memorable Takeaway + CTA"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "target_wpm": 150,
+    "scene_duration_sec": 18,
+    "pattern_interrupt_every_sec": 8,
+    "observed_avg_competitor_duration_sec": 180
   },
   "title_patterns": [
-    "The Dark Reality Behind [Tech Giant]'s AI Strategy",
-    "Inside [Company]'s Secret Pivot to [Technology]",
-    "Why [Leader] Admits [Technology] Will Change Everything",
-    "The Untold Story of [Company]'s Biggest AI Bets"
+    "Why [Mechanism] Changes [Outcome] (Without Hype)",
+    "How [AI Concept] Actually Works Under the Hood",
+    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
   ],
   "power_words": [
-    "Secret",
-    "Exposed",
-    "Private",
-    "Dark Reality",
-    "Inside",
-    "Untold",
-    "Profitable",
-    "Scandals"
+    "its",
+    "robots",
+    "meta",
+    "has",
+    "been",
+    "selling"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast split screen showing corporate PR smiling on one side and stark investigative data or hardware on the other.",
-    "focal_subject": "Expressive tech leader or high-end hardware with a dramatic red warning highlight."
+    "word_count_target": "2-4 bold words",
+    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
+    "focal_subject": "Expressive character + visual metaphor icon"
   },
   "retention_triggers": [
-    "Dropping internal document references early in the script",
-    "Teasing a massive financial valuation or profitability pivot halfway through",
-    "Rapid visual zooms on confidential memos, leaked quotes, or architectural schematics"
+    "Open a curiosity loop in scene 1 and resolve it in scene 4",
+    "Show animated information flow or state transition every scene",
+    "Highlight active spoken keywords for mobile/desktop readability"
   ],
   "high_demand_subtopics": [
-    "AI Security & Model Vulnerabilities",
-    "Data Privacy & Regulatory Crackdowns",
-    "Semiconductor Supply Chains & NVIDIA Dominance",
-    "Humanoid Robotics Commercialization"
+    "its",
+    "robots",
+    "meta",
+    "has",
+    "been",
+    "selling",
+    "sunny",
+    "story"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
