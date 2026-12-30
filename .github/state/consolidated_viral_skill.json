@@ -1,55 +1,56 @@
 {
-  "acquired_at_utc": "2026-12-29T22:56:15.131481+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Claude Desktop Silently Collected Data on Users&#39; Computers",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2026-12-30T04:13:08.655047+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Kate Park",
-    "Marina Temkin",
-    "Rebecca Bellan",
-    "Connie Loizos"
+    "KEPLER AI",
+    "Bebar Bilim",
+    "Huawei Mobile Indonesia",
+    "CNN",
+    "Eigi and AI"
   ],
-  "hook_formula": "Expose an alarming, hidden tech development in the first 3 seconds followed by why it impacts the viewer's personal data or security immediately.",
+  "hook_formula": "Start with a direct, high-stakes question or shocking security revelation directly addressing the viewer's immediate digital vulnerability.",
   "narrative_arc": [
-    "Shocking discovery or hidden background collection hook",
-    "Evidence presentation with technical proof and logs",
-    "Broader industry implications and risk assessment",
-    "Actionable defense or conclusion for the viewer"
+    "Expose the breach incident involving Google's Gemini models immediately.",
+    "Unpack how the breach happened and the scale of the stolen code.",
+    "Analyze the broader security implications for the AI industry.",
+    "Provide a high-urgency call to action on tracking data safety."
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 165,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Why [Company] Is Silently Collecting Your Data",
-    "The Dark Reality Behind [AI Tool]'s Data Collection",
-    "What [Company] Isn't Telling You About Your Privacy"
+    "Google Just Confirmed: Gemini AI Code Stolen in Major Breach",
+    "They Stole Google\u2019s Gemini: Inside the Massive AI Data Heist",
+    "Wait\u2014Someone Stole Google's Core AI Models?"
   ],
   "power_words": [
-    "Silently",
+    "Stolen",
+    "Breach",
     "Exposed",
-    "Collected",
-    "Danger",
-    "Hidden",
     "Secret",
-    "Trap"
+    "Hacked",
+    "Warning",
+    "Vulnerable"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast bright red or neon green text against a dark dark-mode IDE or warning interface background",
-    "focal_subject": "Exaggerated tech logo, code logs highlighted in red, or warning shield icon"
+    "contrast_rule": "High-contrast neon red and electric blue against a dark, glitching terminal background",
+    "focal_subject": "Animated presenter looking shocked next to a cracked Google Gemini logo with warning text"
   },
   "retention_triggers": [
-    "Uncovering hidden files live on screen",
-    "Revealing official policy loopholes",
-    "Step-by-step breakdown of the data trail"
+    "Mid-roll visual code-stream breakdowns",
+    "Sudden zoom-ins on leaked document highlights",
+    "Direct rhetorical questions targeting viewer data security"
   ],
   "high_demand_subtopics": [
-    "AI data privacy breaches",
-    "Desktop app surveillance risks",
-    "Local file scanning by AI models",
-    "Securing your computer from AI software"
+    "Google Gemini data breach",
+    "AI model code security",
+    "Hacker attacks on big tech",
+    "Future of LLM intellectual property protection"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }

@@ -2,32 +2,38 @@
   "hashes": [
     "077063725ba8ffbe739c66b0f78c5b3b",
     "ce3a3815ef859b1c22bfa17d36cf0112",
-    "ca06f040acf9cc0c8021c08038d651e9"
+    "ca06f040acf9cc0c8021c08038d651e9",
+    "24213d2ff4e8f99bcff708aebd13a27f"
   ],
   "fingerprints": [
     "5afbccd5b79770ed",
     "eedaf9c3395de085",
-    "f77b7a971c25f9fe"
+    "f77b7a971c25f9fe",
+    "9af720ed0b02eff5"
   ],
   "titles": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
     "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-    "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East"
+    "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
+    "Google says hacker stole code of two Gemini AI models in data breach - Reuters"
   ],
   "concepts": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
     "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-    "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East"
+    "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
+    "Google says hacker stole code of two Gemini AI models in data breach - Reuters"
   ],
   "analogies": [
     "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race.",
     "Deploying a single Qwen4 LoRA harness adapter for multi-tier reasoning is like fitting a universal master key that instantly unlocks every secure level of an intelligent coding fortress.",
-    "Adjusting safety guardrails right before a massive AI flagship launch is like trimming the parachutes down to save precious seconds right before hurtling down a supersonic speed run."
+    "Adjusting safety guardrails right before a massive AI flagship launch is like trimming the parachutes down to save precious seconds right before hurtling down a supersonic speed run.",
+    "Extracting the proprietary underlying code of a major foundation AI model from a secure digital vault is like unauthorized blueprint theft of a complex orbital rocket engine."
   ],
   "styles": [
     "Mystery Investigation",
     "Myth-Buster Quest",
-    "Time-Traveler's Guide"
+    "Time-Traveler's Guide",
+    "Future Simulation"
   ],
   "entries": [
     {
@@ -56,6 +62,15 @@
       "topic_fingerprint": "f77b7a971c25f9fe",
       "long_youtube_id": "aAxTzOz9C8w",
       "short_youtube_id": "JBlaSXKpOxE"
+    },
+    {
+      "timestamp": "2026-12-30T04:17:55.121783+00:00",
+      "topic": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+      "concept": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+      "selected_style": "Future Simulation",
+      "topic_fingerprint": "9af720ed0b02eff5",
+      "long_youtube_id": "sZA6I9gLRF0",
+      "short_youtube_id": "dt5kVUCIYbw"
     }
   ]
 }
