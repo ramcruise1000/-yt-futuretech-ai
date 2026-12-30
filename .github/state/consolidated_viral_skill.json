@@ -1,54 +1,61 @@
 {
-  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+  "acquired_at_utc": "2026-12-30T16:23:20.614347+00:00",
+  "workflow_name": "generate_daily_video.py",
+  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
+    "Amanda Silberling",
     "Connie Loizos",
     "Zack Whittaker",
-    "Kate Park",
-    "Marina Temkin"
+    "Kate Park"
   ],
-  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
+  "hook_formula": "Open in the first 3 seconds with a concrete tension, surprising contrast, or specific capability shift\u2014never a generic greeting.",
   "narrative_arc": [
-    "Expose the mainstream narrative or optimistic tech PR claim",
-    "Introduce the insider leak, private memo, or conflicting data point",
-    "Break down the broader implications for the tech industry and competitors",
-    "Deliver a forward-looking conclusion on what this means for the future of AI"
+    "1. Immediate Tension Hook (0-5s)",
+    "2. Real-World Problem or Stakes",
+    "3. Core Mechanism / Breakthrough Discovery",
+    "4. Visual Metaphor & Step-by-Step Breakdown",
+    "5. Practical Limit / Honest Caveat",
+    "6. Memorable Takeaway + CTA"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 150,
+    "scene_duration_sec": 18,
+    "pattern_interrupt_every_sec": 8,
+    "observed_avg_competitor_duration_sec": 180
   },
   "title_patterns": [
-    "Company X claims [Positive Thing], but private data shows [Contradiction]",
-    "Inside the biggest scoops and bets of [Year]",
-    "Why [Executive] believes [Surprising Prediction] will outpace core business"
+    "Why [Mechanism] Changes [Outcome] (Without Hype)",
+    "How [AI Concept] Actually Works Under the Hood",
+    "[Entity] Just Solved [Specific Bottleneck] \u2014 Here Is How"
   ],
   "power_words": [
-    "Private",
-    "Painted",
-    "Picture",
-    "Scoops",
-    "Profitable",
-    "Bets",
-    "Exposed"
+    "its",
+    "get",
+    "pop-ups",
+    "google",
+    "docs",
+    "away"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast split screen showing public PR imagery on one side and a stark, dark data visualization or private document on the other",
-    "focal_subject": "Expressive tech executive portrait paired with a controversial headline snippet"
+    "word_count_target": "2-4 bold words",
+    "contrast_rule": "High-contrast yellow/white text with dark outline over single clear focal character/visual",
+    "focal_subject": "Expressive character + visual metaphor icon"
   },
   "retention_triggers": [
-    "Tease the specific private quote or insider detail early in the intro",
-    "Use rapid text highlights and document close-ups to maintain visual engagement",
-    "Incorporate audio drops during key analytical transitions"
+    "Open a curiosity loop in scene 1 and resolve it in scene 4",
+    "Show animated information flow or state transition every scene",
+    "Highlight active spoken keywords for mobile/desktop readability"
   ],
   "high_demand_subtopics": [
-    "AI insider leaks and executive contradictions",
-    "Venture capital and big tech strategic startup bets",
-    "Humanoid robotics commercial viability vs traditional hardware"
+    "its",
+    "get",
+    "pop-ups",
+    "google",
+    "docs",
+    "away",
+    "meta",
+    "has"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
