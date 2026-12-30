@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-30T20:51:05.078017+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Will Everyone Switch from Claude to Nvidia?",
+  "acquired_at_utc": "2026-12-30T21:43:37.386508+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "How Does AI Actually Finish Your Sentences? \ud83c\udf55\ud83e\udd16 #machinelearning #tokenization #howitworks",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Amanda Silberling",
@@ -9,12 +9,11 @@
     "Zack Whittaker",
     "Kate Park"
   ],
-  "hook_formula": "Confront the viewer with an industry-shifting contradiction or urgent platform migration threat within the first 3 seconds.",
+  "hook_formula": "Start with an immediate, high-friction tech annoyance or massive future financial contradiction within the first 3 seconds, followed by the definitive reason why viewers must care right now.",
   "narrative_arc": [
-    "Expose a hidden discrepancy between public AI hype and private industry reality",
-    "Analyze the direct competitive impact on dominant market players (e.g., Claude vs Nvidia)",
-    "Deliver exclusive insider revelations or investigative depth",
-    "Conclude with a high-stakes prediction on who wins the infrastructure shift"
+    "Present a relatable, high-friction daily tech frustration or massive industry hidden truth as the opening hook",
+    "Expose the underlying technical mechanism or corporate secret driving the issue using ultra-clear analogies",
+    "Deliver the high-stakes future impact or immediate workaround actionable insight"
   ],
   "pacing_profile": {
     "target_wpm": 160,
@@ -22,34 +21,35 @@
     "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Will Everyone Switch from {Entity} to {Entity}?",
-    "The Truth About {Entity}'s Secret AI Strategy",
-    "Why {Entity} CEO Just Warned Everyone About AI"
+    "How to make [Annoying AI Feature] go away forever",
+    "What [Tech Giant] isn't telling you about their AI strategy",
+    "Why [AI Hardware/Robot] is about to change everything"
   ],
   "power_words": [
-    "Secret",
-    "Switch",
-    "Exposed",
-    "Private",
-    "Profit",
-    "Reality",
-    "Shift"
+    "secret",
+    "stop",
+    "hidden",
+    "truth",
+    "finally",
+    "exposed",
+    "profitable",
+    "away"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast split screen showing corporate contrast or head-to-head tech logos against a dark cinematic background",
-    "focal_subject": "Expressive tech executive portrait or competing hardware/software ecosystem logos"
+    "contrast_rule": "High contrast neon green or warning red typography against a dark mode software UI or corporate tech background",
+    "focal_subject": "Expressive human reaction juxtaposed directly against an intrusive AI interface or futuristic humanoid robot"
   },
   "retention_triggers": [
-    "Teasing a private admission or internal leak early in the intro",
-    "Rapid visual transitions between software interfaces and hardware infrastructure",
-    "Data-backed comparisons challenging conventional tech wisdom"
+    "Mid-video reveal of private industry documents or hidden settings",
+    "Rapid visual transitions demonstrating code or token prediction mechanics",
+    "Direct call-outs addressing viewer frustrations with modern software defaults"
   ],
   "high_demand_subtopics": [
-    "Enterprise AI migration bottlenecks",
-    "Hardware vs. Software AI monetization",
-    "Insider tech scoops and investigative reveals",
-    "Humanoid robotics and compute profitability"
+    "AI tokenization and sentence completion mechanics",
+    "Disabling intrusive software AI features",
+    "Corporate AI strategy vs internal reality",
+    "Humanoid robotics commercial profitability"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
