@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-30T20:29:31.655316+00:00",
-  "workflow_name": "pipeline.py",
-  "niche_focus": "AIs gift to workers in 2027 could be more security holes to patch | Diffusion Models & Generative AI Image Synthesis Step-by-Step",
+  "acquired_at_utc": "2026-12-30T20:51:05.078017+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Will Everyone Switch from Claude to Nvidia?",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Amanda Silberling",
@@ -9,48 +9,47 @@
     "Zack Whittaker",
     "Kate Park"
   ],
-  "hook_formula": "Expose an immediate enterprise danger or hidden paradox in current AI adoption within the first 3 seconds.",
+  "hook_formula": "Confront the viewer with an industry-shifting contradiction or urgent platform migration threat within the first 3 seconds.",
   "narrative_arc": [
-    "Present the seductive promise of the new AI tool or automated workplace capability.",
-    "Uncover the hidden vulnerability, security flaw, or patch requirement using insider perspectives.",
-    "Demonstrate a technical step-by-step breakdown using diffusion and generative synthesis models.",
-    "Conclude with a high-stakes actionable security framework for workers and engineers."
+    "Expose a hidden discrepancy between public AI hype and private industry reality",
+    "Analyze the direct competitive impact on dominant market players (e.g., Claude vs Nvidia)",
+    "Deliver exclusive insider revelations or investigative depth",
+    "Conclude with a high-stakes prediction on who wins the infrastructure shift"
   ],
   "pacing_profile": {
-    "target_wpm": 155,
+    "target_wpm": 160,
     "scene_duration_sec": 10,
     "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why [AI Tool] is secretly a massive security nightmare for 2027",
-    "The hidden flaw in generative AI integration nobody is talking about",
-    "Step-by-Step: Securing your workflow against automated AI image synthesis risks"
+    "Will Everyone Switch from {Entity} to {Entity}?",
+    "The Truth About {Entity}'s Secret AI Strategy",
+    "Why {Entity} CEO Just Warned Everyone About AI"
   ],
   "power_words": [
-    "Security",
-    "Vulnerability",
-    "Secretly",
+    "Secret",
+    "Switch",
     "Exposed",
-    "Patch",
-    "Diffusion",
-    "Trap",
-    "Warning"
+    "Private",
+    "Profit",
+    "Reality",
+    "Shift"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon red warning overlays against dark corporate UI backgrounds",
-    "focal_subject": "Split screen showing a glowing generative AI interface on one side and a red alert security terminal on the other"
+    "contrast_rule": "High-contrast split screen showing corporate contrast or head-to-head tech logos against a dark cinematic background",
+    "focal_subject": "Expressive tech executive portrait or competing hardware/software ecosystem logos"
   },
   "retention_triggers": [
-    "Tease an unpatched exploit halfway through the video",
-    "Use rapid zooming on technical code or diffusion parameters to sustain visual curiosity",
-    "Deliver a shocking insider quote or industry secret just before the midpoint"
+    "Teasing a private admission or internal leak early in the intro",
+    "Rapid visual transitions between software interfaces and hardware infrastructure",
+    "Data-backed comparisons challenging conventional tech wisdom"
   ],
   "high_demand_subtopics": [
-    "Generative AI image synthesis vulnerabilities",
-    "Enterprise workplace security holes",
-    "Diffusion model patch management",
-    "AI productivity vs cybersecurity trade-offs"
+    "Enterprise AI migration bottlenecks",
+    "Hardware vs. Software AI monetization",
+    "Insider tech scoops and investigative reveals",
+    "Humanoid robotics and compute profitability"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
