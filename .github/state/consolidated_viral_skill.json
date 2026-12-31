@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-31T11:44:15.005479+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "This AI Forgot Its Home Track While Learning a New One",
+  "acquired_at_utc": "2026-12-31T13:37:42.377257+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "The Trump Administration doesn't have a science policy; it has four",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Amanda Silberling",
@@ -9,47 +9,49 @@
     "Zack Whittaker",
     "Kate Park"
   ],
-  "hook_formula": "The AI model learned a new trick, but completely forgot its original home track, leading to a catastrophic and hilarious system failure.",
+  "hook_formula": "Expose the hidden contradiction between public corporate narrative and private reality regarding AI policy and deployment.",
   "narrative_arc": [
-    "Introduction of the high-performing AI training routine and the baseline track assignment.",
-    "The unexpected pivot where the AI acquires a new, competing task and unlearns its core programming.",
-    "Live gameplay-style demonstration of the glitchy presenter character navigating the wrong environment.",
-    "Breakdown of why neural network interference causes catastrophic forgetting in autonomous systems.",
-    "Actionable takeaway and humorous sign-off on keeping AI focused on its primary lane."
+    "Introduce the fragmented approach to science and tech policy within the administration as four distinct pillars.",
+    "Contrast official optimistic talking points with the underlying, unvarnished policy realities.",
+    "Deliver exclusive or investigative insights breaking down how these four policies impact the broader tech landscape.",
+    "Conclude with the ultimate stakes for AI innovation and governance under this fragmented framework."
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 155,
     "scene_duration_sec": 10,
     "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why This AI Forgot Its Entire Home Track",
-    "Teaching an AI a New Trick Broke Its Brain",
-    "The Day the Artificial Intelligence Lost Its Map"
+    "The Trump Administration doesn't have a science policy; it has four",
+    "Inside the Administration's Divided AI and Science Strategy",
+    "What They Say vs. What They Do: The Four AI Policies Fracturing Washington"
   ],
   "power_words": [
-    "Forgot",
-    "Home Track",
-    "Glitch",
-    "Meltdown",
-    "Trapped",
-    "Rewired"
+    "Exposed",
+    "Hidden",
+    "Secret",
+    "Divided",
+    "Policy",
+    "Reality",
+    "Future",
+    "Blueprint"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Neon vs dark cyber aesthetic with glowing error indicators",
-    "focal_subject": "Confused AI avatar standing between two conflicting racing tracks"
+    "contrast_rule": "High contrast split screen showing official Washington imagery versus raw, unpolished technological chaos.",
+    "focal_subject": "A split portrait representing divided government leadership over glowing futuristic AI data streams."
   },
   "retention_triggers": [
-    "Mid-sentence visual glitches",
-    "Sudden shift in audio background tracks",
-    "On-screen countdown timers for system crashes"
+    "Teasing the four specific policy divisions early in the introduction",
+    "Revealing insider investigative scoops and private contradictions",
+    "Rapid visual transitions matching political shifts with tech disruption"
   ],
   "high_demand_subtopics": [
-    "Catastrophic forgetting in neural networks",
-    "Multi-task AI interference",
-    "Autonomous agent navigation errors",
-    "Machine learning memory overwrite"
+    "AI governance",
+    "Federal science policy",
+    "Tech regulation",
+    "Autonomous systems",
+    "Corporate AI strategy"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
