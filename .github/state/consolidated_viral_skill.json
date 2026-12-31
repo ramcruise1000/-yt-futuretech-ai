@@ -1,57 +1,60 @@
 {
-  "acquired_at_utc": "2026-12-31T16:38:14.802360+00:00",
-  "workflow_name": "generate_daily_video.py",
-  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
+  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
   "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Amanda Silberling",
     "Connie Loizos",
     "Zack Whittaker",
-    "Kate Park"
+    "Kate Park",
+    "Marina Temkin"
   ],
-  "hook_formula": "Address an immediate pain point, industry contradiction, or disruptive insider metric within the first 3 seconds.",
+  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
   "narrative_arc": [
-    "Hook with an urgent problem or disruptive industry claim",
-    "Expose the hidden reality or technical bottleneck behind the headline",
-    "Provide a deep architectural or strategic breakdown",
-    "Conclude with actionable engineering takeaways and future implications"
+    "Expose the mainstream narrative or optimistic tech PR claim",
+    "Introduce the insider leak, private memo, or conflicting data point",
+    "Break down the broader implications for the tech industry and competitors",
+    "Deliver a forward-looking conclusion on what this means for the future of AI"
   ],
   "pacing_profile": {
     "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "scene_duration_sec": 8,
+    "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "How to fix/stop [Annoying AI Feature] immediately",
-    "What Big Tech isn't telling you about [AI Trend/Model]",
-    "Why [Industry Leader] says [Disruptive AI Claim] will change everything",
-    "The truth behind [High-Profile AI Scoop/Leak]"
+    "Company X claims [Positive Thing], but private data shows [Contradiction]",
+    "Inside the biggest scoops and bets of [Year]",
+    "Why [Executive] believes [Surprising Prediction] will outpace core business"
   ],
   "power_words": [
-    "secret",
-    "private",
-    "hidden",
-    "exposed",
-    "stop",
-    "truth",
-    "profitable",
-    "disaster"
+    "Private",
+    "Painted",
+    "Picture",
+    "Scoops",
+    "Profitable",
+    "Bets",
+    "Exposed"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon accent colors against a dark IDE or clean minimalist background",
-    "focal_subject": "Expressed frustration facial expression or split view showing public claim vs. private reality"
+    "word_count_target": "2-4 bold words",
+    "recommended_palette": "cyber_cyan",
+    "hook_formulas": [
+      "PRIVATE LEAKS",
+      "THE REALITY",
+      "MASSIVE SHIFT",
+      "SECURITY FAIL"
+    ],
+    "contrast_rule": "High-contrast yellow/white text"
   },
   "retention_triggers": [
-    "Visual code diffs and architecture diagram reveals",
-    "Sudden audio drops highlighting critical insider quotes",
-    "Rapid-fire terminal logs demonstrating RAG latency spikes"
+    "Tease the specific private quote or insider detail early in the intro",
+    "Use rapid text highlights and document close-ups to maintain visual engagement",
+    "Incorporate audio drops during key analytical transitions"
   ],
   "high_demand_subtopics": [
-    "RAG optimization and embedding retrieval bottlenecks",
-    "Autonomous agent orchestration security",
-    "Local LLM deployment friction",
-    "Enterprise AI architecture trade-offs"
+    "AI insider leaks and executive contradictions",
+    "Venture capital and big tech strategic startup bets",
+    "Humanoid robotics commercial viability vs traditional hardware"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }

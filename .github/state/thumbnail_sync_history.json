@@ -111,6 +111,62 @@
       "palette": "cyber_cyan",
       "focal_type": "robot_warning",
       "updated_at": "2026-12-31T01:19:05.400548+00:00"
+    },
+    "qm5c4VNJ4dQ": {
+      "title": "How AI Synthetic Data Feedback Loops Shape Model Collapse | FutureTech AI Pulse",
+      "hook": "AI DATA COLLAPSE",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-31T18:01:19.441476+00:00"
+    },
+    "i6kjxLijD5c": {
+      "title": "Workflow Swap: Upgrading Manual Database Migration Scripts to AI-Assisted Pipelines | FutureTech AI",
+      "hook": "AI DB FIX",
+      "palette": "cyber_cyan",
+      "focal_type": "versus_split",
+      "updated_at": "2026-12-31T18:01:22.755508+00:00"
+    },
+    "I7A6lGVMa5Y": {
+      "title": "How Grammar-Based Decoding Fixes Broken LLM Outputs | FutureTech AI Pulse",
+      "hook": "JSON FIXED",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2026-12-31T18:01:28.306423+00:00"
+    },
+    "oeQgnvN40dA": {
+      "title": "Debugging LLM Hallucination Cascades in Production Multi-Agent Systems | FutureTech AI Pulse",
+      "hook": "AGENT ROT",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-31T18:01:34.096566+00:00"
+    },
+    "PtDhhRxJN4s": {
+      "title": "Why AI Tool-Call Validation Gateways Are Replacing Blind API Execution | FutureTech AI Pulse",
+      "hook": "BLIND HACKED",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-31T18:01:37.124970+00:00"
+    },
+    "oCSFLfpVDEk": {
+      "title": "What They Say vs. What They Do: The Four AI Policies Fracturing Washington",
+      "hook": "PUBLIC LIES",
+      "palette": "cyber_cyan",
+      "focal_type": "versus_split",
+      "updated_at": "2026-12-31T18:01:41.643665+00:00"
+    },
+    "Rz2sL2_PbzY": {
+      "title": "Monster Professor AI: Why This AI Forgot Its Entire Home Track",
+      "hook": "AI FORGOT THE TRACK",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-31T18:01:47.623735+00:00"
+    },
+    "RglifGzpJjc": {
+      "title": "Hacker Stole Gemini 4 Code in Christmas Intrusion, Google Says | FutureTech AI Pulse",
+      "hook": "GEMINI STOLEN",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2026-12-31T18:01:52.893396+00:00"
     }
   }
 }
