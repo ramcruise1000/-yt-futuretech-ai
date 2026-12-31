@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-31T13:37:42.377257+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "The Trump Administration doesn't have a science policy; it has four",
+  "acquired_at_utc": "2026-12-31T16:38:14.802360+00:00",
+  "workflow_name": "generate_daily_video.py",
+  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Amanda Silberling",
@@ -9,49 +9,49 @@
     "Zack Whittaker",
     "Kate Park"
   ],
-  "hook_formula": "Expose the hidden contradiction between public corporate narrative and private reality regarding AI policy and deployment.",
+  "hook_formula": "Address an immediate pain point, industry contradiction, or disruptive insider metric within the first 3 seconds.",
   "narrative_arc": [
-    "Introduce the fragmented approach to science and tech policy within the administration as four distinct pillars.",
-    "Contrast official optimistic talking points with the underlying, unvarnished policy realities.",
-    "Deliver exclusive or investigative insights breaking down how these four policies impact the broader tech landscape.",
-    "Conclude with the ultimate stakes for AI innovation and governance under this fragmented framework."
+    "Hook with an urgent problem or disruptive industry claim",
+    "Expose the hidden reality or technical bottleneck behind the headline",
+    "Provide a deep architectural or strategic breakdown",
+    "Conclude with actionable engineering takeaways and future implications"
   ],
   "pacing_profile": {
-    "target_wpm": 155,
+    "target_wpm": 160,
     "scene_duration_sec": 10,
     "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "The Trump Administration doesn't have a science policy; it has four",
-    "Inside the Administration's Divided AI and Science Strategy",
-    "What They Say vs. What They Do: The Four AI Policies Fracturing Washington"
+    "How to fix/stop [Annoying AI Feature] immediately",
+    "What Big Tech isn't telling you about [AI Trend/Model]",
+    "Why [Industry Leader] says [Disruptive AI Claim] will change everything",
+    "The truth behind [High-Profile AI Scoop/Leak]"
   ],
   "power_words": [
-    "Exposed",
-    "Hidden",
-    "Secret",
-    "Divided",
-    "Policy",
-    "Reality",
-    "Future",
-    "Blueprint"
+    "secret",
+    "private",
+    "hidden",
+    "exposed",
+    "stop",
+    "truth",
+    "profitable",
+    "disaster"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast split screen showing official Washington imagery versus raw, unpolished technological chaos.",
-    "focal_subject": "A split portrait representing divided government leadership over glowing futuristic AI data streams."
+    "contrast_rule": "High-contrast neon accent colors against a dark IDE or clean minimalist background",
+    "focal_subject": "Expressed frustration facial expression or split view showing public claim vs. private reality"
   },
   "retention_triggers": [
-    "Teasing the four specific policy divisions early in the introduction",
-    "Revealing insider investigative scoops and private contradictions",
-    "Rapid visual transitions matching political shifts with tech disruption"
+    "Visual code diffs and architecture diagram reveals",
+    "Sudden audio drops highlighting critical insider quotes",
+    "Rapid-fire terminal logs demonstrating RAG latency spikes"
   ],
   "high_demand_subtopics": [
-    "AI governance",
-    "Federal science policy",
-    "Tech regulation",
-    "Autonomous systems",
-    "Corporate AI strategy"
+    "RAG optimization and embedding retrieval bottlenecks",
+    "Autonomous agent orchestration security",
+    "Local LLM deployment friction",
+    "Enterprise AI architecture trade-offs"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
