@@ -5,7 +5,8 @@
     "ca06f040acf9cc0c8021c08038d651e9",
     "24213d2ff4e8f99bcff708aebd13a27f",
     "4ac8f189ab90c46ee7de6380a1ff1703",
-    "bf513dc913c6fb247fdb9fe462c72470"
+    "bf513dc913c6fb247fdb9fe462c72470",
+    "b062ad2c95f89d9b615721d08aa6cacf"
   ],
   "fingerprints": [
     "5afbccd5b79770ed",
@@ -13,7 +14,8 @@
     "f77b7a971c25f9fe",
     "9af720ed0b02eff5",
     "55313e757ceea70a",
-    "71fa7453f2922207"
+    "71fa7453f2922207",
+    "6bf5c97e16fe71e9"
   ],
   "titles": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
@@ -21,7 +23,8 @@
     "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
     "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
     "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-    "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News"
+    "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
+    "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
   ],
   "concepts": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
@@ -29,7 +32,8 @@
     "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
     "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
     "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-    "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News"
+    "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
+    "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
   ],
   "analogies": [
     "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race.",
@@ -37,7 +41,8 @@
     "Adjusting safety guardrails right before a massive AI flagship launch is like trimming the parachutes down to save precious seconds right before hurtling down a supersonic speed run.",
     "Extracting the proprietary underlying code of a major foundation AI model from a secure digital vault is like unauthorized blueprint theft of a complex orbital rocket engine.",
     "Translating a text prompt into an autonomous micro-robot movement is like conducting a tiny symphony where the AI is the maestro and the edge hardware is the brass section.",
-    "Extracting the proprietary underlying source code of an advanced artificial intelligence model from a secure digital repository during a holiday quiet period is like slipping past the digital alarms of a high-security bank vault while the guards are distracted by festive celebrations."
+    "Extracting the proprietary underlying source code of an advanced artificial intelligence model from a secure digital repository during a holiday quiet period is like slipping past the digital alarms of a high-security bank vault while the guards are distracted by festive celebrations.",
+    "Navigating massive unstructured global open datasets with Agentic Resource Discovery and Banyan is like equipping a deep-sea diver with a smart radar lantern that instantly illuminates hidden treasure maps in pitch-black waters."
   ],
   "styles": [
     "Mystery Investigation",
@@ -45,7 +50,8 @@
     "Time-Traveler's Guide",
     "Future Simulation",
     "Buddy-Robot Adventure",
-    "Behind-the-Scenes Lab"
+    "Behind-the-Scenes Lab",
+    "Myth-Buster Quest"
   ],
   "entries": [
     {
@@ -101,6 +107,15 @@
       "topic_fingerprint": "71fa7453f2922207",
       "long_youtube_id": "RglifGzpJjc",
       "short_youtube_id": "wZDpLXZ-fbc"
+    },
+    {
+      "timestamp": "2026-12-31T19:20:45.486093+00:00",
+      "topic": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "concept": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "selected_style": "Myth-Buster Quest",
+      "topic_fingerprint": "6bf5c97e16fe71e9",
+      "long_youtube_id": "CkT3Hq5_RAg",
+      "short_youtube_id": "qtRfTc9kxoA"
     }
   ]
 }

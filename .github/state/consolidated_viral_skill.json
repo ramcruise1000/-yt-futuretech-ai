@@ -1,60 +1,60 @@
 {
-  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2026-12-31T19:15:51.396945+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Connie Loizos",
-    "Zack Whittaker",
-    "Kate Park",
-    "Marina Temkin"
+    "speedy",
+    "KEPLER AI",
+    "Aaron Parnas",
+    "goonstuffs",
+    "Marina Wyss - AI & Machine Learning"
   ],
-  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
+  "hook_formula": "Start with a high-stakes, direct question or unexpected capability reveal within the first 3 seconds (e.g., 'Wait\u2014can an AI agent really...'), challenging the viewer's current assumptions about data discovery.",
   "narrative_arc": [
-    "Expose the mainstream narrative or optimistic tech PR claim",
-    "Introduce the insider leak, private memo, or conflicting data point",
-    "Break down the broader implications for the tech industry and competitors",
-    "Deliver a forward-looking conclusion on what this means for the future of AI"
+    "0-3s: Immediate pattern-interrupt hook highlighting an impossible or hidden capability of AI agents.",
+    "3-15s: Establish the core problem of walled-off data and why traditional tools fail.",
+    "15-45s: Introduce Agentic Resource Discovery 1.0 and Banyan as the breakthrough mechanism connecting agents to open data.",
+    "45-90s: Live demonstration or architectural breakdown showing open data ingestion in real time.",
+    "90-115s: Actionable implications, future-proofing takeaway, and strong call to action."
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 165,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Company X claims [Positive Thing], but private data shows [Contradiction]",
-    "Inside the biggest scoops and bets of [Year]",
-    "Why [Executive] believes [Surprising Prediction] will outpace core business"
+    "Wait\u2014can an AI agent really [action]?",
+    "I gave an AI agent [input]. It [result].",
+    "Is this the ultimate tool for AI agents?",
+    "Connecting AI Agents to the World's Open Data"
   ],
   "power_words": [
-    "Private",
-    "Painted",
-    "Picture",
-    "Scoops",
-    "Profitable",
-    "Bets",
+    "Hidden",
+    "Wait",
+    "Real",
+    "Secret",
+    "Ultimate",
+    "Open Data",
+    "Breakthrough",
     "Exposed"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "recommended_palette": "cyber_cyan",
-    "hook_formulas": [
-      "PRIVATE LEAKS",
-      "THE REALITY",
-      "MASSIVE SHIFT",
-      "SECURITY FAIL"
-    ],
-    "contrast_rule": "High-contrast yellow/white text"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High-saturation neon accents against a dark, moody tech background with stark glowing connection nodes.",
+    "focal_subject": "Animated presenter avatar pointing at a glowing data stream or node network representing Banyan and open data."
   },
   "retention_triggers": [
-    "Tease the specific private quote or insider detail early in the intro",
-    "Use rapid text highlights and document close-ups to maintain visual engagement",
-    "Incorporate audio drops during key analytical transitions"
+    "Visual zooming and rapid UI shifting every 5 seconds",
+    "Teasing a massive capability reveal halfway through the video",
+    "Using side-by-side comparisons of standard API limits versus Banyan's open discovery"
   ],
   "high_demand_subtopics": [
-    "AI insider leaks and executive contradictions",
-    "Venture capital and big tech strategic startup bets",
-    "Humanoid robotics commercial viability vs traditional hardware"
+    "Agentic Resource Discovery",
+    "Banyan open data integration",
+    "Autonomous data harvesting",
+    "AI agent tool use evolution",
+    "Decentralized data indexing for LLMs"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
