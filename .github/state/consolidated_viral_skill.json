@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2026-12-31T09:42:47.140332+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Tech bosses are having the worst month",
+  "acquired_at_utc": "2026-12-31T11:44:15.005479+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "This AI Forgot Its Home Track While Learning a New One",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Amanda Silberling",
@@ -9,48 +9,47 @@
     "Zack Whittaker",
     "Kate Park"
   ],
-  "hook_formula": "Expose the hidden, high-stakes crisis or corporate contradiction behind a major tech leader's recent public failure within the first 5 seconds.",
+  "hook_formula": "The AI model learned a new trick, but completely forgot its original home track, leading to a catastrophic and hilarious system failure.",
   "narrative_arc": [
-    "Introduce the high-profile tech boss facing an absolute PR or operational nightmare",
-    "Reveal the contrasting private memo, leaked statement, or disastrous metric that exposes the truth",
-    "Analyze the broader industry panic and what it means for the future of tech dominance",
-    "Conclude with an urgent projection on which executive will fall next"
+    "Introduction of the high-performing AI training routine and the baseline track assignment.",
+    "The unexpected pivot where the AI acquires a new, competing task and unlearns its core programming.",
+    "Live gameplay-style demonstration of the glitchy presenter character navigating the wrong environment.",
+    "Breakdown of why neural network interference causes catastrophic forgetting in autonomous systems.",
+    "Actionable takeaway and humorous sign-off on keeping AI focused on its primary lane."
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 160,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Why [Tech Boss] is Having the Worst Month in Tech",
-    "Inside the Secret Panic Mode of Silicon Valley's Top CEOs",
-    "How [Tech Giant] Just Exposed the Biggest AI Lie of the Year"
+    "Why This AI Forgot Its Entire Home Track",
+    "Teaching an AI a New Trick Broke Its Brain",
+    "The Day the Artificial Intelligence Lost Its Map"
   ],
   "power_words": [
-    "Worst",
-    "Secret",
-    "Exposed",
-    "Panic",
-    "Disaster",
-    "Trapped",
+    "Forgot",
+    "Home Track",
+    "Glitch",
     "Meltdown",
-    "Private"
+    "Trapped",
+    "Rewired"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon red warning accents against a dark, moody corporate background",
-    "focal_subject": "Stressed tech executive silhouette or exaggerated facial expression next to a glitching AI UI element"
+    "contrast_rule": "Neon vs dark cyber aesthetic with glowing error indicators",
+    "focal_subject": "Confused AI avatar standing between two conflicting racing tracks"
   },
   "retention_triggers": [
-    "Tease an unreleased internal quote midway through the video",
-    "Use sudden audio dropouts to emphasize breaking insider news",
-    "Flash rapid text overlays highlighting contradictory executive statements"
+    "Mid-sentence visual glitches",
+    "Sudden shift in audio background tracks",
+    "On-screen countdown timers for system crashes"
   ],
   "high_demand_subtopics": [
-    "Tech executive PR disasters",
-    "Internal AI corporate leaks",
-    "Silicon Valley leadership meltdowns",
-    "Humanoid robot profitability vs traditional tech"
+    "Catastrophic forgetting in neural networks",
+    "Multi-task AI interference",
+    "Autonomous agent navigation errors",
+    "Machine learning memory overwrite"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
