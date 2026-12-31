@@ -1,21 +1,20 @@
 {
-  "acquired_at_utc": "2026-12-31T04:24:26.250322+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-31T09:42:47.140332+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Tech bosses are having the worst month",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Aaron Parnas",
-    "speedy",
-    "KEPLER AI",
-    "Bebar Bilim",
-    "DKID Media"
+    "Amanda Silberling",
+    "Connie Loizos",
+    "Zack Whittaker",
+    "Kate Park"
   ],
-  "hook_formula": "Unbelievable security breach statement combined with a temporal or high-stakes anchor (e.g., 'Wait--how did a hacker steal... during Christmas?').",
+  "hook_formula": "Expose the hidden, high-stakes crisis or corporate contradiction behind a major tech leader's recent public failure within the first 5 seconds.",
   "narrative_arc": [
-    "Expose the shocking breach event immediately within the first 3 seconds.",
-    "Detail the timeline of the Christmas intrusion and how the vulnerability was exploited.",
-    "Demonstrate the compromised codebase implications for Gemini 4 and AI security overall.",
-    "Deliver the actionable takeaway or final security verdict for developers and users."
+    "Introduce the high-profile tech boss facing an absolute PR or operational nightmare",
+    "Reveal the contrasting private memo, leaked statement, or disastrous metric that exposes the truth",
+    "Analyze the broader industry panic and what it means for the future of tech dominance",
+    "Conclude with an urgent projection on which executive will fall next"
   ],
   "pacing_profile": {
     "target_wpm": 165,
@@ -23,35 +22,35 @@
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Hacker Stole [AI Model] Code in Christmas Intrusion, Google Says",
-    "Wait\u2014Can Hackers Really Steal AI Source Code Over the Holidays?",
-    "The Inside Story of the Massive Gemini 4 Security Breach"
+    "Why [Tech Boss] is Having the Worst Month in Tech",
+    "Inside the Secret Panic Mode of Silicon Valley's Top CEOs",
+    "How [Tech Giant] Just Exposed the Biggest AI Lie of the Year"
   ],
   "power_words": [
-    "Stole",
-    "Christmas",
-    "Intrusion",
-    "Breach",
-    "Exposed",
-    "Hidden",
+    "Worst",
     "Secret",
-    "Vulnerability"
+    "Exposed",
+    "Panic",
+    "Disaster",
+    "Trapped",
+    "Meltdown",
+    "Private"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast dark terminal aesthetic accented with emergency red warning highlights and glowing blue code blocks.",
-    "focal_subject": "Distressed Google or Gemini logo overlaid with a digital padlock breaking or malicious hacker terminal lines."
+    "contrast_rule": "High contrast neon red warning accents against a dark, moody corporate background",
+    "focal_subject": "Stressed tech executive silhouette or exaggerated facial expression next to a glitching AI UI element"
   },
   "retention_triggers": [
-    "Visual countdown of the breach timeline",
-    "Simulated terminal decryption effect during mid-video transitions",
-    "Direct viewer address questioning personal data safety post-breach"
+    "Tease an unreleased internal quote midway through the video",
+    "Use sudden audio dropouts to emphasize breaking insider news",
+    "Flash rapid text overlays highlighting contradictory executive statements"
   ],
   "high_demand_subtopics": [
-    "Gemini 4 security architecture",
-    "Holiday cyber attacks on big tech",
-    "AI source code theft consequences",
-    "Google enterprise security response"
+    "Tech executive PR disasters",
+    "Internal AI corporate leaks",
+    "Silicon Valley leadership meltdowns",
+    "Humanoid robot profitability vs traditional tech"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
