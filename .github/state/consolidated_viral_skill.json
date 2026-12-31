@@ -1,56 +1,55 @@
 {
-  "acquired_at_utc": "2026-12-31T20:44:51.216275+00:00",
-  "workflow_name": "pipeline.py",
-  "niche_focus": "Nvidias biggest startup bets since 2023, from AI labs to robots | Retrieval-Augmented Generation (RAG) Architecture Masterclass",
+  "acquired_at_utc": "2026-12-31T20:59:48.038564+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Nvidia Is Giving Its AI Away for Free. It&#39;s Not Being Nice.",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Confront the viewer with an insider contradiction or existential system failure within the first 3 seconds (e.g., 'What they tell you about Nvidia's investments vs. what is actually failing').",
+  "hook_formula": "Expose a hidden, high-stakes contradiction or dark motive behind a major AI player's seemingly generous move within the first 3 seconds.",
   "narrative_arc": [
-    "The Premise: High-stakes introduction of Nvidia's hidden startup bets or the architecture flaw in current RAG systems.",
-    "The Conflict: Contrast public tech hype with private struggles, failed projects, or complex engineering bottlenecks.",
-    "The Deep Dive: Breakdown of mechanics, code architectures, or investment portfolios that defy conventional logic.",
-    "The Resolution: Actionable mastery takeaway or future prediction on how to build or invest ahead of the curve."
+    "Present the shocking surface-level announcement or free offering",
+    "Reveal the hidden threat, private contradiction, or ominous strategy behind it",
+    "Break down real-world implications for developers, competitors, and the market",
+    "Conclude with a provocative question about the future balance of power in tech"
   ],
   "pacing_profile": {
     "target_wpm": 160,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Inside Nvidia's Secret Multi-Billion Dollar AI Bets",
-    "The RAG Architecture Mistakes Everyone is Making in 2024",
-    "Why Nvidia's Startup Portfolio Terrifies Big Tech",
-    "Mastering RAG: The Blueprint Behind Next-Gen AI Labs"
+    "Nvidia's Free AI Trap: What They Aren't Telling You",
+    "Why Nvidia Giving Away AI for Free Is Actually a Warning",
+    "The Dark Reality Behind Nvidia's Free AI Strategy"
   ],
   "power_words": [
-    "secret",
-    "graveyard",
-    "strange",
-    "masterclass",
-    "bets",
-    "architecture",
-    "exposed",
-    "billions"
+    "Free",
+    "Trap",
+    "Secret",
+    "Exposed",
+    "Danger",
+    "Monopoly",
+    "Strategy",
+    "Threat"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon green or electric blue text against a dark, minimalist hardware or neural network background.",
-    "focal_subject": "Split-screen or contrasting graphic showing a massive corporate logo (Nvidia) on one side and a complex architectural flowchart or robotic arm on the other."
+    "contrast_rule": "High contrast neon green against deep obsidian background with dramatic rim lighting",
+    "focal_subject": "Expressive tech icon or corporate figure juxtaposed against a glowing, ominous logo or warning symbol"
   },
   "retention_triggers": [
-    "Open loops regarding unreleased startup data",
-    "Visual code/architecture diagrams appearing dynamically to maintain cognitive load",
-    "Mid-video status check ('If your RAG pipeline does this, it's already outdated')"
+    "Open loops regarding corporate motives",
+    "Rapid text and visual cuts on confidential leaks",
+    "Mid-video counter-intuitive revelations that challenge common tech narratives"
   ],
   "high_demand_subtopics": [
-    "Nvidia startup investments 2023-2024",
-    "RAG architecture optimization and vector databases",
-    "AI robotics and autonomous agent funding",
-    "Enterprise AI failure post-mortems"
+    "Nvidia AI ecosystem lock-in",
+    "Open source vs proprietary AI economics",
+    "Big Tech hidden monopoly tactics",
+    "Hardware dominance and software leverage"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
