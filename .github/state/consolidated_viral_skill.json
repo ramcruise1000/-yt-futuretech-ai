@@ -1,55 +1,54 @@
 {
-  "acquired_at_utc": "2026-12-31T20:59:48.038564+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Nvidia Is Giving Its AI Away for Free. It&#39;s Not Being Nice.",
+  "acquired_at_utc": "2026-12-31T21:39:01.485207+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Expose a hidden, high-stakes contradiction or dark motive behind a major AI player's seemingly generous move within the first 3 seconds.",
+  "hook_formula": "Confront the audience with a dark, statistical absurdity or an uncanny paradox about a pop-culture myth combined with advanced analytics",
   "narrative_arc": [
-    "Present the shocking surface-level announcement or free offering",
-    "Reveal the hidden threat, private contradiction, or ominous strategy behind it",
-    "Break down real-world implications for developers, competitors, and the market",
-    "Conclude with a provocative question about the future balance of power in tech"
+    "Cold open posing the fatal drum curse paradox",
+    "Data breakdown using simulated AI death-risk models",
+    "Case study of historical drummer incidents vs mathematical probability",
+    "The ultimate verdict on whether the rhythm section is truly doomed"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 155,
     "scene_duration_sec": 10,
     "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Nvidia's Free AI Trap: What They Aren't Telling You",
-    "Why Nvidia Giving Away AI for Free Is Actually a Warning",
-    "The Dark Reality Behind Nvidia's Free AI Strategy"
+    "Do Drummers Actually Face a Higher Death Risk? An AI Autopsy",
+    "The Spinal Tap Curse is Real: What AI Discovered About Drummers",
+    "Why Drummers Keep Dying: The Statistical Truth Behind the Myth"
   ],
   "power_words": [
-    "Free",
-    "Trap",
+    "Curse",
+    "Fatal",
+    "Autopsy",
+    "Probability",
+    "Uncanny",
     "Secret",
-    "Exposed",
-    "Danger",
-    "Monopoly",
-    "Strategy",
-    "Threat"
+    "Surviving"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon green against deep obsidian background with dramatic rim lighting",
-    "focal_subject": "Expressive tech icon or corporate figure juxtaposed against a glowing, ominous logo or warning symbol"
+    "contrast_rule": "High-contrast split screen showing a glowing neon drum kit versus a stark medical death-risk probability chart",
+    "focal_subject": "A panicked AI-generated drummer surrounded by red warning analytics"
   },
   "retention_triggers": [
-    "Open loops regarding corporate motives",
-    "Rapid text and visual cuts on confidential leaks",
-    "Mid-video counter-intuitive revelations that challenge common tech narratives"
+    "Sudden audio dropouts during dramatic rhythmic beat sequences",
+    "On-screen live ticker simulating mortality rates rising in real time",
+    "Unexpected pop-culture cross-references to statistical anomalies"
   ],
   "high_demand_subtopics": [
-    "Nvidia AI ecosystem lock-in",
-    "Open source vs proprietary AI economics",
-    "Big Tech hidden monopoly tactics",
-    "Hardware dominance and software leverage"
+    "Spinal Tap curse statistical analysis",
+    "Music industry mortality risk factors",
+    "AI predictive modeling on human hazards",
+    "The physics and exhaustion of heavy drumming"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
