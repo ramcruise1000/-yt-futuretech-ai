@@ -1,30 +1,30 @@
 {
-  "updated_at_utc": "2026-12-30T18:01:06.397933+00:00",
+  "updated_at_utc": "2026-12-31T01:18:04.581828+00:00",
   "analyzed_competitor_count": 8,
   "reference_titles": [
     "HUAWEI MatePad Air Z, Tablet Pertama dengan AI Agent, Produktivitas Jadi Next Level",
     "AI is breaking the internet. Here\u2019s how.",
-    "Google Antigravity Just Became a Whole New App Again (13 New Features You Need to See)",
     "OpenAI's AI agents held a wedding. Here's the full story",
-    "\u041e\u0442 \u043d\u0435\u0433\u043e \u0441\u0431\u0435\u0436\u0430\u043b\u0438 \u0418\u0418 \u0430\u0433\u0435\u043d\u0442\u044b? #twitch #\u0441\u0442\u0438\u043d\u0442\u0438\u043a"
+    "\u041e\u0442 \u043d\u0435\u0433\u043e \u0441\u0431\u0435\u0436\u0430\u043b\u0438 \u0418\u0418 \u0430\u0433\u0435\u043d\u0442\u044b? #twitch #\u0441\u0442\u0438\u043d\u0442\u0438\u043a",
+    "Is this the best coding language for AI agents?"
   ],
   "own_top_titles": [
-    "Why Every AI Engineer is Switching to Single LoRA Agentic Coding | FutureTech AI Pulse",
     "Why Nvidia's Open Source AI Changes Everything (Without Hype) #Shorts",
-    "North Korean crypto hacks are powered by AI and social engineering | #Shorts"
+    "North Korean crypto hacks are powered by AI and social engineering | #Shorts",
+    "Why Anthropic Is Silently Collecting Your Data | The Dark Reality Behind Claude's Data Collection"
   ],
   "max_words": 4,
   "recommended_palette": "cyber_cyan",
   "preferred_layout": "left_subject_right_text",
   "hook_formulas": [
-    "WHY EVERYONE IS SWITCHIN",
-    "THE REAL TRUTH ABOUT",
-    "STOP DOING THIS WITH AI",
-    "THE $0 TRICK TO"
+    "SILENT TRUTH",
+    "THE REAL DANGER",
+    "STOP DOING THIS",
+    "HIDDEN RISK"
   ],
   "visual_rules": [
-    "Keep contrast levels high above 0.80 to capture attention in high-density feeds.",
-    "Maintain a balanced warm-to-cool ratio (around 0.45 to 0.55) to avoid color fatigue."
+    "Maintain high contrast ratios above 0.75 for immediate eye-tracking on mobile feeds",
+    "Incorporate a cool cyberpunk cyan tone paired with high luminance points to draw focus to core subjects"
   ],
   "compliance_rule": "100% original procedural artwork; zero copyrighted faces/logos; zero misleading clickbait.",
   "power_words": [
