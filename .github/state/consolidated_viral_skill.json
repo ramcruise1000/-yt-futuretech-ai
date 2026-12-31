@@ -1,60 +1,56 @@
 {
-  "acquired_at_utc": "2026-12-31T19:15:51.396945+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2026-12-31T20:44:51.216275+00:00",
+  "workflow_name": "pipeline.py",
+  "niche_focus": "Nvidias biggest startup bets since 2023, from AI labs to robots | Retrieval-Augmented Generation (RAG) Architecture Masterclass",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "speedy",
-    "KEPLER AI",
-    "Aaron Parnas",
-    "goonstuffs",
-    "Marina Wyss - AI & Machine Learning"
+    "Connie Loizos",
+    "TechCrunch Staff",
+    "Amanda Silberling"
   ],
-  "hook_formula": "Start with a high-stakes, direct question or unexpected capability reveal within the first 3 seconds (e.g., 'Wait\u2014can an AI agent really...'), challenging the viewer's current assumptions about data discovery.",
+  "hook_formula": "Confront the viewer with an insider contradiction or existential system failure within the first 3 seconds (e.g., 'What they tell you about Nvidia's investments vs. what is actually failing').",
   "narrative_arc": [
-    "0-3s: Immediate pattern-interrupt hook highlighting an impossible or hidden capability of AI agents.",
-    "3-15s: Establish the core problem of walled-off data and why traditional tools fail.",
-    "15-45s: Introduce Agentic Resource Discovery 1.0 and Banyan as the breakthrough mechanism connecting agents to open data.",
-    "45-90s: Live demonstration or architectural breakdown showing open data ingestion in real time.",
-    "90-115s: Actionable implications, future-proofing takeaway, and strong call to action."
+    "The Premise: High-stakes introduction of Nvidia's hidden startup bets or the architecture flaw in current RAG systems.",
+    "The Conflict: Contrast public tech hype with private struggles, failed projects, or complex engineering bottlenecks.",
+    "The Deep Dive: Breakdown of mechanics, code architectures, or investment portfolios that defy conventional logic.",
+    "The Resolution: Actionable mastery takeaway or future prediction on how to build or invest ahead of the curve."
   ],
   "pacing_profile": {
-    "target_wpm": 165,
+    "target_wpm": 160,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Wait\u2014can an AI agent really [action]?",
-    "I gave an AI agent [input]. It [result].",
-    "Is this the ultimate tool for AI agents?",
-    "Connecting AI Agents to the World's Open Data"
+    "Inside Nvidia's Secret Multi-Billion Dollar AI Bets",
+    "The RAG Architecture Mistakes Everyone is Making in 2024",
+    "Why Nvidia's Startup Portfolio Terrifies Big Tech",
+    "Mastering RAG: The Blueprint Behind Next-Gen AI Labs"
   ],
   "power_words": [
-    "Hidden",
-    "Wait",
-    "Real",
-    "Secret",
-    "Ultimate",
-    "Open Data",
-    "Breakthrough",
-    "Exposed"
+    "secret",
+    "graveyard",
+    "strange",
+    "masterclass",
+    "bets",
+    "architecture",
+    "exposed",
+    "billions"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-saturation neon accents against a dark, moody tech background with stark glowing connection nodes.",
-    "focal_subject": "Animated presenter avatar pointing at a glowing data stream or node network representing Banyan and open data."
+    "contrast_rule": "High-contrast neon green or electric blue text against a dark, minimalist hardware or neural network background.",
+    "focal_subject": "Split-screen or contrasting graphic showing a massive corporate logo (Nvidia) on one side and a complex architectural flowchart or robotic arm on the other."
   },
   "retention_triggers": [
-    "Visual zooming and rapid UI shifting every 5 seconds",
-    "Teasing a massive capability reveal halfway through the video",
-    "Using side-by-side comparisons of standard API limits versus Banyan's open discovery"
+    "Open loops regarding unreleased startup data",
+    "Visual code/architecture diagrams appearing dynamically to maintain cognitive load",
+    "Mid-video status check ('If your RAG pipeline does this, it's already outdated')"
   ],
   "high_demand_subtopics": [
-    "Agentic Resource Discovery",
-    "Banyan open data integration",
-    "Autonomous data harvesting",
-    "AI agent tool use evolution",
-    "Decentralized data indexing for LLMs"
+    "Nvidia startup investments 2023-2024",
+    "RAG architecture optimization and vector databases",
+    "AI robotics and autonomous agent funding",
+    "Enterprise AI failure post-mortems"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
