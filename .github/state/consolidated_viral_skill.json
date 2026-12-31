@@ -1,60 +1,57 @@
 {
-  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2026-12-31T04:24:26.250322+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Connie Loizos",
-    "Zack Whittaker",
-    "Kate Park",
-    "Marina Temkin"
+    "Aaron Parnas",
+    "speedy",
+    "KEPLER AI",
+    "Bebar Bilim",
+    "DKID Media"
   ],
-  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
+  "hook_formula": "Unbelievable security breach statement combined with a temporal or high-stakes anchor (e.g., 'Wait--how did a hacker steal... during Christmas?').",
   "narrative_arc": [
-    "Expose the mainstream narrative or optimistic tech PR claim",
-    "Introduce the insider leak, private memo, or conflicting data point",
-    "Break down the broader implications for the tech industry and competitors",
-    "Deliver a forward-looking conclusion on what this means for the future of AI"
+    "Expose the shocking breach event immediately within the first 3 seconds.",
+    "Detail the timeline of the Christmas intrusion and how the vulnerability was exploited.",
+    "Demonstrate the compromised codebase implications for Gemini 4 and AI security overall.",
+    "Deliver the actionable takeaway or final security verdict for developers and users."
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 165,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Company X claims [Positive Thing], but private data shows [Contradiction]",
-    "Inside the biggest scoops and bets of [Year]",
-    "Why [Executive] believes [Surprising Prediction] will outpace core business"
+    "Hacker Stole [AI Model] Code in Christmas Intrusion, Google Says",
+    "Wait\u2014Can Hackers Really Steal AI Source Code Over the Holidays?",
+    "The Inside Story of the Massive Gemini 4 Security Breach"
   ],
   "power_words": [
-    "Private",
-    "Painted",
-    "Picture",
-    "Scoops",
-    "Profitable",
-    "Bets",
-    "Exposed"
+    "Stole",
+    "Christmas",
+    "Intrusion",
+    "Breach",
+    "Exposed",
+    "Hidden",
+    "Secret",
+    "Vulnerability"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "recommended_palette": "cyber_cyan",
-    "hook_formulas": [
-      "SILENT TRAP",
-      "THE DARK REALITY",
-      "AI AGENTS GONE",
-      "FATAL MISTAKE"
-    ],
-    "contrast_rule": "High-contrast yellow/white text"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High-contrast dark terminal aesthetic accented with emergency red warning highlights and glowing blue code blocks.",
+    "focal_subject": "Distressed Google or Gemini logo overlaid with a digital padlock breaking or malicious hacker terminal lines."
   },
   "retention_triggers": [
-    "Tease the specific private quote or insider detail early in the intro",
-    "Use rapid text highlights and document close-ups to maintain visual engagement",
-    "Incorporate audio drops during key analytical transitions"
+    "Visual countdown of the breach timeline",
+    "Simulated terminal decryption effect during mid-video transitions",
+    "Direct viewer address questioning personal data safety post-breach"
   ],
   "high_demand_subtopics": [
-    "AI insider leaks and executive contradictions",
-    "Venture capital and big tech strategic startup bets",
-    "Humanoid robotics commercial viability vs traditional hardware"
+    "Gemini 4 security architecture",
+    "Holiday cyber attacks on big tech",
+    "AI source code theft consequences",
+    "Google enterprise security response"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }

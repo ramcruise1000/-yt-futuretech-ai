@@ -4,42 +4,48 @@
     "ce3a3815ef859b1c22bfa17d36cf0112",
     "ca06f040acf9cc0c8021c08038d651e9",
     "24213d2ff4e8f99bcff708aebd13a27f",
-    "4ac8f189ab90c46ee7de6380a1ff1703"
+    "4ac8f189ab90c46ee7de6380a1ff1703",
+    "bf513dc913c6fb247fdb9fe462c72470"
   ],
   "fingerprints": [
     "5afbccd5b79770ed",
     "eedaf9c3395de085",
     "f77b7a971c25f9fe",
     "9af720ed0b02eff5",
-    "55313e757ceea70a"
+    "55313e757ceea70a",
+    "71fa7453f2922207"
   ],
   "titles": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
     "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
     "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
     "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
-    "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano"
+    "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News"
   ],
   "concepts": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
     "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
     "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch - Forbes Middle East",
     "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
-    "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano"
+    "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News"
   ],
   "analogies": [
     "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race.",
     "Deploying a single Qwen4 LoRA harness adapter for multi-tier reasoning is like fitting a universal master key that instantly unlocks every secure level of an intelligent coding fortress.",
     "Adjusting safety guardrails right before a massive AI flagship launch is like trimming the parachutes down to save precious seconds right before hurtling down a supersonic speed run.",
     "Extracting the proprietary underlying code of a major foundation AI model from a secure digital vault is like unauthorized blueprint theft of a complex orbital rocket engine.",
-    "Translating a text prompt into an autonomous micro-robot movement is like conducting a tiny symphony where the AI is the maestro and the edge hardware is the brass section."
+    "Translating a text prompt into an autonomous micro-robot movement is like conducting a tiny symphony where the AI is the maestro and the edge hardware is the brass section.",
+    "Extracting the proprietary underlying source code of an advanced artificial intelligence model from a secure digital repository during a holiday quiet period is like slipping past the digital alarms of a high-security bank vault while the guards are distracted by festive celebrations."
   ],
   "styles": [
     "Mystery Investigation",
     "Myth-Buster Quest",
     "Time-Traveler's Guide",
     "Future Simulation",
-    "Buddy-Robot Adventure"
+    "Buddy-Robot Adventure",
+    "Behind-the-Scenes Lab"
   ],
   "entries": [
     {
@@ -86,6 +92,15 @@
       "topic_fingerprint": "55313e757ceea70a",
       "long_youtube_id": "iOffaV7RECY",
       "short_youtube_id": "TRSgFM_kyMc"
+    },
+    {
+      "timestamp": "2026-12-31T04:28:33.728274+00:00",
+      "topic": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
+      "concept": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
+      "selected_style": "Behind-the-Scenes Lab",
+      "topic_fingerprint": "71fa7453f2922207",
+      "long_youtube_id": "RglifGzpJjc",
+      "short_youtube_id": "wZDpLXZ-fbc"
     }
   ]
 }
