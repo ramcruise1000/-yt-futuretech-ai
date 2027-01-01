@@ -1,60 +1,58 @@
 {
-  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2027-01-01T19:15:52.655901+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Nasdaq",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Connie Loizos",
-    "Zack Whittaker",
-    "Kate Park",
-    "Marina Temkin"
+    "Aaron Parnas",
+    "Unprompted",
+    "Avi Grondin",
+    "goonstuffs",
+    "BMF MEDIA"
   ],
-  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
+  "hook_formula": "Open with an authoritative claim combining major tech giants (OpenAI, Anthropic, Meta) with an imminent financial or societal timeline (2027), immediately framing the viewer's current investments as high-risk.",
   "narrative_arc": [
-    "Expose the mainstream narrative or optimistic tech PR claim",
-    "Introduce the insider leak, private memo, or conflicting data point",
-    "Break down the broader implications for the tech industry and competitors",
-    "Deliver a forward-looking conclusion on what this means for the future of AI"
+    "Hook the viewer with a major industry shift or existential warning involving top AI labs.",
+    "Introduce the specific market player (SoundHound AI) and the sudden disruption caused by voice agent releases.",
+    "Break down the mechanics of the new tech capabilities (real-time voice, multi-agent scaling) using fast-paced examples.",
+    "Deliver the 2027 outlook, outlining winners, losers, and actionable takeaways for investors and creators."
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 165,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Company X claims [Positive Thing], but private data shows [Contradiction]",
-    "Inside the biggest scoops and bets of [Year]",
-    "Why [Executive] believes [Surprising Prediction] will outpace core business"
+    "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for [Company] in 2027.",
+    "They Gave Voice AI $5. It Called It a Scam.",
+    "The People Who Built AI Are Warning Us About 2027 Voice Agents"
   ],
   "power_words": [
-    "Private",
-    "Painted",
-    "Picture",
-    "Scoops",
-    "Profitable",
-    "Bets",
-    "Exposed"
+    "All In",
+    "Warning",
+    "Scam",
+    "Dropped",
+    "2027",
+    "Massive",
+    "Secret",
+    "Collapse"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "recommended_palette": "cyber_cyan",
-    "hook_formulas": [
-      "AI SECRET EXPOSED",
-      "THE REAL TRUTH",
-      "BREAKING AI LIMITS",
-      "STOP DOING THIS"
-    ],
-    "contrast_rule": "High-contrast yellow/white text"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High-contrast neon green text against dark, moody lab or corporate background with glowing audio waveforms",
+    "focal_subject": "Split screen or confrontation visual featuring big tech logos (OpenAI/Meta) versus a skyrocketing stock ticker or audio interface"
   },
   "retention_triggers": [
-    "Tease the specific private quote or insider detail early in the intro",
-    "Use rapid text highlights and document close-ups to maintain visual engagement",
-    "Incorporate audio drops during key analytical transitions"
+    "Drop unexpected timelines or dramatic financial pivots before the 30-second mark.",
+    "Use rapid text overlays highlighting specific dollar amounts or company names.",
+    "Include high-contrast visual pattern interrupts matching dramatic audio shifts."
   ],
   "high_demand_subtopics": [
-    "AI insider leaks and executive contradictions",
-    "Venture capital and big tech strategic startup bets",
-    "Humanoid robotics commercial viability vs traditional hardware"
+    "Voice AI market dominance",
+    "OpenAI and Anthropic agent rollouts",
+    "SoundHound AI stock outlook 2027",
+    "Autonomous multi-agent systems",
+    "Real-time audio processing breakthroughs"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
