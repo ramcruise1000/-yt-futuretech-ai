@@ -1,58 +1,54 @@
 {
-  "acquired_at_utc": "2027-01-01T04:41:58.442771+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades \u2014 Jensen Huang eyes massive recurring revenue while rivaling top customers - Tom's Hardware",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2027-01-01T10:00:13.419995+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Someone Stole Gemini 4 Code From Google | AI News This Week",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "speedy",
-    "KEPLER AI",
-    "Aaron Parnas",
-    "goonstuffs",
-    "CNN"
+    "Connie Loizos",
+    "TechCrunch Staff",
+    "Amanda Silberling"
   ],
-  "hook_formula": "Start with a direct question or shocking power-statement about corporate control and hardware monopolies within the first 3 seconds, targeting viewer anxiety about AI power dynamics (e.g., 'Wait\u2014can Nvidia really control every AI model for decades?').",
+  "hook_formula": "Expose an immediate, high-stakes institutional failure or secret theft within the first 3 seconds using insider framing.",
   "narrative_arc": [
-    "Hook: Expose Nvidia's unexpected shift from hardware seller to frontier model landlord and recurring-revenue giant.",
-    "Complication: Explain how Jensen Huang is simultaneously enabling and rivaling top customers through hardware monitoring and rental models.",
-    "Climax: Reveal the long-term industry implications for market competition, vendor lock-in, and the future of AI economics.",
-    "Call to Action: Prompt viewers to debate whether hardware monopolies will stifle or accelerate AI innovation."
+    "The Incident: Immediate reveal of the stolen Google Gemini 4 code and corporate panic.",
+    "The Investigation: Unpacking how the breach happened and the shocking implications for tech security.",
+    "The Industry Impact: How competitors and regulators are reacting to the leak.",
+    "The Future Outlook: What this means for the future of proprietary AI development and safety."
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "target_wpm": 160,
+    "scene_duration_sec": 8,
+    "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Wait\u2014is Nvidia's new master plan actually legal?",
-    "Jensen Huang's 2027 move changes AI forever",
-    "How Nvidia is locking in decades of recurring AI revenue"
+    "Someone Stole [Product] From [Company] | AI News This Week",
+    "Inside the Massive Leak That Just Broke [Company]",
+    "Why [Company] Is Hiding This Major AI Breach"
   ],
   "power_words": [
-    "Monopoly",
-    "Frontier",
-    "Trap",
-    "Decades",
+    "Stolen",
+    "Exposed",
+    "Breach",
     "Secret",
-    "Control",
-    "Rival",
-    "Massive"
+    "Panic",
+    "Disaster",
+    "Insider"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon green accents against dark metallic hardware backgrounds, utilizing dramatic rim lighting on Jensen Huang or GPU chip visuals.",
-    "focal_subject": "A glowing Nvidia chip or a stylized figure overlooking a massive server matrix with a bold, skeptical caption."
+    "contrast_rule": "High-contrast dark mode background with a glowing red security alert or warning indicator.",
+    "focal_subject": "A stylized corporate logo overlaid with broken code or a digital lock being picked."
   },
   "retention_triggers": [
-    "Mid-video status updates on hardware costs versus cloud rental fees",
-    "Visual zooms on chip monitoring diagrams and recurring revenue projections",
-    "Rhetorical checkpoint questions addressing the viewer's dependence on current AI infrastructure"
+    "Tease the leaked internal memo halfway through the video",
+    "Use countdown timers on breaking security implications",
+    "Reveal the identity of the affected developer group just before a major drop"
   ],
   "high_demand_subtopics": [
-    "Nvidia frontier models",
-    "AI hardware rental markets",
-    "Jensen Huang business strategy",
-    "Recurring revenue in tech",
-    "AI chip monitoring monopolies"
+    "Google Gemini 4 security leaks",
+    "Corporate espionage in Big Tech AI",
+    "Proprietary model code theft",
+    "AI development safety and vulnerabilities"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
