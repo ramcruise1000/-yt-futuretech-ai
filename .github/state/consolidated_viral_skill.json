@@ -1,53 +1,52 @@
 {
-  "acquired_at_utc": "2027-01-01T11:57:38.022160+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "Building the Tower of Babel in Voxel Art",
+  "acquired_at_utc": "2027-01-01T14:06:44.516472+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "AI in 2027 will be like | AI robot fighting #ai #chatgpt #claude #gemini",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Expose a hidden, contradictory, or bizarre reality about an iconic technical endeavor in the first 3 seconds.",
+  "hook_formula": "Expose a shocking contradiction or hidden reality between what tech giants publicly promise and what is happening behind the scenes.",
   "narrative_arc": [
-    "Introduction of the impossible architectural or conceptual challenge",
-    "Escalation of complexity using voxel simulation metaphors",
-    "The pivotal breaking point where automated logic meets human ambition",
-    "Concluding paradox on the limits of digital creation"
+    "Introduction of an unexpected anomaly or secret failure in the AI industry",
+    "Deep dive into the conflicting data, private warnings, or complex implications",
+    "Broad industry takeaway on what this means for the immediate future of technology"
   ],
   "pacing_profile": {
-    "target_wpm": 150,
-    "scene_duration_sec": 12,
-    "pattern_interrupt_every_sec": 8
+    "target_wpm": 160,
+    "scene_duration_sec": 10,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "Building [Iconic Structure] in Voxel Art Broke the AI",
-    "What Happens When AI Tries to Build [Structure] Block by Block",
-    "The Hidden Limit of Voxel Generation No One is Talking About"
+    "The AI [Event/Phenomenon] that even experts find [Adjective]",
+    "The AI [Graveyard/Secret]: Projects that didn't make it",
+    "What Big Tech isn't telling you about the future of AI"
   ],
   "power_words": [
     "Strange",
     "Graveyard",
     "Secret",
-    "Impossible",
-    "Breaking",
+    "Warning",
+    "Exposed",
     "Hidden"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon voxel glow against a dark, dramatic sky background",
-    "focal_subject": "A collapsing or towering voxel structure with a bewildered presenter avatar"
+    "contrast_rule": "High contrast split screen showing official PR image vs. gritty reality",
+    "focal_subject": "Stunned human expression looking at an ominous AI construct or glitch"
   },
   "retention_triggers": [
-    "Visual countdown of structural height milestones",
-    "Sudden glitch effects in the voxel art rendering",
-    "Open-ended rhetorical questions about artificial limits"
+    "Teasing a private internal leak or memo early in the video",
+    "Visual graphic countdowns of failed startups or bizarre AI outputs",
+    "Rapid transition questions challenging conventional AI optimism"
   ],
   "high_demand_subtopics": [
-    "Voxel art generation",
-    "AI procedural building",
-    "Tower of Babel simulation",
-    "Algorithmic architecture"
+    "AI robot fighting",
+    "ChatGPT vs Claude vs Gemini capability gaps",
+    "AI startup failures and market corrections",
+    "Secret AI internal memos and expert warnings"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
