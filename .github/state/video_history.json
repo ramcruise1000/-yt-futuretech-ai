@@ -2176,5 +2176,65 @@
     "long_youtube_id": "qm5c4VNJ4dQ",
     "short_youtube_id": "yxJZj5kKm4o",
     "created_at": "2026-12-31T16:38:12.106020+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "test_time_compute_reality",
+    "title": "The Reasoning Graveyard: Why Test-Time Scaling Fails in Production | FutureTech AI Pulse",
+    "short_title": "Why Test-Time Compute Fails in Production #Shorts",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/01_news_impact_filter/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/01_news_impact_filter/short_video.mp4",
+    "long_youtube_id": "Vy5LQ6VXGSM",
+    "short_youtube_id": "WsXw8RG5itU",
+    "created_at": "2027-01-01T14:50:37.049623+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "ai_launch_evaluation_checklist_2027-01-01_145037_2",
+    "title": "5 Checks Before Adopting Any New AI Tool | FutureTech AI Pulse",
+    "short_title": "5 Checks Before Using New AI Tools #Shorts",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/02_failure_edge_cases/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/02_failure_edge_cases/short_video.mp4",
+    "long_youtube_id": "YebyZwXCf5c",
+    "short_youtube_id": "1jMWfBIxiRQ",
+    "created_at": "2027-01-01T14:50:37.049623+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "ai_agent_reflection_loops",
+    "title": "Why AI Agent Reflection Loops Fail in Production Without Guardrails | FutureTech AI Pulse",
+    "short_title": "Why AI Agent Reflection Loops Fail in Production #Shorts",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/03_architecture_bridge/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/03_architecture_bridge/short_video.mp4",
+    "long_youtube_id": "z7vvyhQb5-Y",
+    "short_youtube_id": "oA9HD-5sG34",
+    "created_at": "2027-01-01T14:50:37.049623+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "workflow_swap_manual_api_docs_to_ai_pipelines",
+    "title": "Workflow Swap: Upgrading Manual API Documentation to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "Workflow Swap: Manual vs AI API Docs #Shorts",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/04_workflow_swap/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/04_workflow_swap/short_video.mp4",
+    "long_youtube_id": "uQ7YRtcHemY",
+    "short_youtube_id": "tfqBYT-zNqE",
+    "created_at": "2027-01-01T14:50:37.049623+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "ai_inference_speculative_decoding_trap",
+    "title": "The Speculative Decoding Graveyard: Why Faster LLM Inference Is Breaking Production Pipelines | FutureTech AI Pulse",
+    "short_title": "Why Speculative Decoding Fails in Production #Shorts",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/05_signal_vs_noise/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_145037/05_signal_vs_noise/short_video.mp4",
+    "long_youtube_id": "fXHDUH_vrKA",
+    "short_youtube_id": "QjjYqt3L7cw",
+    "created_at": "2027-01-01T14:50:37.049623+00:00"
   }
 ]

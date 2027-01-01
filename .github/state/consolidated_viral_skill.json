@@ -1,52 +1,60 @@
 {
-  "acquired_at_utc": "2027-01-01T14:06:44.516472+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "AI in 2027 will be like | AI robot fighting #ai #chatgpt #claude #gemini",
+  "acquired_at_utc": "2027-01-01T14:53:37.931491+00:00",
+  "workflow_name": "generate_daily_video.py",
+  "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Expose a shocking contradiction or hidden reality between what tech giants publicly promise and what is happening behind the scenes.",
+  "hook_formula": "Contrast an industry PR claim or standard assumption against a raw technical anomaly or post-mortem failure within the first 5 seconds.",
   "narrative_arc": [
-    "Introduction of an unexpected anomaly or secret failure in the AI industry",
-    "Deep dive into the conflicting data, private warnings, or complex implications",
-    "Broad industry takeaway on what this means for the immediate future of technology"
+    "The Anomaly/Contradiction Drop: Showcase the unexpected behavior or behind-closed-doors failure",
+    "The Hype vs. Architecture Reality: Deconstruct why standard implementations breakdown in production",
+    "Deep Dive Trace: Isolate the root cause within the embeddings, agent loop, or context window",
+    "Tactical De-slop & Remediation: Walk through the specific fix, configuration overhaul, or architectural pivot",
+    "Strategic Takeaway: The engineering rule-of-thumb to avoid the AI graveyard"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 10,
-    "pattern_interrupt_every_sec": 6
+    "target_wpm": 165,
+    "scene_duration_sec": 5,
+    "pattern_interrupt_every_sec": 8
   },
   "title_patterns": [
-    "The AI [Event/Phenomenon] that even experts find [Adjective]",
-    "The AI [Graveyard/Secret]: Projects that didn't make it",
-    "What Big Tech isn't telling you about the future of AI"
+    "The [System] Graveyard: Why [Architecture] Is Failing in Production",
+    "[Company] Sold You [Concept], But Engineers Tell a Different Story",
+    "AI Is Producing [Strange Output] That Even Researchers Can't Explain",
+    "Stop Using [Popular Tool]: How to Fix [Annoying Failure Mode] in [Stack]"
   ],
   "power_words": [
-    "Strange",
     "Graveyard",
-    "Secret",
-    "Warning",
     "Exposed",
-    "Hidden"
+    "Strange",
+    "Breakdown",
+    "Silent",
+    "Collapse",
+    "Dead",
+    "Post-Mortem",
+    "Overkill",
+    "Fix"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast split screen showing official PR image vs. gritty reality",
-    "focal_subject": "Stunned human expression looking at an ominous AI construct or glitch"
+    "contrast_rule": "Deep terminal black background with ultra-saturated acid amber or warning crimson text and high-contrast vector line elements.",
+    "focal_subject": "A broken or glitched system diagram contrasting pristine corporate UI against raw failing trace logs or graveyard gravestone motifs."
   },
   "retention_triggers": [
-    "Teasing a private internal leak or memo early in the video",
-    "Visual graphic countdowns of failed startups or bizarre AI outputs",
-    "Rapid transition questions challenging conventional AI optimism"
+    "Fast-paced terminal log or live bug demo inserted right at 0:15",
+    "Visual architecture comparison overlay revealing an unexpected benchmark dip at 0:45",
+    "Code-level differential or ablation diagram displayed before concluding the explainer"
   ],
   "high_demand_subtopics": [
-    "AI robot fighting",
-    "ChatGPT vs Claude vs Gemini capability gaps",
-    "AI startup failures and market corrections",
-    "Secret AI internal memos and expert warnings"
+    "Agentic tool-call infinite loops and memory fragmentation",
+    "Why 90% of enterprise RAG projects fail in production",
+    "Context stuffing degradation vs. semantic chunking architectures",
+    "Removing telemetry and forced AI copilots from local dev environments",
+    "Small local SLMs outperforming frontier models on deterministic tasks"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
