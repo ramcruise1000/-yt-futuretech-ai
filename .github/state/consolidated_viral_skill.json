@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2027-01-01T21:53:01.793087+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "I Trained 100 AI Dots to Flip Gravity (Gen 1 to Gen 140)",
+  "acquired_at_utc": "2027-01-01T22:59:10.540045+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "GPT 6 3 vs Gemini Helium vs Claude 5 6 The Hidden Catch",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Aisha Malik",
@@ -9,12 +9,12 @@
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Show an impossible, escalating simulation result in the first 3 seconds, followed by the specific generation milestone count.",
+  "hook_formula": "Expose an immediate, hidden trap or counter-intuitive reality about next-gen models before the viewer even realizes they are vulnerable to it.",
   "narrative_arc": [
-    "Introduce the baseline rule of the AI simulation in Gen 1",
-    "Show immediate failure or chaos",
-    "Introduce the iterative evolutionary jumps up to Gen 140",
-    "Reveal the unexpected emergent behavior where the system breaks physics"
+    "Shocking capability or hidden flaw reveal in the first 5 seconds",
+    "Side-by-side benchmark breakdown of GPT-6.3 vs Gemini Helium vs Claude 5.6",
+    "The secret tradeoff or 'hidden catch' vendors are hiding from users",
+    "Actionable framework on which model to choose for specific workflows"
   ],
   "pacing_profile": {
     "target_wpm": 165,
@@ -22,34 +22,35 @@
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "I Trained 100 AI Dots to {Action} (Gen 1 to Gen {Number})",
-    "What Happens When You Train 100 AI Entities to {Action}",
-    "Gen 1 vs Gen 140: Teaching AI to {Action}"
+    "GPT-6.3 vs Gemini Helium vs Claude 5.6: The Hidden Catch",
+    "Why Experts Are Terrified of Claude 5.6's Hidden Feature",
+    "The Truth About Gemini Helium Nobody Is Telling You"
   ],
   "power_words": [
-    "Trained",
-    "Gravity",
-    "Evolution",
-    "Impossible",
-    "Simulation",
-    "Breaks",
-    "Gen 140"
+    "Hidden",
+    "Catch",
+    "Exposed",
+    "Terrifying",
+    "Secret",
+    "Trap",
+    "Warning",
+    "Banned"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon simulation paths against dark void background with massive bold text",
-    "focal_subject": "Massive swarm of glowing AI dots mid-transition with a dramatic split screen showing Gen 1 vs Gen 140"
+    "contrast_rule": "High contrast neon red and electric blue against a dark mode terminal background with maximum luminosity text.",
+    "focal_subject": "Split-screen glowing interface comparison showing a warning symbol over next-gen AI model logos."
   },
   "retention_triggers": [
-    "Progress counters on screen tracking generation count",
-    "Sudden visual glitches or explosions in the AI swarm",
-    "Audio risers matching exponential growth milestones"
+    "Tease a catastrophic benchmark failure coming up at the midpoint",
+    "Visual screen wipes and zoom-ins on code or metric anomalies",
+    "Rapid-fire comparison charts with disappearing data points"
   ],
   "high_demand_subtopics": [
-    "AI reinforcement learning",
-    "Procedural evolution",
-    "Physics simulation breaking",
-    "Neural network swarm behavior"
+    "Model reasoning hallucinations",
+    "Secret pricing structures",
+    "Compute resource bottlenecks",
+    "Enterprise data privacy loopholes"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
