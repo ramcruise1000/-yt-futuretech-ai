@@ -195,6 +195,76 @@
       "palette": "cyber_cyan",
       "focal_type": "robot_amazed",
       "updated_at": "2027-01-01T03:02:51.485088+00:00"
+    },
+    "2ksV0EtRfBg": {
+      "title": "Why LLM Embedding Drift is Quietly Breaking Vector Databases | FutureTech AI Pulse",
+      "hook": "VECTOR BROKEN",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:26:24.961677+00:00"
+    },
+    "aMLFCM6U5YI": {
+      "title": "Workflow Swap: Upgrading Manual Security Audits to AI-Assisted Pipelines | FutureTech AI Pulse",
+      "hook": "STOP MANUAL",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:26:30.990032+00:00"
+    },
+    "WGzjjXaFL6s": {
+      "title": "Why LLM Activation Patching is Exposing Hidden Internal Biases | FutureTech AI Pulse",
+      "hook": "AI BIAS EXPOSED",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2027-01-01T18:26:37.064095+00:00"
+    },
+    "GKNq7Z3C7jc": {
+      "title": "Why LLM Structural JSON Drifts Are Breaking Production Pipelines | FutureTech AI Pulse",
+      "hook": "JSON DRIFT EXPOSED",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:28:45.430960+00:00"
+    },
+    "tSpm9cnwzLQ": {
+      "title": "Why Vision-Language Token Pruning Is Breaking Production Latency | FutureTech AI Pulse",
+      "hook": "BREAK LIMITS",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2027-01-01T18:28:50.259433+00:00"
+    },
+    "fXHDUH_vrKA": {
+      "title": "The Speculative Decoding Graveyard: Why Faster LLM Inference Is Breaking Production Pipelines | Futu",
+      "hook": "SPECULATIVE BROKEN",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:28:53.406983+00:00"
+    },
+    "uQ7YRtcHemY": {
+      "title": "Workflow Swap: Upgrading Manual API Documentation to AI-Assisted Pipelines | FutureTech AI Pulse",
+      "hook": "STOP MANUAL",
+      "palette": "cyber_cyan",
+      "focal_type": "versus_split",
+      "updated_at": "2027-01-01T18:28:59.379060+00:00"
+    },
+    "z7vvyhQb5-Y": {
+      "title": "Why AI Agent Reflection Loops Fail in Production Without Guardrails | FutureTech AI Pulse",
+      "hook": "STOP LOOPS",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:29:05.529454+00:00"
+    },
+    "YebyZwXCf5c": {
+      "title": "5 Checks Before Adopting Any New AI Tool | FutureTech AI Pulse",
+      "hook": "STOP THIS",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:29:11.954378+00:00"
+    },
+    "Vy5LQ6VXGSM": {
+      "title": "The Reasoning Graveyard: Why Test-Time Scaling Fails in Production | FutureTech AI Pulse",
+      "hook": "TEST TIME FAILS",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T18:29:15.073884+00:00"
     }
   }
 }
