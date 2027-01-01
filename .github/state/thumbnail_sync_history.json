@@ -167,6 +167,34 @@
       "palette": "cyber_cyan",
       "focal_type": "robot_warning",
       "updated_at": "2026-12-31T18:01:52.893396+00:00"
+    },
+    "vwLFAKmyzpw": {
+      "title": "AI is generating math that even experts find terrifying | The Hidden Truth Behind Modern Tech",
+      "hook": "MATH LIES",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2027-01-01T03:01:57.314442+00:00"
+    },
+    "Vaq1kg3qEgo": {
+      "title": "AI EXPLAINED: Retrieval-Augmented Generation (RAG) Architecture Masterclass | FutureTech Pulse",
+      "hook": "RAG BROKEN",
+      "palette": "cyber_cyan",
+      "focal_type": "neural_core",
+      "updated_at": "2027-01-01T03:02:00.250416+00:00"
+    },
+    "vsqcNgPF01Q": {
+      "title": "Why Nvidia's Startup Portfolio Terrifies Big Tech | FutureTech Pulse",
+      "hook": "BIG TECH PANICS",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_warning",
+      "updated_at": "2027-01-01T03:02:03.653171+00:00"
+    },
+    "CkT3Hq5_RAg": {
+      "title": "Wait\u2014can an AI agent really discover any open dataset instantly? | FutureTech AI Pulse",
+      "hook": "AI AGENTS EXPLAINED",
+      "palette": "cyber_cyan",
+      "focal_type": "robot_amazed",
+      "updated_at": "2027-01-01T03:02:51.485088+00:00"
     }
   }
 }

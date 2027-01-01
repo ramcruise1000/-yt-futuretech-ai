@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-31T18:01:09.714658+00:00",
+  "updated_at_utc": "2027-01-01T03:01:52.006691+00:00",
   "analyzed_competitor_count": 8,
   "reference_titles": [
     "2027 Will Be Brutal. You Need To Be Ready!",
@@ -9,28 +9,29 @@
     "AI is breaking the internet. Here\u2019s how."
   ],
   "own_top_titles": [
-    "Meta Claims AI Is Thriving, But Private Leaks Reveal An Entirely Different Reality",
     "VIRAL 12H AI: Will Everyone Switch from Claude to Nvidia? #Shorts",
-    "AIs gift to workers in 2027 could be more security holes to patch | #Shorts"
+    "AIs gift to workers in 2027 could be more security holes to patch | #Shorts",
+    "Why Synthetic Data Causes AI Model Collapse #Shorts"
   ],
   "max_words": 4,
   "recommended_palette": "cyber_cyan",
   "preferred_layout": "left_subject_right_text",
   "hook_formulas": [
-    "PRIVATE LEAKS",
-    "THE REALITY",
-    "MASSIVE SHIFT",
-    "SECURITY FAIL"
+    "BRUTAL TRUTH",
+    "SECRET PANIC",
+    "NEXT LEVEL",
+    "CODE STOLEN"
   ],
   "visual_rules": [
-    "Maintain high contrast ratios above 0.75 for maximum visibility on mobile feeds.",
-    "Keep mean luminance balanced between 0.30 and 0.45 to ensure subjects pop against dark UI backgrounds."
+    "Target high visual contrast above 0.75 for instant scroll-stopping clarity on mobile feeds",
+    "Balance color saturation between 0.40 and 0.55 with cool tech tones highlighted against dark luminance backgrounds"
   ],
   "compliance_rule": "100% original procedural artwork; zero copyrighted faces/logos; zero misleading clickbait.",
   "power_words": [
     "HIDDEN",
     "SHIFT",
     "AGENTS",
-    "PROOF"
+    "PROOF",
+    "BREACH"
   ]
 }

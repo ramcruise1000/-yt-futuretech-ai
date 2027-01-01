@@ -1,56 +1,60 @@
 {
-  "acquired_at_utc": "2026-12-31T23:10:40.951234+00:00",
+  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
   "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "AI is coming up with math that even experts find strange",
+  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
-    "TechCrunch Staff",
-    "Amanda Silberling"
+    "Zack Whittaker",
+    "Kate Park",
+    "Marina Temkin"
   ],
-  "hook_formula": "Open with an undeniable paradox or hidden insider truth about advanced AI systems that contradicts mainstream understanding within the first 3 seconds.",
+  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
   "narrative_arc": [
-    "Introduction of the strange or counterintuitive AI phenomenon",
-    "Deep dive into why conventional experts are baffled or resistant",
-    "Demonstration of the underlying data or hidden internal contradictions",
-    "Broader implications for the future of intelligence and technology",
-    "Open-ended forward-looking question for maximum engagement"
+    "Expose the mainstream narrative or optimistic tech PR claim",
+    "Introduce the insider leak, private memo, or conflicting data point",
+    "Break down the broader implications for the tech industry and competitors",
+    "Deliver a forward-looking conclusion on what this means for the future of AI"
   ],
   "pacing_profile": {
-    "target_wpm": 155,
+    "target_wpm": 160,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "AI is doing [impossible/strange action] that even experts find [emotion]",
-    "The hidden truth behind [tech giant]'s secret AI strategy",
-    "Why everyone is wrong about the current state of artificial intelligence"
+    "Company X claims [Positive Thing], but private data shows [Contradiction]",
+    "Inside the biggest scoops and bets of [Year]",
+    "Why [Executive] believes [Surprising Prediction] will outpace core business"
   ],
   "power_words": [
-    "Strange",
-    "Secret",
-    "Experts",
-    "Graveyard",
-    "Impossible",
-    "Hidden",
-    "Baffled",
-    "Private"
+    "Private",
+    "Painted",
+    "Picture",
+    "Scoops",
+    "Profitable",
+    "Bets",
+    "Exposed"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon cyan or electric orange text against a dark, moody background showing abstract mathematical or neural network visualizations.",
-    "focal_subject": "A bewildered human expert silhouette looking at glowing, incomprehensible mathematical equations or AI symbols."
+    "word_count_target": "2-4 bold words",
+    "recommended_palette": "cyber_cyan",
+    "hook_formulas": [
+      "BRUTAL TRUTH",
+      "SECRET PANIC",
+      "NEXT LEVEL",
+      "CODE STOLEN"
+    ],
+    "contrast_rule": "High-contrast yellow/white text"
   },
   "retention_triggers": [
-    "Mid-video revelation of private documents or unreleased outputs",
-    "Visual zooming on complex, anomalous patterns",
-    "Open loops regarding what happens when human oversight fails"
+    "Tease the specific private quote or insider detail early in the intro",
+    "Use rapid text highlights and document close-ups to maintain visual engagement",
+    "Incorporate audio drops during key analytical transitions"
   ],
   "high_demand_subtopics": [
-    "Non-human mathematical reasoning",
-    "Hidden AI startup failures",
-    "Internal corporate AI discrepancies",
-    "Unintended autonomous system behaviors"
+    "AI insider leaks and executive contradictions",
+    "Venture capital and big tech strategic startup bets",
+    "Humanoid robotics commercial viability vs traditional hardware"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
