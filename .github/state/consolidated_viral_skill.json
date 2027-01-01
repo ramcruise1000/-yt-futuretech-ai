@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2027-01-01T21:05:00.363115+00:00",
-  "workflow_name": "pipeline.py",
-  "niche_focus": "How to get the AI pop-ups in your Google Docs to go away | How Transformer Neural Networks Work (Self-Attention & Tokens)",
+  "acquired_at_utc": "2027-01-01T21:25:37.873919+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "NVIDIA Just Made a FREE AI That Opens Apps, Browses and Builds for You (Anyone Can Do This)",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Aisha Malik",
@@ -9,48 +9,46 @@
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Address an immediate, highly specific user annoyance or curiosity gap within the first 3 seconds, demonstrating the solution before introducing the deeper technical context.",
+  "hook_formula": "Highlight an immediate, high-value breakthrough or pain point with an emphasis on accessibility and freedom for everyone.",
   "narrative_arc": [
-    "Hook: Expose a relatable modern software frustration or counterintuitive AI phenomenon immediately.",
-    "Problem Validation: Explain why this happens under the hood without getting bogged down in dense jargon.",
-    "Core Mechanism: Demystify the underlying system (e.g., self-attention, neural networks, or software triggers) using a clear visual analogy.",
-    "Actionable Resolution: Provide a direct fix, workflow, or conceptual takeaway that viewers can apply instantly."
+    "State the massive industry disruption or hidden problem immediately",
+    "Demonstrate the tool or concept in real-time action to prove capability",
+    "Break down the accessibility factor (free/easy use for anyone)",
+    "Deliver a forward-looking implication or workflow upgrade call to action"
   ],
   "pacing_profile": {
-    "target_wpm": 155,
+    "target_wpm": 160,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "How to get [Annoying Feature] to go away for good",
-    "Why AI is doing [Strange/Unexpected Behavior] that experts can't explain",
-    "The hidden cost of [Tech Trend]: What actually happens behind the scenes"
+    "NVIDIA Just Made a FREE AI That [Action] (Anyone Can Do This)",
+    "The Truth About [Tech/AI Concept] That Experts Won't Tell You",
+    "How to Fix [Problem] Using the Newest AI Tools"
   ],
   "power_words": [
-    "Regain",
-    "Control",
-    "Graveyard",
-    "Strange",
+    "FREE",
+    "NVIDIA",
     "Secret",
+    "Anyone",
     "Instantly",
-    "Fix",
-    "Behind"
+    "Breakthrough"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast split screen showing a frustrating UI element on one side and a clean, resolved state or abstract AI visualization on the other.",
-    "focal_subject": "A recognizable software interface pop-up or a glowing neural network diagram with a bold pointer."
+    "contrast_rule": "High contrast neon accents against a dark tech background with clear focal UI elements",
+    "focal_subject": "Expressive creator reaction combined with a bold branded AI interface graphic"
   },
   "retention_triggers": [
-    "Immediate visual demonstration of the fix or concept within the first 5 seconds",
-    "Rapid-fire context shifts between user-facing software annoyances and deep-tech architecture",
-    "Open loops promising the exact mechanism driving modern AI features"
+    "Open loop teasing a powerful application reveal in the first 15 seconds",
+    "Visual screen recordings showing complex tasks being automated effortlessly",
+    "Rapid transition cuts between problem statement and live solution demonstration"
   ],
   "high_demand_subtopics": [
-    "Transformer Neural Networks and Self-Attention mechanisms",
-    "Managing software AI integration fatigue and unwanted prompts",
-    "AI failure cases, debugging, and the startup graveyard",
-    "Emergent AI behaviors and unfamiliar machine-generated outputs"
+    "Free AI agent workflows",
+    "Hardware-accelerated AI tools",
+    "Autonomous app navigation and building",
+    "Productivity automation hacks"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
