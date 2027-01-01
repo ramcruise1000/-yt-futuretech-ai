@@ -1,54 +1,53 @@
 {
-  "acquired_at_utc": "2027-01-01T10:00:13.419995+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Someone Stole Gemini 4 Code From Google | AI News This Week",
+  "acquired_at_utc": "2027-01-01T11:57:38.022160+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "Building the Tower of Babel in Voxel Art",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Connie Loizos",
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Expose an immediate, high-stakes institutional failure or secret theft within the first 3 seconds using insider framing.",
+  "hook_formula": "Expose a hidden, contradictory, or bizarre reality about an iconic technical endeavor in the first 3 seconds.",
   "narrative_arc": [
-    "The Incident: Immediate reveal of the stolen Google Gemini 4 code and corporate panic.",
-    "The Investigation: Unpacking how the breach happened and the shocking implications for tech security.",
-    "The Industry Impact: How competitors and regulators are reacting to the leak.",
-    "The Future Outlook: What this means for the future of proprietary AI development and safety."
+    "Introduction of the impossible architectural or conceptual challenge",
+    "Escalation of complexity using voxel simulation metaphors",
+    "The pivotal breaking point where automated logic meets human ambition",
+    "Concluding paradox on the limits of digital creation"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 150,
+    "scene_duration_sec": 12,
+    "pattern_interrupt_every_sec": 8
   },
   "title_patterns": [
-    "Someone Stole [Product] From [Company] | AI News This Week",
-    "Inside the Massive Leak That Just Broke [Company]",
-    "Why [Company] Is Hiding This Major AI Breach"
+    "Building [Iconic Structure] in Voxel Art Broke the AI",
+    "What Happens When AI Tries to Build [Structure] Block by Block",
+    "The Hidden Limit of Voxel Generation No One is Talking About"
   ],
   "power_words": [
-    "Stolen",
-    "Exposed",
-    "Breach",
+    "Strange",
+    "Graveyard",
     "Secret",
-    "Panic",
-    "Disaster",
-    "Insider"
+    "Impossible",
+    "Breaking",
+    "Hidden"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast dark mode background with a glowing red security alert or warning indicator.",
-    "focal_subject": "A stylized corporate logo overlaid with broken code or a digital lock being picked."
+    "contrast_rule": "High contrast neon voxel glow against a dark, dramatic sky background",
+    "focal_subject": "A collapsing or towering voxel structure with a bewildered presenter avatar"
   },
   "retention_triggers": [
-    "Tease the leaked internal memo halfway through the video",
-    "Use countdown timers on breaking security implications",
-    "Reveal the identity of the affected developer group just before a major drop"
+    "Visual countdown of structural height milestones",
+    "Sudden glitch effects in the voxel art rendering",
+    "Open-ended rhetorical questions about artificial limits"
   ],
   "high_demand_subtopics": [
-    "Google Gemini 4 security leaks",
-    "Corporate espionage in Big Tech AI",
-    "Proprietary model code theft",
-    "AI development safety and vulnerabilities"
+    "Voxel art generation",
+    "AI procedural building",
+    "Tower of Babel simulation",
+    "Algorithmic architecture"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
