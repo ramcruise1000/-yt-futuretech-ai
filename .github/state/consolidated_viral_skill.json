@@ -1,58 +1,56 @@
 {
-  "acquired_at_utc": "2027-01-01T19:15:52.655901+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Nasdaq",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2027-01-01T21:05:00.363115+00:00",
+  "workflow_name": "pipeline.py",
+  "niche_focus": "How to get the AI pop-ups in your Google Docs to go away | How Transformer Neural Networks Work (Self-Attention & Tokens)",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Aaron Parnas",
-    "Unprompted",
-    "Avi Grondin",
-    "goonstuffs",
-    "BMF MEDIA"
+    "Aisha Malik",
+    "Connie Loizos",
+    "TechCrunch Staff",
+    "Amanda Silberling"
   ],
-  "hook_formula": "Open with an authoritative claim combining major tech giants (OpenAI, Anthropic, Meta) with an imminent financial or societal timeline (2027), immediately framing the viewer's current investments as high-risk.",
+  "hook_formula": "Address an immediate, highly specific user annoyance or curiosity gap within the first 3 seconds, demonstrating the solution before introducing the deeper technical context.",
   "narrative_arc": [
-    "Hook the viewer with a major industry shift or existential warning involving top AI labs.",
-    "Introduce the specific market player (SoundHound AI) and the sudden disruption caused by voice agent releases.",
-    "Break down the mechanics of the new tech capabilities (real-time voice, multi-agent scaling) using fast-paced examples.",
-    "Deliver the 2027 outlook, outlining winners, losers, and actionable takeaways for investors and creators."
+    "Hook: Expose a relatable modern software frustration or counterintuitive AI phenomenon immediately.",
+    "Problem Validation: Explain why this happens under the hood without getting bogged down in dense jargon.",
+    "Core Mechanism: Demystify the underlying system (e.g., self-attention, neural networks, or software triggers) using a clear visual analogy.",
+    "Actionable Resolution: Provide a direct fix, workflow, or conceptual takeaway that viewers can apply instantly."
   ],
   "pacing_profile": {
-    "target_wpm": 165,
+    "target_wpm": 155,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for [Company] in 2027.",
-    "They Gave Voice AI $5. It Called It a Scam.",
-    "The People Who Built AI Are Warning Us About 2027 Voice Agents"
+    "How to get [Annoying Feature] to go away for good",
+    "Why AI is doing [Strange/Unexpected Behavior] that experts can't explain",
+    "The hidden cost of [Tech Trend]: What actually happens behind the scenes"
   ],
   "power_words": [
-    "All In",
-    "Warning",
-    "Scam",
-    "Dropped",
-    "2027",
-    "Massive",
+    "Regain",
+    "Control",
+    "Graveyard",
+    "Strange",
     "Secret",
-    "Collapse"
+    "Instantly",
+    "Fix",
+    "Behind"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High-contrast neon green text against dark, moody lab or corporate background with glowing audio waveforms",
-    "focal_subject": "Split screen or confrontation visual featuring big tech logos (OpenAI/Meta) versus a skyrocketing stock ticker or audio interface"
+    "contrast_rule": "High-contrast split screen showing a frustrating UI element on one side and a clean, resolved state or abstract AI visualization on the other.",
+    "focal_subject": "A recognizable software interface pop-up or a glowing neural network diagram with a bold pointer."
   },
   "retention_triggers": [
-    "Drop unexpected timelines or dramatic financial pivots before the 30-second mark.",
-    "Use rapid text overlays highlighting specific dollar amounts or company names.",
-    "Include high-contrast visual pattern interrupts matching dramatic audio shifts."
+    "Immediate visual demonstration of the fix or concept within the first 5 seconds",
+    "Rapid-fire context shifts between user-facing software annoyances and deep-tech architecture",
+    "Open loops promising the exact mechanism driving modern AI features"
   ],
   "high_demand_subtopics": [
-    "Voice AI market dominance",
-    "OpenAI and Anthropic agent rollouts",
-    "SoundHound AI stock outlook 2027",
-    "Autonomous multi-agent systems",
-    "Real-time audio processing breakthroughs"
+    "Transformer Neural Networks and Self-Attention mechanisms",
+    "Managing software AI integration fatigue and unwanted prompts",
+    "AI failure cases, debugging, and the startup graveyard",
+    "Emergent AI behaviors and unfamiliar machine-generated outputs"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
