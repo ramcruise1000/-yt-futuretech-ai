@@ -2236,5 +2236,65 @@
     "long_youtube_id": "fXHDUH_vrKA",
     "short_youtube_id": "QjjYqt3L7cw",
     "created_at": "2027-01-01T14:50:37.049623+00:00"
+  },
+  {
+    "slot": 1,
+    "topic_key": "ai_multimodal_token_pruning",
+    "title": "Why Vision-Language Token Pruning Is Breaking Production Latency | FutureTech AI Pulse",
+    "short_title": "Why Vision Token Pruning Breaks AI Pipelines #Shorts",
+    "format_key": "news_impact_filter",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/01_news_impact_filter/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/01_news_impact_filter/short_video.mp4",
+    "long_youtube_id": "tSpm9cnwzLQ",
+    "short_youtube_id": "4HIaD_YuX8I",
+    "created_at": "2027-01-01T16:52:09.857298+00:00"
+  },
+  {
+    "slot": 2,
+    "topic_key": "llm_structural_json_drifts",
+    "title": "Why LLM Structural JSON Drifts Are Breaking Production Pipelines | FutureTech AI Pulse",
+    "short_title": "Why LLM JSON Drift Breaks Pipelines #Shorts",
+    "format_key": "failure_edge_cases",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/02_failure_edge_cases/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/02_failure_edge_cases/short_video.mp4",
+    "long_youtube_id": "GKNq7Z3C7jc",
+    "short_youtube_id": "kYkgGhVsIbs",
+    "created_at": "2027-01-01T16:52:09.857298+00:00"
+  },
+  {
+    "slot": 3,
+    "topic_key": "llm_activation_patching",
+    "title": "Why LLM Activation Patching is Exposing Hidden Internal Biases | FutureTech AI Pulse",
+    "short_title": "Why LLM Activation Patching Fixes Hidden Failures #Shorts",
+    "format_key": "architecture_bridge",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/03_architecture_bridge/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/03_architecture_bridge/short_video.mp4",
+    "long_youtube_id": "WGzjjXaFL6s",
+    "short_youtube_id": "uBSwRdgkZh4",
+    "created_at": "2027-01-01T16:52:09.857298+00:00"
+  },
+  {
+    "slot": 4,
+    "topic_key": "workflow_swap_security_audit",
+    "title": "Workflow Swap: Upgrading Manual Security Audits to AI-Assisted Pipelines | FutureTech AI Pulse",
+    "short_title": "Workflow Swap: Manual vs AI Security Audits #Shorts",
+    "format_key": "workflow_swap",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/04_workflow_swap/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/04_workflow_swap/short_video.mp4",
+    "long_youtube_id": "aMLFCM6U5YI",
+    "short_youtube_id": "9iYqPr71e_w",
+    "created_at": "2027-01-01T16:52:09.857298+00:00"
+  },
+  {
+    "slot": 5,
+    "topic_key": "llm_embedding_drift",
+    "title": "Why LLM Embedding Drift is Quietly Breaking Vector Databases | FutureTech AI Pulse",
+    "short_title": "Why LLM Embedding Drift Breaks Your Database #Shorts",
+    "format_key": "signal_vs_noise",
+    "long_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/05_signal_vs_noise/long_video.mp4",
+    "short_video_path": "/home/runner/work/-yt-futuretech-ai/-yt-futuretech-ai/outputs/2027-01-01_165209/05_signal_vs_noise/short_video.mp4",
+    "long_youtube_id": "2ksV0EtRfBg",
+    "short_youtube_id": "CmkKeij1n2A",
+    "created_at": "2027-01-01T16:52:09.857298+00:00"
   }
 ]

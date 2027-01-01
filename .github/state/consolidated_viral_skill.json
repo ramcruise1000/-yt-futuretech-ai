@@ -1,5 +1,5 @@
 {
-  "acquired_at_utc": "2027-01-01T14:53:37.931491+00:00",
+  "acquired_at_utc": "2027-01-01T16:52:12.333317+00:00",
   "workflow_name": "generate_daily_video.py",
   "niche_focus": "AI engineering, RAG, embeddings, agents, and tech explainers",
   "analyzed_video_count": 4,
@@ -8,53 +8,50 @@
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Contrast an industry PR claim or standard assumption against a raw technical anomaly or post-mortem failure within the first 5 seconds.",
+  "hook_formula": "Open with an unsettling industry contradiction or an unexpected technical anomaly within the first 3 seconds, followed by a direct implication for engineers.",
   "narrative_arc": [
-    "The Anomaly/Contradiction Drop: Showcase the unexpected behavior or behind-closed-doors failure",
-    "The Hype vs. Architecture Reality: Deconstruct why standard implementations breakdown in production",
-    "Deep Dive Trace: Isolate the root cause within the embeddings, agent loop, or context window",
-    "Tactical De-slop & Remediation: Walk through the specific fix, configuration overhaul, or architectural pivot",
-    "Strategic Takeaway: The engineering rule-of-thumb to avoid the AI graveyard"
+    "Present a counter-intuitive breakthrough or system failure",
+    "Expose the hidden internal reality or private technical bottleneck",
+    "Analyze the architectural limitations or mathematical oddities",
+    "Deliver actionable engineering takeaways for implementation"
   ],
   "pacing_profile": {
-    "target_wpm": 165,
-    "scene_duration_sec": 5,
-    "pattern_interrupt_every_sec": 8
+    "target_wpm": 160,
+    "scene_duration_sec": 8,
+    "pattern_interrupt_every_sec": 6
   },
   "title_patterns": [
-    "The [System] Graveyard: Why [Architecture] Is Failing in Production",
-    "[Company] Sold You [Concept], But Engineers Tell a Different Story",
-    "AI Is Producing [Strange Output] That Even Researchers Can't Explain",
-    "Stop Using [Popular Tool]: How to Fix [Annoying Failure Mode] in [Stack]"
+    "Why [System/Model] is doing something completely unexpected",
+    "The [AI] graveyard: mistakes that killed production pipelines",
+    "What insiders aren't telling you about [Technology]",
+    "How to fix the most annoying [AI] bottleneck in your stack"
   ],
   "power_words": [
-    "Graveyard",
-    "Exposed",
     "Strange",
-    "Breakdown",
-    "Silent",
-    "Collapse",
-    "Dead",
-    "Post-Mortem",
-    "Overkill",
-    "Fix"
+    "Graveyard",
+    "Secret",
+    "Broken",
+    "Private",
+    "Anomaly",
+    "Trap",
+    "Exposed"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "Deep terminal black background with ultra-saturated acid amber or warning crimson text and high-contrast vector line elements.",
-    "focal_subject": "A broken or glitched system diagram contrasting pristine corporate UI against raw failing trace logs or graveyard gravestone motifs."
+    "contrast_rule": "High-contrast neon accent (cyan/red) against a dark engineering terminal background",
+    "focal_subject": "Split screen showing glowing neural weights, failing system logs, or a perplexed engineer"
   },
   "retention_triggers": [
-    "Fast-paced terminal log or live bug demo inserted right at 0:15",
-    "Visual architecture comparison overlay revealing an unexpected benchmark dip at 0:45",
-    "Code-level differential or ablation diagram displayed before concluding the explainer"
+    "Tease a catastrophic failure or bizarre output early in the video",
+    "Use sudden architecture diagram shifts to reset viewer attention",
+    "Display raw code exceptions or metrics logs to prove technical authority"
   ],
   "high_demand_subtopics": [
-    "Agentic tool-call infinite loops and memory fragmentation",
-    "Why 90% of enterprise RAG projects fail in production",
-    "Context stuffing degradation vs. semantic chunking architectures",
-    "Removing telemetry and forced AI copilots from local dev environments",
-    "Small local SLMs outperforming frontier models on deterministic tasks"
+    "RAG hallucination mitigation",
+    "Vector embedding optimization",
+    "Autonomous agent failure modes",
+    "Local LLM deployment pitfalls",
+    "Context window limits and scaling"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
