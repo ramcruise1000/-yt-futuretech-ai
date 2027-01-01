@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2027-01-01T21:25:37.873919+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "NVIDIA Just Made a FREE AI That Opens Apps, Browses and Builds for You (Anyone Can Do This)",
+  "acquired_at_utc": "2027-01-01T21:53:01.793087+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "I Trained 100 AI Dots to Flip Gravity (Gen 1 to Gen 140)",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Aisha Malik",
@@ -9,46 +9,47 @@
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Highlight an immediate, high-value breakthrough or pain point with an emphasis on accessibility and freedom for everyone.",
+  "hook_formula": "Show an impossible, escalating simulation result in the first 3 seconds, followed by the specific generation milestone count.",
   "narrative_arc": [
-    "State the massive industry disruption or hidden problem immediately",
-    "Demonstrate the tool or concept in real-time action to prove capability",
-    "Break down the accessibility factor (free/easy use for anyone)",
-    "Deliver a forward-looking implication or workflow upgrade call to action"
+    "Introduce the baseline rule of the AI simulation in Gen 1",
+    "Show immediate failure or chaos",
+    "Introduce the iterative evolutionary jumps up to Gen 140",
+    "Reveal the unexpected emergent behavior where the system breaks physics"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
+    "target_wpm": 165,
     "scene_duration_sec": 8,
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "NVIDIA Just Made a FREE AI That [Action] (Anyone Can Do This)",
-    "The Truth About [Tech/AI Concept] That Experts Won't Tell You",
-    "How to Fix [Problem] Using the Newest AI Tools"
+    "I Trained 100 AI Dots to {Action} (Gen 1 to Gen {Number})",
+    "What Happens When You Train 100 AI Entities to {Action}",
+    "Gen 1 vs Gen 140: Teaching AI to {Action}"
   ],
   "power_words": [
-    "FREE",
-    "NVIDIA",
-    "Secret",
-    "Anyone",
-    "Instantly",
-    "Breakthrough"
+    "Trained",
+    "Gravity",
+    "Evolution",
+    "Impossible",
+    "Simulation",
+    "Breaks",
+    "Gen 140"
   ],
   "thumbnail_blueprint": {
     "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast neon accents against a dark tech background with clear focal UI elements",
-    "focal_subject": "Expressive creator reaction combined with a bold branded AI interface graphic"
+    "contrast_rule": "High-contrast neon simulation paths against dark void background with massive bold text",
+    "focal_subject": "Massive swarm of glowing AI dots mid-transition with a dramatic split screen showing Gen 1 vs Gen 140"
   },
   "retention_triggers": [
-    "Open loop teasing a powerful application reveal in the first 15 seconds",
-    "Visual screen recordings showing complex tasks being automated effortlessly",
-    "Rapid transition cuts between problem statement and live solution demonstration"
+    "Progress counters on screen tracking generation count",
+    "Sudden visual glitches or explosions in the AI swarm",
+    "Audio risers matching exponential growth milestones"
   ],
   "high_demand_subtopics": [
-    "Free AI agent workflows",
-    "Hardware-accelerated AI tools",
-    "Autonomous app navigation and building",
-    "Productivity automation hacks"
+    "AI reinforcement learning",
+    "Procedural evolution",
+    "Physics simulation breaking",
+    "Neural network swarm behavior"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
