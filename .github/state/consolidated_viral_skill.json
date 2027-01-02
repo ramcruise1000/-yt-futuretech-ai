@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2027-01-02T10:58:15.141020+00:00",
-  "workflow_name": "game_parody_presenter_pipeline.py",
-  "niche_focus": "60 AI Cars Learn to Race From Zero",
+  "acquired_at_utc": "2027-01-02T12:52:23.503076+00:00",
+  "workflow_name": "longform_curator_pipeline.py",
+  "niche_focus": "Today&#39;s Top 5 in AI \u2014 January 1, 2027 #ai #ainews #aitoday",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Aisha Malik",
@@ -9,48 +9,52 @@
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Show the chaotic failure of car #1 attempting a basic turn instantly, followed by the bold claim of how 60 AI minds mastered the track from absolute zero.",
+  "hook_formula": "[Shocking Frontier Discovery or Fatal Flaw] + [Direct Impact on User Autonomy] + [The 24-Hour Reality Check Top Experts Didn't Expect]",
   "narrative_arc": [
-    "Introduction: Present the chaotic zero-knowledge starting line where 60 AI cars crash instantly.",
-    "The Struggle: Highlight the early generations of random spinning, hitting walls, and failing basic physics.",
-    "The Breakthrough: Reveal the neural network evolution and how the surviving AI agents discover optimal racing lines.",
-    "The Climax: Pit the final elite AI car against human-level expectations on a hyper-complex track.",
-    "Conclusion: Summarize the implications of autonomous machine learning in simulation environments."
+    "0:00-0:15 Rapid Hook: Reveal the single most disruptive or bizarre AI breakthrough occurring right now.",
+    "0:15-1:45 Frontier Uncanny Valley: Deconstruct emergent capabilities that defy expert understanding and standard benchmarks.",
+    "1:45-3:15 The Graveyard Reality Check: Expose the major hyped models and startups that quietly collapsed this week.",
+    "3:15-4:45 Friction & Control: Actionable walk-through on disabling invasive corporate AI features and reclaiming workspace speed.",
+    "4:45-End Forward Edge: Synthesis of the #1 strategic advantage needed to stay ahead in the 2027 AI landscape."
   ],
   "pacing_profile": {
     "target_wpm": 165,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "scene_duration_sec": 4,
+    "pattern_interrupt_every_sec": 7
   },
   "title_patterns": [
-    "I Taught 60 AI Cars To Race From Zero (This Happened)",
-    "Watching 60 AI Cars Learn Physics Is Terrifying",
-    "From Zero to Pro: How 60 AI Cars Mastered the Track"
+    "AI Did Something [Adjective] Today (And Experts Can't Explain It)",
+    "The AI Graveyard: 5 Startups That Just Died in 24 Hours",
+    "How to Regain Control of [Platform/Workspace] as AI Takes Over",
+    "Today's Top 5 in AI: The Good, The Strange, and The Dead [Date]"
   ],
   "power_words": [
-    "Zero",
-    "Taught",
-    "Chaos",
-    "Mastered",
-    "Evolution",
-    "Impossible",
-    "Sentient"
+    "Strange",
+    "Graveyard",
+    "Regain",
+    "Intrusive",
+    "Collapse",
+    "Unexplained",
+    "Purge",
+    "Bypassed"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High-saturation neon track against a dark, gritty background with bright glowing AI trajectory lines.",
-    "focal_subject": "A massive pileup of crashed toy-like race cars with a single glowing futuristic AI car zooming past."
+    "word_count_target": "2-3 words",
+    "contrast_rule": "Hyper-saturated alert neon (electric amber or cyan) against ultra-matte dark slate, using 80%+ luminosity separation.",
+    "focal_subject": "Split composition: an ominous glitching AI core or tombstone icon contrasting with an aggressive toggle switch turned OFF."
   },
   "retention_triggers": [
-    "Visual countdown of crashing iterations from generation 1 to 50",
-    "Sudden sound effect shifts when an AI car accidentally discovers a shortcut",
-    "On-screen mini-graph tracking the survival and speed percentage in real-time"
+    "Micro-cliffhangers at segment boundaries ('Item #2 is why researchers are panicking, but first...')",
+    "Actionable zero-fluff screencasts demonstrating immediate setting switches",
+    "Visual telemetry graphs showing market failures vs. unexpected model spikes",
+    "Dynamic kinetic typography emphasizing high-stakes power metrics every 15 seconds"
   ],
   "high_demand_subtopics": [
-    "Reinforcement learning in autonomous vehicles",
-    "Neural network evolution speedruns",
-    "AI simulation physics engines",
-    "Machine learning trial and error loops"
+    "Unexplainable emergent math and synthetic reasoning models",
+    "The 2027 AI corporate casualty list and post-mortem teardowns",
+    "Practical countermeasures against intrusive workspace AI pop-ups and bloatware",
+    "Feed sanitization tools and sovereign algorithm control",
+    "Autonomous agent failures vs. verifiable real-world utility"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
