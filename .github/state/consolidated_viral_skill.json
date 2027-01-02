@@ -1,55 +1,58 @@
 {
-  "acquired_at_utc": "2027-01-02T04:06:57.059861+00:00",
-  "workflow_name": "animated_presenter_pipeline.py",
-  "niche_focus": "DeepSeek Trains AI Model Using Nvidia and Huawei Chips - The Daily Inqilab",
-  "analyzed_video_count": 12,
+  "acquired_at_utc": "2027-01-02T09:28:27.130425+00:00",
+  "workflow_name": "curator_pipeline.py",
+  "niche_focus": "Gemini code stolen, Grok 5 arrives, and New York&#39;s AI law begins | Weekly Weights",
+  "analyzed_video_count": 4,
   "top_reference_channels": [
-    "Aaron Parnas",
-    "Unprompted",
-    "Avi Grondin",
-    "goonstuffs",
-    "BMF MEDIA"
+    "Aisha Malik",
+    "Connie Loizos",
+    "TechCrunch Staff",
+    "Amanda Silberling"
   ],
-  "hook_formula": "Confront the viewer with an unexpected constraint or geopolitical paradox involving major hardware or agent deployments within the first 3 seconds.",
+  "hook_formula": "Immediate disruption statement + Unveiling the silent threat/breakthrough + Direct stake to the viewer within 5 seconds",
   "narrative_arc": [
-    "Introduce the high-stakes geopolitical or infrastructural constraint immediately",
-    "Reveal the unexpected technical workaround involving mixed hardware (Nvidia and Huawei chips)",
-    "Demonstrate the rapid scaling capacity or system behavior",
-    "Conclude with the broader industry implications and upcoming milestones"
+    "High-stakes headline flash: The Gemini code breach fallout",
+    "Technical autopsy: How Grok 5 leapfrogs current benchmarks",
+    "Regulatory crossfire: The real-world impact of NYC's strict AI mandate",
+    "Synthesis & Viewer survival playbook: Adapting workflow to this week's AI power shifts"
   ],
   "pacing_profile": {
-    "target_wpm": 160,
-    "scene_duration_sec": 8,
-    "pattern_interrupt_every_sec": 5
+    "target_wpm": 165,
+    "scene_duration_sec": 4,
+    "pattern_interrupt_every_sec": 7
   },
   "title_patterns": [
-    "DeepSeek Just Did the Impossible with [Hardware] and [Hardware]",
-    "Why DeepSeek's New Training Method Terrifies Silicon Valley",
-    "The Secret Hardware Mix Behind DeepSeek's Latest AI Model"
+    "AI Just Crossed The Line: {Event} Changes Everything",
+    "Why {Entity} Kept This AI Leak Secret",
+    "The New AI Law That Changes {Platform/Tool} Forever",
+    "{Model_Name} Just Dropped (And It's Breaking Every Rule)"
   ],
   "power_words": [
-    "Impossible",
-    "Secret",
-    "Terrifies",
-    "Bypassed",
-    "Massive",
-    "Explosive"
+    "Stolen",
+    "Exposed",
+    "Illegal",
+    "Uncensored",
+    "Breach",
+    "Forbidden",
+    "Overhaul",
+    "Banned"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 words",
-    "contrast_rule": "High contrast split lighting with glowing hardware schematics against a dark background",
-    "focal_subject": "Stunned presenter or futuristic microchip matrix merging two contrasting logos"
+    "word_count_target": "2-3 words",
+    "contrast_rule": "Deep slate/black backdrop with neon electric amber text and stark red highlight indicators",
+    "focal_subject": "Split comparison: Redacted code overlay versus hyper-detailed glowing AI logo"
   },
   "retention_triggers": [
-    "Mid-sentence visual zooming on chip architecture",
-    "Sudden sound design shifts during infrastructure data reveals",
-    "Rapid text overlays highlighting contradictory technical specs"
+    "On-screen tactical countdowns for each weekly weight segment",
+    "Sudden dynamic audio ducking before major model capability reveals",
+    "Rapid micro-zooms on code repos and regulatory legal clauses",
+    "Visual split-screen A/B testing of model responses"
   ],
   "high_demand_subtopics": [
-    "Cross-chip AI model training",
-    "Hardware sanctions workarounds",
-    "Nvidia vs Huawei infrastructure",
-    "Scalable AI compute efficiency"
+    "Google Gemini weights exposure and security repercussions",
+    "xAI Grok 5 compute scaling and benchmark authenticity",
+    "New York Local Law 144 AI enforcement implications",
+    "Open-source vs proprietary intelligence surveillance risks"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
