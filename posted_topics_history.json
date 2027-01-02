@@ -8,7 +8,8 @@
     "bf513dc913c6fb247fdb9fe462c72470",
     "b062ad2c95f89d9b615721d08aa6cacf",
     "2d127643a1d0cb43915a37684869a963",
-    "d43a7043f4b7919bcec9bdc5e7536d06"
+    "d43a7043f4b7919bcec9bdc5e7536d06",
+    "93753a5bc5c11785f930272424d2b4fb"
   ],
   "fingerprints": [
     "5afbccd5b79770ed",
@@ -19,7 +20,8 @@
     "71fa7453f2922207",
     "6bf5c97e16fe71e9",
     "c37af9e865ddb582",
-    "dcef99bf5b6b1073"
+    "dcef99bf5b6b1073",
+    "ec9c3cb73bd177e0"
   ],
   "titles": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
@@ -30,7 +32,8 @@
     "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
     "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
     "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades \u2014 Jensen Huang eyes massive recurring revenue while rivaling top customers - Tom's Hardware",
-    "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Nasdaq"
+    "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Nasdaq",
+    "DeepSeek Trains AI Model Using Nvidia and Huawei Chips - The Daily Inqilab"
   ],
   "concepts": [
     "China's DeepSeek, Moonshot AI adopt Huawei chips to cut Nvidia reliance - Nikkei Asia",
@@ -41,7 +44,8 @@
     "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - Scripps News",
     "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
     "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades \u2014 Jensen Huang eyes massive recurring revenue while rivaling top customers - Tom's Hardware",
-    "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Nasdaq"
+    "OpenAI, Anthropic, and Meta Just Went All In on Voice AI. Here's What That Means for SoundHound AI in 2027. - Nasdaq",
+    "DeepSeek Trains AI Model Using Nvidia and Huawei Chips - The Daily Inqilab"
   ],
   "analogies": [
     "Switching from Nvidia to Huawei silicon is like swapping a custom foreign sports engine for a robust domestic powerhouse mid-race.",
@@ -52,7 +56,8 @@
     "Extracting the proprietary underlying source code of an advanced artificial intelligence model from a secure digital repository during a holiday quiet period is like slipping past the digital alarms of a high-security bank vault while the guards are distracted by festive celebrations.",
     "Navigating massive unstructured global open datasets with Agentic Resource Discovery and Banyan is like equipping a deep-sea diver with a smart radar lantern that instantly illuminates hidden treasure maps in pitch-black waters.",
     "Transforming from a chip manufacturer into a perpetual hardware landlord and frontier model competitor is like renting out the entire grand highway network while simultaneously operating the fastest passenger fleet driving across it.",
-    "Deploying standalone voice applications against massive frontier multimodal ecosystems is like racing a custom go-kart on a Formula One track while jet engines power every rival vehicle."
+    "Deploying standalone voice applications against massive frontier multimodal ecosystems is like racing a custom go-kart on a Formula One track while jet engines power every rival vehicle.",
+    "Training a massive frontier artificial intelligence model across mixed Nvidia and Huawei hardware clusters is like running a world-class orchestra using two completely different instrument families tuned to play the exact same intricate symphony."
   ],
   "styles": [
     "Mystery Investigation",
@@ -63,7 +68,8 @@
     "Behind-the-Scenes Lab",
     "Myth-Buster Quest",
     "Time-Traveler's Guide",
-    "Future Simulation"
+    "Future Simulation",
+    "Behind-the-Scenes Lab"
   ],
   "entries": [
     {
@@ -146,6 +152,15 @@
       "topic_fingerprint": "dcef99bf5b6b1073",
       "long_youtube_id": "p9eUEzcoV0w",
       "short_youtube_id": "Bup8sy-VrAs"
+    },
+    {
+      "timestamp": "2027-01-02T04:10:58.222342+00:00",
+      "topic": "DeepSeek Trains AI Model Using Nvidia and Huawei Chips - The Daily Inqilab",
+      "concept": "DeepSeek Trains AI Model Using Nvidia and Huawei Chips - The Daily Inqilab",
+      "selected_style": "Behind-the-Scenes Lab",
+      "topic_fingerprint": "ec9c3cb73bd177e0",
+      "long_youtube_id": "lQ70Ic_fm8M",
+      "short_youtube_id": "FrGGjVRpmHQ"
     }
   ]
 }

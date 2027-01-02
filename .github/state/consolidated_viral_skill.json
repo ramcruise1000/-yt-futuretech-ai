@@ -1,20 +1,21 @@
 {
-  "acquired_at_utc": "2026-12-30T13:33:08.971524+00:00",
-  "workflow_name": "longform_curator_pipeline.py",
-  "niche_focus": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-  "analyzed_video_count": 4,
+  "acquired_at_utc": "2027-01-02T04:06:57.059861+00:00",
+  "workflow_name": "animated_presenter_pipeline.py",
+  "niche_focus": "DeepSeek Trains AI Model Using Nvidia and Huawei Chips - The Daily Inqilab",
+  "analyzed_video_count": 12,
   "top_reference_channels": [
-    "Connie Loizos",
-    "Zack Whittaker",
-    "Kate Park",
-    "Marina Temkin"
+    "Aaron Parnas",
+    "Unprompted",
+    "Avi Grondin",
+    "goonstuffs",
+    "BMF MEDIA"
   ],
-  "hook_formula": "Contrast a widely accepted public narrative with an alarming or contradictory private reality within the first 5 seconds.",
+  "hook_formula": "Confront the viewer with an unexpected constraint or geopolitical paradox involving major hardware or agent deployments within the first 3 seconds.",
   "narrative_arc": [
-    "Expose the mainstream narrative or optimistic tech PR claim",
-    "Introduce the insider leak, private memo, or conflicting data point",
-    "Break down the broader implications for the tech industry and competitors",
-    "Deliver a forward-looking conclusion on what this means for the future of AI"
+    "Introduce the high-stakes geopolitical or infrastructural constraint immediately",
+    "Reveal the unexpected technical workaround involving mixed hardware (Nvidia and Huawei chips)",
+    "Demonstrate the rapid scaling capacity or system behavior",
+    "Conclude with the broader industry implications and upcoming milestones"
   ],
   "pacing_profile": {
     "target_wpm": 160,
@@ -22,39 +23,33 @@
     "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "Company X claims [Positive Thing], but private data shows [Contradiction]",
-    "Inside the biggest scoops and bets of [Year]",
-    "Why [Executive] believes [Surprising Prediction] will outpace core business"
+    "DeepSeek Just Did the Impossible with [Hardware] and [Hardware]",
+    "Why DeepSeek's New Training Method Terrifies Silicon Valley",
+    "The Secret Hardware Mix Behind DeepSeek's Latest AI Model"
   ],
   "power_words": [
-    "Private",
-    "Painted",
-    "Picture",
-    "Scoops",
-    "Profitable",
-    "Bets",
-    "Exposed"
+    "Impossible",
+    "Secret",
+    "Terrifies",
+    "Bypassed",
+    "Massive",
+    "Explosive"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-4 bold words",
-    "recommended_palette": "cyber_cyan",
-    "hook_formulas": [
-      "THE HIDDEN CATCH",
-      "WHY IT FAILS",
-      "AI BREAKS IT",
-      "NEXT LEVEL PROOF"
-    ],
-    "contrast_rule": "High-contrast yellow/white text"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High contrast split lighting with glowing hardware schematics against a dark background",
+    "focal_subject": "Stunned presenter or futuristic microchip matrix merging two contrasting logos"
   },
   "retention_triggers": [
-    "Tease the specific private quote or insider detail early in the intro",
-    "Use rapid text highlights and document close-ups to maintain visual engagement",
-    "Incorporate audio drops during key analytical transitions"
+    "Mid-sentence visual zooming on chip architecture",
+    "Sudden sound design shifts during infrastructure data reveals",
+    "Rapid text overlays highlighting contradictory technical specs"
   ],
   "high_demand_subtopics": [
-    "AI insider leaks and executive contradictions",
-    "Venture capital and big tech strategic startup bets",
-    "Humanoid robotics commercial viability vs traditional hardware"
+    "Cross-chip AI model training",
+    "Hardware sanctions workarounds",
+    "Nvidia vs Huawei infrastructure",
+    "Scalable AI compute efficiency"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
