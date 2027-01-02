@@ -1,7 +1,7 @@
 {
-  "acquired_at_utc": "2027-01-02T09:28:27.130425+00:00",
-  "workflow_name": "curator_pipeline.py",
-  "niche_focus": "Gemini code stolen, Grok 5 arrives, and New York&#39;s AI law begins | Weekly Weights",
+  "acquired_at_utc": "2027-01-02T10:58:15.141020+00:00",
+  "workflow_name": "game_parody_presenter_pipeline.py",
+  "niche_focus": "60 AI Cars Learn to Race From Zero",
   "analyzed_video_count": 4,
   "top_reference_channels": [
     "Aisha Malik",
@@ -9,50 +9,48 @@
     "TechCrunch Staff",
     "Amanda Silberling"
   ],
-  "hook_formula": "Immediate disruption statement + Unveiling the silent threat/breakthrough + Direct stake to the viewer within 5 seconds",
+  "hook_formula": "Show the chaotic failure of car #1 attempting a basic turn instantly, followed by the bold claim of how 60 AI minds mastered the track from absolute zero.",
   "narrative_arc": [
-    "High-stakes headline flash: The Gemini code breach fallout",
-    "Technical autopsy: How Grok 5 leapfrogs current benchmarks",
-    "Regulatory crossfire: The real-world impact of NYC's strict AI mandate",
-    "Synthesis & Viewer survival playbook: Adapting workflow to this week's AI power shifts"
+    "Introduction: Present the chaotic zero-knowledge starting line where 60 AI cars crash instantly.",
+    "The Struggle: Highlight the early generations of random spinning, hitting walls, and failing basic physics.",
+    "The Breakthrough: Reveal the neural network evolution and how the surviving AI agents discover optimal racing lines.",
+    "The Climax: Pit the final elite AI car against human-level expectations on a hyper-complex track.",
+    "Conclusion: Summarize the implications of autonomous machine learning in simulation environments."
   ],
   "pacing_profile": {
     "target_wpm": 165,
-    "scene_duration_sec": 4,
-    "pattern_interrupt_every_sec": 7
+    "scene_duration_sec": 8,
+    "pattern_interrupt_every_sec": 5
   },
   "title_patterns": [
-    "AI Just Crossed The Line: {Event} Changes Everything",
-    "Why {Entity} Kept This AI Leak Secret",
-    "The New AI Law That Changes {Platform/Tool} Forever",
-    "{Model_Name} Just Dropped (And It's Breaking Every Rule)"
+    "I Taught 60 AI Cars To Race From Zero (This Happened)",
+    "Watching 60 AI Cars Learn Physics Is Terrifying",
+    "From Zero to Pro: How 60 AI Cars Mastered the Track"
   ],
   "power_words": [
-    "Stolen",
-    "Exposed",
-    "Illegal",
-    "Uncensored",
-    "Breach",
-    "Forbidden",
-    "Overhaul",
-    "Banned"
+    "Zero",
+    "Taught",
+    "Chaos",
+    "Mastered",
+    "Evolution",
+    "Impossible",
+    "Sentient"
   ],
   "thumbnail_blueprint": {
-    "word_count_target": "2-3 words",
-    "contrast_rule": "Deep slate/black backdrop with neon electric amber text and stark red highlight indicators",
-    "focal_subject": "Split comparison: Redacted code overlay versus hyper-detailed glowing AI logo"
+    "word_count_target": "2-4 words",
+    "contrast_rule": "High-saturation neon track against a dark, gritty background with bright glowing AI trajectory lines.",
+    "focal_subject": "A massive pileup of crashed toy-like race cars with a single glowing futuristic AI car zooming past."
   },
   "retention_triggers": [
-    "On-screen tactical countdowns for each weekly weight segment",
-    "Sudden dynamic audio ducking before major model capability reveals",
-    "Rapid micro-zooms on code repos and regulatory legal clauses",
-    "Visual split-screen A/B testing of model responses"
+    "Visual countdown of crashing iterations from generation 1 to 50",
+    "Sudden sound effect shifts when an AI car accidentally discovers a shortcut",
+    "On-screen mini-graph tracking the survival and speed percentage in real-time"
   ],
   "high_demand_subtopics": [
-    "Google Gemini weights exposure and security repercussions",
-    "xAI Grok 5 compute scaling and benchmark authenticity",
-    "New York Local Law 144 AI enforcement implications",
-    "Open-source vs proprietary intelligence surveillance risks"
+    "Reinforcement learning in autonomous vehicles",
+    "Neural network evolution speedruns",
+    "AI simulation physics engines",
+    "Machine learning trial and error loops"
   ],
   "compliance_rule": "100% original synthesis, zero reused third-party clips, zero misleading income/clickbait claims."
 }
